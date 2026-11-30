@@ -1,6 +1,8 @@
 # BACKCHANNEL: replaces Molly's Signal sync. Merges each new Molly release
 # into main, regenerates the Backchannel strings, tags it and builds a
-# release. A merge conflict opens an issue and stops.
+# release. A merge conflict fails the run, with the conflicting files in the
+# run summary; Six's six-health-check alerts on a failed scheduled run
+# (issues are off on this repo, so the old "open an issue" step never worked).
 name: Sync Molly
 
 on:
@@ -10,7 +12,6 @@ on:
 
 permissions:
   contents: write
-  issues: write
 
 jobs:
   sync:
@@ -47,8 +48,8 @@ jobs:
             files=$(git diff --name-only --diff-filter=U)
             git merge --abort
             printf 'Merging Molly %s into main conflicts in:\n\n```\n%s\n```\n\nMerge it by hand, run `python3 backchannel/rebrand_strings.py`, reset `backchannelRevision=1` in app/gradle.properties, and push with a tag `%s-bc1`.\n' \
-              "$latest" "$files" "$latest" > issue.md
-            gh issue create --title "Molly $latest needs a manual merge" --body-file issue.md
+              "$latest" "$files" "$latest" >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Molly $latest needs a manual merge (conflicts listed in the run summary)"
             exit 1
           fi
           python3 backchannel/rebrand_strings.py
