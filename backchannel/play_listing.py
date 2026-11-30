@@ -7,6 +7,7 @@ account JSON at $PLAY_JSON. Changelogs are left to the Release workflow.
 
 VIDEO_ONLY=1 changes only the promo video (video.txt): the live title and
 descriptions are read back from Play and sent unchanged, and no images are touched.
+TEXT_ONLY=1 sends the repo's title, descriptions and video but touches no images.
 """
 import os
 import sys
@@ -44,6 +45,7 @@ edits = build("androidpublisher", "v3", credentials=creds, cache_discovery=False
 edit_id = edits.insert(packageName=PACKAGE, body={}).execute()["id"]
 
 VIDEO_ONLY = os.environ.get("VIDEO_ONLY", "") in ("1", "true")
+TEXT_ONLY = os.environ.get("TEXT_ONLY", "") in ("1", "true")
 
 for lang in sorted(os.listdir(ROOT)):
     d = os.path.join(ROOT, lang)
@@ -71,6 +73,8 @@ for lang in sorted(os.listdir(ROOT)):
         body["video"] = read(video)
     edits.listings().update(packageName=PACKAGE, editId=edit_id, language=lang, body=body).execute()
     print(f"{lang}: text updated")
+    if TEXT_ONLY:
+        continue
 
     images = os.path.join(d, "images")
     for name, kind in IMAGES.items():
