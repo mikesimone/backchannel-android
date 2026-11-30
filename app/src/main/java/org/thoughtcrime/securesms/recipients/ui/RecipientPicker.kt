@@ -360,7 +360,7 @@ private suspend fun showItemContextMenu(
       // BACKCHANNEL: hide from Backchannel's contact lists without blocking
       add(
         ActionItem(
-          iconRes = R.drawable.symbol_person_24,
+          iconRes = CoreUiR.drawable.symbol_person_24,
           title = context.getString(R.string.HiddenContacts__hide_contact),
           tintRes = com.google.android.material.R.attr.colorOnSurface,
           action = { callbacks.onHideInBackchannel(recipient) }

@@ -4,6 +4,7 @@ import android.database.Cursor
 import androidx.annotation.WorkerThread
 import org.signal.core.models.recipients.RecipientId
 import org.signal.core.util.UsernameUtil
+import org.signal.core.util.requireLong
 import org.signal.paging.PagedDataSource
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.contacts.ContactRepository

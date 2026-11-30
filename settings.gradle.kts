@@ -43,7 +43,8 @@ dependencyResolutionManagement {
     // GitHub Packages needs a token even for public packages: set
     // GITHUB_ACTOR/GITHUB_TOKEN (CI does), or gpr.user/gpr.key in
     // ~/.gradle/gradle.properties (a PAT with read:packages). Without one the
-    // repository is skipped and these modules must come from mavenLocal above.
+    // repository is skipped and these modules must come from prebuilts/ above
+    // (Maven layout, gitignored: prebuilts/libsignal/im/molly/..., prebuilts/ringrtc/im/molly/...).
     val gprUser = providers.gradleProperty("gpr.user").orElse(providers.environmentVariable("GITHUB_ACTOR")).orNull
     val gprKey = providers.gradleProperty("gpr.key").orElse(providers.environmentVariable("GITHUB_TOKEN")).orNull
     if (!gprUser.isNullOrEmpty() && !gprKey.isNullOrEmpty()) {

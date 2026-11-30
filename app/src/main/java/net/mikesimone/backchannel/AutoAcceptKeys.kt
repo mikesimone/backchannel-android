@@ -49,7 +49,7 @@ object AutoAcceptKeys {
       try {
         val serviceId = ServiceId.parseOrNull(address) ?: continue
         val record = SignalDatabase.identities.getIdentityStoreRecord(address) ?: continue
-        identities.setVerified(RecipientId.from(serviceId), record.identityKey, VerifiedStatus.DEFAULT)
+        identities.setVerified(org.thoughtcrime.securesms.recipients.RecipientIds.from(serviceId), record.identityKey, VerifiedStatus.DEFAULT)
       } catch (e: Exception) {
         Log.w(TAG, "Couldn't accept a changed safety number", e)
       }

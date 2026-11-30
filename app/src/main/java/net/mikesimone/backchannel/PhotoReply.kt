@@ -39,9 +39,9 @@ import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.attachments.Attachment
 import org.thoughtcrime.securesms.database.MediaTable
 import org.thoughtcrime.securesms.database.SignalDatabase
-import org.thoughtcrime.securesms.database.StickerTable
+import org.thoughtcrime.securesms.database.StickerTables
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
-import org.thoughtcrime.securesms.database.model.StickerRecord
+import org.signal.core.models.database.StickerRecord
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.giph.ui.GiphyActivity
 import org.thoughtcrime.securesms.mms.OutgoingMessage
@@ -248,12 +248,12 @@ object PhotoReply {
       )
     }
     button(CoreUiR.drawable.symbol_plus_24, R.string.PhotoReply__attach) { pickFiles.launch("*/*") }
-    button(R.drawable.symbol_album_24, R.string.AttachmentKeyboard_immich) { pickImmich.launch(Unit) }
+    button(CoreUiR.drawable.symbol_album_24, R.string.AttachmentKeyboard_immich) { pickImmich.launch(Unit) }
     if (ImmichAppPicker.isAvailable(context)) {
       button(R.drawable.symbol_open_24, R.string.AttachmentKeyboard_immich_app) { pickImmichApp.launch(Unit) }
     }
     if (RemoteConfig.gifSearchAvailable) {
-      button(R.drawable.ic_gif_24, R.string.PhotoReply__gif) { pickGif.launch(Unit) }
+      button(R.drawable.symbol_gif_24, R.string.PhotoReply__gif) { pickGif.launch(Unit) }
     }
     button(CoreUiR.drawable.symbol_sticker_24, R.string.PhotoReply__sticker) {
       pickSticker(context) {
@@ -322,18 +322,15 @@ object PhotoReply {
     val seen = HashSet<Long>()
     val out = mutableListOf<StickerRecord>()
     fun read(cursor: android.database.Cursor) {
-      StickerTable.StickerRecordReader(cursor).use { reader ->
-        while (true) {
-          val record = reader.getNext() ?: break
-          if (seen.add(record.rowId)) out += record
-        }
+      StickerTables.StickerRecordReader(cursor).use { reader ->
+        reader.asSequence().forEach { record -> if (seen.add(record.rowId)) out += record }
       }
     }
     try {
       read(SignalDatabase.stickers.getRecentlyUsedStickers(24))
       val packIds = mutableListOf<String>()
       SignalDatabase.stickers.getInstalledStickerPacks().use { cursor ->
-        val column = cursor.getColumnIndexOrThrow(StickerTable.PACK_ID)
+        val column = cursor.getColumnIndexOrThrow(StickerTables.Pack.PACK_ID)
         while (cursor.moveToNext()) packIds += cursor.getString(column)
       }
       packIds.forEach { read(SignalDatabase.stickers.getStickersForPack(it)) }

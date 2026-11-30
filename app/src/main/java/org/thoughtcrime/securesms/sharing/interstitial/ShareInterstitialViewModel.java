@@ -70,7 +70,7 @@ private final MultiShareArgs                      args;
 
     // BACKCHANNEL: a typed "@Name" becomes a mention in the chosen groups that person is in
     org.signal.core.util.concurrent.SimpleTask.run(() -> {
-      java.util.List<org.thoughtcrime.securesms.recipients.RecipientId> ids = new java.util.ArrayList<>();
+      java.util.List<org.signal.core.models.recipients.RecipientId> ids = new java.util.ArrayList<>();
       for (org.thoughtcrime.securesms.contacts.paged.ContactSearchKey key : args.getContactSearchKeys()) {
         if (key instanceof org.thoughtcrime.securesms.contacts.paged.ContactSearchKey.RecipientSearchKey) {
           ids.add(((org.thoughtcrime.securesms.contacts.paged.ContactSearchKey.RecipientSearchKey) key).getRecipientId());

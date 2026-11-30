@@ -114,9 +114,14 @@ needs a token even for public packages: CI uses its `GITHUB_TOKEN`
 (`packages: read`); for a local build put `gpr.user=<github user>` and
 `gpr.key=<PAT with read:packages>` in `~/.gradle/gradle.properties`, or set
 `GITHUB_ACTOR`/`GITHUB_TOKEN`. Without a token (F-Droid, offline), the mirror
-is skipped and those three modules must be in Maven local
-(`~/.m2/repository/im/molly/...`, or `-Dmaven.repo.local=<dir>`); the Gradle
-cache alone is not enough, because Gradle keys it by repository.
+is skipped and those three modules must be in Molly's `prebuilts/` folders
+(gitignored, Maven layout: `prebuilts/libsignal/im/molly/libsignal-*/<version>/`
+and `prebuilts/ringrtc/im/molly/ringrtc-android/<version>/`); the Gradle cache
+alone is not enough, because Gradle keys it by repository. Since Molly 8.34
+they can also be built from source, byte-identical to Molly's: `docker build
+-f Dockerfile.android --target artifacts --output type=local,dest=<dir> .` in
+`mollyim/libsignal` or `mollyim/ringrtc` at the pinned tag, then check the
+files against `gradle/verification-metadata.xml`.
 
 **When a Molly merge bumps libsignal or ringrtc**, the build fails until the
 new version is mirrored: the Sync Molly release will break on it while
