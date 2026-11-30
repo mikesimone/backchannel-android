@@ -96,6 +96,8 @@ class PrivacySettingsViewModelTest {
     every { PrivacySettingsRepository.setScreenSecurityEnabled(any()) } answers { screenSecurity = firstArg() }
     every { PrivacySettingsRepository.isIncognitoKeyboardEnabled() } answers { incognitoKeyboard }
     every { PrivacySettingsRepository.setIncognitoKeyboardEnabled(any()) } answers { incognitoKeyboard = firstArg() }
+    every { PrivacySettingsRepository.isAutoAcceptSafetyNumbersEnabled() } returns false // BACKCHANNEL
+    every { PrivacySettingsRepository.setAutoAcceptSafetyNumbersEnabled(any()) } returns Unit // BACKCHANNEL
   }
 
   @After

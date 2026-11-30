@@ -28,9 +28,21 @@ ELEMENT = re.compile(
 ROOT_TAG = re.compile(r"<resources\b[^>]*>")
 
 
+def hand_written(values_dir_name):
+    """Names already set by a hand-written overlay next to ours: those win, so skip them."""
+    names = set()
+    d = OUT_DIR / values_dir_name
+    if d.is_dir():
+        for f in d.glob("*.xml"):
+            if f.name != OUT_NAME:
+                names.update(el.group(3) for el in ELEMENT.finditer(f.read_text(encoding="utf-8")))
+    return names
+
+
 def overlay_for(values_dir_name):
     entries = {}
     root_tag = "<resources>"
+    skip = hand_written(values_dir_name)
     for res in SOURCE_RES:
         d = res / values_dir_name
         if not d.is_dir():
@@ -42,7 +54,7 @@ def overlay_for(values_dir_name):
                 root_tag = m.group(0)
             for el in ELEMENT.finditer(text):
                 tag, pre, name, post, body = el.groups()
-                if name in entries or not WORD.search(body):
+                if name in entries or name in skip or not WORD.search(body):
                     continue
                 attrs = (pre + post).replace('mollyify="true"', "")
                 attrs = re.sub(r"\s+", " ", attrs).strip()

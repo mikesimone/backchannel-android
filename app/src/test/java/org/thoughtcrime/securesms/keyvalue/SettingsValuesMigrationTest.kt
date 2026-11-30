@@ -43,14 +43,15 @@ class SettingsValuesMigrationTest {
   }
 
   @Test
-  fun `absent privacy preferences retain Molly defaults during migration`() {
+  fun `absent privacy preferences get Backchannel defaults during migration`() {
     val values = createValues()
 
-    assertTrue(values.isScreenSecurityEnabled)
-    assertTrue(values.isIncognitoKeyboardEnabled)
+    // BACKCHANNEL: screen security, incognito keyboard and notification privacy default as in Signal, not Molly.
+    assertFalse(values.isScreenSecurityEnabled)
+    assertFalse(values.isIncognitoKeyboardEnabled)
     assertTrue(values.isReadReceiptsEnabled)
     assertTrue(values.isTypingIndicatorsEnabled)
-    assertEquals("none", values.messageNotificationsPrivacy.toString())
+    assertEquals("all", values.messageNotificationsPrivacy.toString())
   }
 
   @Test
