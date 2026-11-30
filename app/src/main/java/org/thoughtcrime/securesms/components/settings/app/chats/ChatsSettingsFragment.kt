@@ -270,6 +270,21 @@ private fun ChatsSettingsScreen(
         )
       }
 
+      // BACKCHANNEL: formatting bar over the message box (on by default)
+      item {
+        val context = LocalContext.current
+        var showFormatBar by remember { mutableStateOf(net.mikesimone.backchannel.FormatBar.isEnabled(context)) }
+        Rows.ToggleRow(
+          text = stringResource(R.string.FormatBar__setting),
+          label = stringResource(R.string.FormatBar__setting_summary),
+          checked = showFormatBar,
+          onCheckChanged = {
+            net.mikesimone.backchannel.FormatBar.setEnabled(context, it)
+            showFormatBar = it
+          }
+        )
+      }
+
       // BACKCHANNEL: hide group updates caused by regular members. Each group can override this in its chat settings.
       item {
         val context = LocalContext.current

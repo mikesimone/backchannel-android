@@ -1,5 +1,6 @@
 package net.mikesimone.backchannel
 
+import android.content.Context
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.text.Annotation
@@ -66,6 +67,19 @@ class FormatBar private constructor(
     private const val INDENT = ' '
     private val BULLETS = listOf("•", "◦", "▪")
     private val LIST_PREFIX = Regex("^(\\u2003*)(?:([•◦▪]) (?:[☐☑] )?|(\\d{1,3})([.)]) )")
+
+    private const val PREFS = "backchannel_format_bar"
+    private const val KEY_SHOW = "show"
+
+    /** Settings > Chats > Formatting bar (Mike 2026-11-29: optional, on by default). */
+    @JvmStatic
+    fun isEnabled(context: Context): Boolean =
+      context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_SHOW, true)
+
+    @JvmStatic
+    fun setEnabled(context: Context, enabled: Boolean) {
+      context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_SHOW, enabled).apply()
+    }
 
     @JvmStatic
     fun attach(compose: ComposeText, bar: HorizontalScrollView): FormatBar {
@@ -242,7 +256,7 @@ class FormatBar private constructor(
   private fun dp(value: Int): Int = (value * bar.resources.displayMetrics.density).toInt()
 
   private fun updateVisibility() {
-    bar.visibility = if (compose.hasFocus() && compose.isEnabled) View.VISIBLE else View.GONE
+    bar.visibility = if (compose.hasFocus() && compose.isEnabled && isEnabled(bar.context)) View.VISIBLE else View.GONE
   }
 
   // --- pressing a button ---
