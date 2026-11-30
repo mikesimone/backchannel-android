@@ -1,3 +1,10 @@
+# BACKCHANNEL: pre-built dependency hooks (named build contexts), as global-ARG stages because
+# COPY --from can't expand variables. Default "scratch" = nothing to copy.
+ARG LOA_DEP_LIBSIGNAL=scratch
+ARG LOA_DEP_RINGRTC=scratch
+FROM ${LOA_DEP_LIBSIGNAL} AS dep-libsignal
+FROM ${LOA_DEP_RINGRTC} AS dep-ringrtc
+
 FROM docker.io/eclipse-temurin:21.0.11_10-jdk-noble@sha256:15ec53e5373fbede42fb2c1ec5b7e3ccbe1b0c9ad232ed67a16ed1b8b47070b6 AS base
 
 # Stage 1: base
@@ -44,10 +51,10 @@ RUN sdkmanager "ndk;$NDK_VERSION"
 
 ENV ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
 
-# BACKCHANNEL: CMake + ninja for lib/whisper. The SDK's CMake is linked against glibc and doesn't
-# run on Alpine (gcompat lacks fcntl64), so use Alpine's; its version goes to Gradle below.
-RUN apk add --no-cache cmake ninja-build
-ENV PATH="$PATH:/usr/lib/ninja-build/bin"
+# BACKCHANNEL: the SDK's CMake (with its ninja) for lib/whisper. The image is Ubuntu/glibc since
+# Molly 8.34, so the SDK build runs as-is; version pinned in gradle/libs.versions.toml (cmake).
+ARG CMAKE_VERSION="3.31.6"
+RUN sdkmanager "cmake;${CMAKE_VERSION}"
 
 ARG BUILD_TOOLS_VERSION="36.0.0"
 RUN sdkmanager "build-tools;${BUILD_TOOLS_VERSION}"
@@ -65,8 +72,6 @@ ENV GRADLE_RO_DEP_CACHE=/.gradle-ro-cache
 
 # Override project's gradle.properties
 COPY gradle.properties.docker /root/.gradle/gradle.properties
-# BACKCHANNEL: tell lib/whisper which CMake (on PATH) to use
-RUN echo "backchannel.cmakeVersion=$(cmake --version | head -1 | awk '{print $3}')" >> /root/.gradle/gradle.properties
 
 FROM toolchain AS source
 
@@ -81,10 +86,10 @@ FROM source AS deps-overlay
 # Stage 4: deps-overlay
 # Hook for pre-built dependencies, supplied via named build contexts.
 
-ARG LOA_DEP_LIBSIGNAL=scratch
-COPY --from=${LOA_DEP_LIBSIGNAL} / /molly/prebuilts/
-ARG LOA_DEP_RINGRTC=scratch
-COPY --from=${LOA_DEP_RINGRTC} / /molly/prebuilts/
+# BACKCHANNEL: Docker/BuildKit rejects variables in COPY --from ("variable expansion is not
+# supported for --from"), so the dependency images are global-ARG stages declared at the top.
+COPY --from=dep-libsignal / /molly/prebuilts/
+COPY --from=dep-ringrtc / /molly/prebuilts/
 
 FROM deps-overlay AS assemble
 
