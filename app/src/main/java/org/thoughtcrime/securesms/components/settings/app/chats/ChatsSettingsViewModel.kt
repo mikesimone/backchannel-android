@@ -1,160 +1,169 @@
 package org.thoughtcrime.securesms.components.settings.app.chats
 
 import android.net.Uri
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
-import net.mikesimone.backchannel.AutoSaveMedia
-import net.mikesimone.backchannel.MediaBlur
-import org.signal.core.util.ThrottledDebouncer
-import org.thoughtcrime.securesms.backup.LocalExportProgress
-import org.thoughtcrime.securesms.components.settings.app.chats.folders.ChatFoldersRepository
-import org.thoughtcrime.securesms.dependencies.AppDependencies
-import org.thoughtcrime.securesms.jobs.LocalBackupJob
-import org.thoughtcrime.securesms.keyvalue.SignalStore
-import org.thoughtcrime.securesms.util.BackupUtil
-import org.thoughtcrime.securesms.util.ConversationUtil
-import org.thoughtcrime.securesms.util.RemoteConfig
-import org.thoughtcrime.securesms.util.TextSecurePreferences
+import kotlinx.coroutines.withContext
+import org.signal.appsettings.backups.BackupCreationProgress
+import org.signal.appsettings.chats.ChatExportState
+import org.signal.appsettings.chats.ChatsSettingsEvents
+import org.signal.appsettings.chats.ChatsSettingsState
+import org.signal.appsettings.routes.AppSettingsNavigationEvent
+import org.signal.appsettings.routes.AppSettingsRoute
+import org.signal.appsettings.routes.navigateBack
+import org.signal.appsettings.routes.navigateTo
+import org.signal.core.ui.compose.EventDrivenViewModel
+import org.signal.core.util.concurrent.SignalDispatchers
+import org.signal.core.util.logging.Log
+import org.thoughtcrime.securesms.backup.toBackupCreationProgress
 
-class ChatsSettingsViewModel @JvmOverloads constructor(
-  private val repository: ChatsSettingsRepository = ChatsSettingsRepository()
-) : ViewModel() {
+/**
+ * Drives [org.signal.appsettings.chats.ChatsSettingsScreen]. Navigation goes straight to [parentEventEmitter].
+ */
+class ChatsSettingsViewModel(
+  private val parentEventEmitter: (AppSettingsNavigationEvent) -> Unit
+) : EventDrivenViewModel<ChatsSettingsEvents>(TAG) {
 
-  private val refreshDebouncer = ThrottledDebouncer(500L)
+  companion object {
+    private val TAG = Log.tag(ChatsSettingsViewModel::class)
+  }
 
-  private val store = MutableStateFlow(
+  private val _state = MutableStateFlow(
     ChatsSettingsState(
-      generateLinkPreviews = SignalStore.settings.isLinkPreviewsEnabled,
-      useAddressBook = SignalStore.settings.isPreferSystemContactPhotos,
-      keepMutedChatsArchived = SignalStore.settings.shouldKeepMutedChatsArchived(),
-      useSystemEmoji = SignalStore.settings.isPreferSystemEmoji,
-      defaultSkinTone = SignalStore.emoji.defaultSkinTone,
-      blurMedia = MediaBlur.isEnabledForAll(AppDependencies.application), // BACKCHANNEL
-      autoSaveMedia = AutoSaveMedia.isEnabledForAll(AppDependencies.application), // BACKCHANNEL
-      enterKeySends = SignalStore.settings.isEnterKeySends,
-      localBackupsEnabled = SignalStore.settings.isBackupEnabled && BackupUtil.canUserAccessBackupDirectory(AppDependencies.application),
+      generateLinkPreviews = ChatsSettingsRepository.isLinkPreviewsEnabled(),
+      useAddressBook = ChatsSettingsRepository.isPreferSystemContactPhotos(),
+      keepMutedChatsArchived = ChatsSettingsRepository.isKeepMutedChatsArchived(),
+      useSystemEmoji = ChatsSettingsRepository.isPreferSystemEmoji(),
+      defaultSkinTone = ChatsSettingsRepository.getDefaultSkinTone(), // BACKCHANNEL
+      blurMedia = ChatsSettingsRepository.isBlurMediaEnabled(), // BACKCHANNEL
+      autoSaveMedia = ChatsSettingsRepository.isAutoSaveMediaEnabled(), // BACKCHANNEL
+      enterKeySends = ChatsSettingsRepository.isEnterKeySends(),
+      localBackupsEnabled = ChatsSettingsRepository.isLocalBackupsEnabled(),
       folderCount = 0,
-      userUnregistered = TextSecurePreferences.isUnauthorizedReceived(AppDependencies.application) || !SignalStore.account.isRegistered,
-      clientDeprecated = SignalStore.misc.isClientDeprecated,
-      isPlaintextExportEnabled = RemoteConfig.localPlaintextExport,
-      chatExportState = ChatExportState.None
+      userUnregistered = ChatsSettingsRepository.isUserUnregistered(),
+      clientDeprecated = ChatsSettingsRepository.isClientDeprecated(),
+      isPlaintextExportEnabled = ChatsSettingsRepository.isPlaintextExportEnabled(),
+      plaintextExportProgress = ChatsSettingsRepository.observePlaintextExportProgress().value.toBackupCreationProgress(),
+      chatExportState = ChatExportState.None,
+      shouldAutoplayStickersAndGifs = ChatsSettingsRepository.isAutoplayStickersAndGifsEnabled()
     )
   )
 
-  val state: StateFlow<ChatsSettingsState> = store
+  val state: StateFlow<ChatsSettingsState> = _state.asStateFlow()
 
   init {
-    viewModelScope.launch {
-      LocalExportProgress.plaintextProgress.collect { progress ->
-        store.update {
-          it.copy(
-            plaintextExportProgress = progress,
-            chatExportState = when {
-              progress.succeeded != null && it.plaintextExportProgress.succeeded == null -> ChatExportState.Success
-              progress.canceled != null -> ChatExportState.None
-              else -> it.chatExportState
-            }
-          )
-        }
-      }
+    ChatsSettingsRepository.observePlaintextExportProgress()
+      .onEach { onEvent(ChatsSettingsEvents.PlaintextExportProgressChanged(it.toBackupCreationProgress())) }
+      .launchIn(viewModelScope)
+  }
+
+  override suspend fun processEvent(event: ChatsSettingsEvents) {
+    when (event) {
+      ChatsSettingsEvents.Refresh -> refresh()
+      is ChatsSettingsEvents.PlaintextExportProgressChanged -> applyPlaintextExportProgress(event.progress)
+      is ChatsSettingsEvents.GenerateLinkPreviewsChanged -> setGenerateLinkPreviewsEnabled(event.enabled)
+      is ChatsSettingsEvents.UseAddressBookChanged -> setUseAddressBook(event.enabled)
+      is ChatsSettingsEvents.KeepMutedChatsArchivedChanged -> setKeepMutedChatsArchived(event.enabled)
+      is ChatsSettingsEvents.UseSystemEmojiChanged -> setUseSystemEmoji(event.enabled)
+      is ChatsSettingsEvents.EnterKeySendsChanged -> setEnterKeySends(event.enabled)
+      is ChatsSettingsEvents.DefaultSkinToneChanged -> setDefaultSkinTone(event.tone) // BACKCHANNEL
+      is ChatsSettingsEvents.BlurMediaChanged -> setBlurMedia(event.enabled) // BACKCHANNEL
+      is ChatsSettingsEvents.AutoSaveMediaChanged -> setAutoSaveMedia(event.enabled) // BACKCHANNEL
+      ChatsSettingsEvents.ExportChatHistoryAuthenticated -> _state.update { it.copy(chatExportState = ChatExportState.ConfirmExport) }
+      ChatsSettingsEvents.CancelInFlightExportClicked -> cancelChatExport()
+      is ChatsSettingsEvents.ExportConfirmed -> _state.update { it.copy(chatExportState = ChatExportState.ChooseAFolder, includeMediaInExport = event.withMedia) }
+      is ChatsSettingsEvents.ExportFolderSelected -> startChatExportToFolder(event.uri)
+      ChatsSettingsEvents.StartExportCanceled,
+      ChatsSettingsEvents.ExportCompletionConfirmed -> _state.update { it.copy(chatExportState = ChatExportState.None, includeMediaInExport = false) }
+      is ChatsSettingsEvents.AutoplayStickersAndGifsChanged -> setAutoplayStickersAndGifsEnabled(event.enabled)
+      ChatsSettingsEvents.NavigateBackClicked -> parentEventEmitter.navigateBack()
+      ChatsSettingsEvents.ChatFoldersClicked -> parentEventEmitter.navigateTo(AppSettingsRoute.ChatFoldersRoute.ChatFolders)
     }
   }
 
-  fun requestChatExportType() {
-    store.update { it.copy(chatExportState = ChatExportState.ConfirmExport) }
+  private fun applyPlaintextExportProgress(progress: BackupCreationProgress) {
+    _state.update {
+      it.copy(
+        plaintextExportProgress = progress,
+        chatExportState = when (progress) {
+          is BackupCreationProgress.Succeeded if it.plaintextExportProgress !is BackupCreationProgress.Succeeded -> ChatExportState.Success
+          is BackupCreationProgress.Canceled -> ChatExportState.None
+          else -> it.chatExportState
+        }
+      )
+    }
   }
 
-  fun setExportTypeAndGoToSelectFolder(includeMediaInExport: Boolean) {
-    store.update { it.copy(chatExportState = ChatExportState.ChooseAFolder, includeMediaInExport = includeMediaInExport) }
+  private fun startChatExportToFolder(uri: Uri) {
+    _state.update { it.copy(chatExportState = ChatExportState.None) }
+    ChatsSettingsRepository.startPlaintextExport(uri, _state.value.includeMediaInExport)
   }
 
-  fun startChatExportToFolder(uri: Uri) {
-    store.update { it.copy(chatExportState = ChatExportState.None) }
-    LocalBackupJob.enqueuePlaintextArchive(uri.toString(), store.value.includeMediaInExport)
+  private fun cancelChatExport() {
+    _state.update { it.copy(chatExportState = ChatExportState.Canceling) }
+    ChatsSettingsRepository.cancelPlaintextExport()
   }
 
-  fun clearChatExportFlow() {
-    store.update { it.copy(chatExportState = ChatExportState.None, includeMediaInExport = false) }
+  private fun setGenerateLinkPreviewsEnabled(enabled: Boolean) {
+    _state.update { it.copy(generateLinkPreviews = enabled) }
+    ChatsSettingsRepository.setLinkPreviewsEnabled(enabled)
   }
 
-  fun cancelChatExport() {
-    store.update { it.copy(chatExportState = ChatExportState.Canceling) }
-    AppDependencies.jobManager.cancelAllInQueue(LocalBackupJob.PLAINTEXT_ARCHIVE_QUEUE)
+  private fun setAutoplayStickersAndGifsEnabled(enabled: Boolean) {
+    _state.update { it.copy(shouldAutoplayStickersAndGifs = enabled) }
+    ChatsSettingsRepository.setAutoplayStickersAndGifsEnabled(enabled)
   }
 
-  fun setGenerateLinkPreviewsEnabled(enabled: Boolean) {
-    store.update { it.copy(generateLinkPreviews = enabled) }
-    SignalStore.settings.isLinkPreviewsEnabled = enabled
-    repository.syncLinkPreviewsState()
+  private fun setUseAddressBook(enabled: Boolean) {
+    _state.update { it.copy(useAddressBook = enabled) }
+    ChatsSettingsRepository.setPreferSystemContactPhotos(enabled)
   }
 
-  fun setUseAddressBook(enabled: Boolean) {
-    store.update { it.copy(useAddressBook = enabled) }
-    refreshDebouncer.publish { ConversationUtil.refreshRecipientShortcuts() }
-    SignalStore.settings.isPreferSystemContactPhotos = enabled
-    repository.syncPreferSystemContactPhotos()
+  private fun setKeepMutedChatsArchived(enabled: Boolean) {
+    _state.update { it.copy(keepMutedChatsArchived = enabled) }
+    ChatsSettingsRepository.setKeepMutedChatsArchived(enabled)
+  }
+
+  private fun setUseSystemEmoji(enabled: Boolean) {
+    _state.update { it.copy(useSystemEmoji = enabled) }
+    ChatsSettingsRepository.setPreferSystemEmoji(enabled)
+  }
+
+  private fun setEnterKeySends(enabled: Boolean) {
+    _state.update { it.copy(enterKeySends = enabled) }
+    ChatsSettingsRepository.setEnterKeySends(enabled)
   }
 
   // BACKCHANNEL: one skin tone for every emoji
-  fun setDefaultSkinTone(tone: Int) {
-    store.update { it.copy(defaultSkinTone = tone) }
-    viewModelScope.launch(Dispatchers.IO) {
-      SignalStore.emoji.setDefaultSkinTone(tone)
+  private suspend fun setDefaultSkinTone(tone: Int) {
+    _state.update { it.copy(defaultSkinTone = tone) }
+    withContext(SignalDispatchers.IO) {
+      ChatsSettingsRepository.setDefaultSkinTone(tone)
     }
   }
 
   // BACKCHANNEL: blur media until tapped
-  fun setBlurMedia(enabled: Boolean) {
-    store.update { it.copy(blurMedia = enabled) }
-    MediaBlur.setEnabledForAll(AppDependencies.application, enabled)
+  private fun setBlurMedia(enabled: Boolean) {
+    _state.update { it.copy(blurMedia = enabled) }
+    ChatsSettingsRepository.setBlurMediaEnabled(enabled)
   }
 
   // BACKCHANNEL: save received photos and videos to the gallery
-  fun setAutoSaveMedia(enabled: Boolean) {
-    store.update { it.copy(autoSaveMedia = enabled) }
-    AutoSaveMedia.setEnabledForAll(AppDependencies.application, enabled)
+  private fun setAutoSaveMedia(enabled: Boolean) {
+    _state.update { it.copy(autoSaveMedia = enabled) }
+    ChatsSettingsRepository.setAutoSaveMediaEnabled(enabled)
   }
 
-  fun setKeepMutedChatsArchived(enabled: Boolean) {
-    store.update { it.copy(keepMutedChatsArchived = enabled) }
-    SignalStore.settings.setKeepMutedChatsArchived(enabled)
-    repository.syncKeepMutedChatsArchivedState()
-  }
-
-  fun setUseSystemEmoji(enabled: Boolean) {
-    store.update { it.copy(useSystemEmoji = enabled) }
-    SignalStore.settings.isPreferSystemEmoji = enabled
-  }
-
-  fun setEnterKeySends(enabled: Boolean) {
-    store.update { it.copy(enterKeySends = enabled) }
-    SignalStore.settings.isEnterKeySends = enabled
-  }
-
-  fun refresh() {
-    viewModelScope.launch(Dispatchers.IO) {
-      val count = ChatFoldersRepository.getFolderCount()
-      val backupsEnabled = SignalStore.settings.isBackupEnabled && BackupUtil.canUserAccessBackupDirectory(AppDependencies.application)
-
-      if (store.value.localBackupsEnabled != backupsEnabled) {
-        store.update {
-          it.copy(
-            folderCount = count,
-            localBackupsEnabled = backupsEnabled
-          )
-        }
-      } else {
-        store.update {
-          it.copy(
-            folderCount = count
-          )
-        }
-      }
+  private suspend fun refresh() {
+    val (count, backupsEnabled) = withContext(SignalDispatchers.Default) {
+      ChatsSettingsRepository.getFolderCount() to ChatsSettingsRepository.isLocalBackupsEnabled()
     }
+
+    _state.update { it.copy(folderCount = count, localBackupsEnabled = backupsEnabled) }
   }
 }

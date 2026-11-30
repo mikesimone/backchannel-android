@@ -5,6 +5,9 @@ pluginManagement {
         includeGroupByRegex("(com\\.(android|google)|androidx?)(\\..*)?")
       }
     }
+    // MOLLY: Maven Central mirror to avoid HTTP 429 rate limits.
+    // Keep this in sync with build-logic, buildSrc, and the root buildscript.
+    maven("https://maven-central.storage.googleapis.com/maven2")
     mavenCentral()
   }
   includeBuild("build-logic")
@@ -17,10 +20,18 @@ dependencyResolutionManagement {
         includeGroupByRegex("(com\\.(android|google)|androidx?)(\\..*)?")
       }
     }
-    mavenLocal {
+    // MOLLY: Prebuilt libraries added via the deps-overlay stage in the Dockerfile
+    maven {
+      url = uri(rootDir.resolve("prebuilts/ringrtc"))
       content {
-        includeGroup("im.molly")
-        includeGroup("org.signal")
+        includeModule("im.molly", "ringrtc-android")
+      }
+    }
+    maven {
+      url = uri(rootDir.resolve("prebuilts/libsignal"))
+      content {
+        includeModule("im.molly", "libsignal-client")
+        includeModule("im.molly", "libsignal-android")
       }
     }
     // BACKCHANNEL: Molly publishes libsignal and ringrtc on Cloudsmith
@@ -62,6 +73,7 @@ dependencyResolutionManagement {
         includeModule("org.signal", "aesgcmprovider")
       }
     }
+    maven("https://maven-central.storage.googleapis.com/maven2")
     mavenCentral()
   }
   versionCatalogs {
@@ -71,6 +83,10 @@ dependencyResolutionManagement {
     }
     create("lintLibs") {
       from(files("gradle/lint-libs.versions.toml"))
+    }
+    // MOLLY: Play Services compatibility reference versions.
+    create("playServices") {
+      from(files("core-gms/play-services.versions.toml"))
     }
   }
 }
@@ -98,6 +114,7 @@ include(":core:models-jvm")
 include(":core:network")
 include(":core:ui")
 include(":core:serialization")
+include(":core:database")
 
 // FOSS GMS modules
 include(":core-gms:base")
@@ -123,13 +140,21 @@ include(":lib:image-editor")
 include(":lib:debuglogs-viewer")
 include(":lib:blurhash")
 include(":lib:apng")
+include(":lib:emoji")
 include(":lib:archive")
 include(":lib:whisper") // BACKCHANNEL: offline speech recognition
+include(":lib:ui-components")
+include(":lib:signal-login")
+include(":lib:password-manager")
 
 // Feature modules
+include(":feature:app-settings")
 include(":feature:registration")
 include(":feature:camera")
 include(":feature:media-send")
+include(":feature:chat-settings")
+include(":feature:media-keyboard")
+include(":feature:media-viewer")
 
 // Testing/Lint modules
 include(":lintchecks")

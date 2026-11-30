@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BACKCHANNEL: strings for Backchannel's privacy settings rows (moved here from the app module when
+     privacy settings became a Compose screen in this module). -->
+<resources>
+  <string name="Backchannel__auto_accept_safety_numbers">Accept changed safety numbers</string>
+  <string name="Backchannel__auto_accept_safety_numbers_summary">When someone\'s safety number changes, like on a new phone, keep sending without asking you to confirm. The chat still shows that it changed.</string>
+</resources>

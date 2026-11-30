@@ -1,6 +1,6 @@
 package org.thoughtcrime.securesms.components.emoji
 
-import org.thoughtcrime.securesms.emoji.EmojiSource
+import org.signal.emoji.EmojiSource // BACKCHANNEL: moved to lib/emoji upstream
 
 /**
  * BACKCHANNEL: one default skin tone for every emoji that has tones, set once in

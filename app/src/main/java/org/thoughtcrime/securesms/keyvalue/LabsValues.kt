@@ -9,8 +9,8 @@ class LabsValues internal constructor(store: KeyValueStore) : SignalStoreValues(
     const val INCOGNITO: String = "labs.incognito"
     const val BETTER_SEARCH: String = "labs.better_search"
     const val STARRED_MESSAGES: String = "labs.starred_messages"
-    const val STICKER_REPLIES: String = "labs.sticker_replies"
     const val MUTE_BREAKTHROUGH_NOTIFICATIONS: String = "labs.mute_breakthrough_notifications"
+    const val IMPROVED_MESSAGE_DELETION: String = "labs.improved_message_deletion"
   }
 
   public override fun onFirstEverAppLaunch() = Unit
@@ -28,10 +28,7 @@ class LabsValues internal constructor(store: KeyValueStore) : SignalStoreValues(
   // BACKCHANNEL: starred messages on for everyone (Signal keeps them internal-only)
   var starredMessages by booleanValue(STARRED_MESSAGES, true)
 
-  // BACKCHANNEL: sticker replies on for everyone (Signal keeps them internal-only)
-  var stickerReplies by booleanValue(STICKER_REPLIES, true)
-
-  var muteBreakthroughNotifications by booleanValue(MUTE_BREAKTHROUGH_NOTIFICATIONS, true).falseForExternalUsers()
+  var improvedMessageDeletion by booleanValue(IMPROVED_MESSAGE_DELETION, true).falseForExternalUsers()
 
   private fun SignalStoreValueDelegate<Boolean>.falseForExternalUsers(): SignalStoreValueDelegate<Boolean> {
     return this.map { actualValue -> RemoteConfig.internalUser && actualValue }

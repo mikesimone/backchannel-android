@@ -7,7 +7,7 @@ import org.signal.core.util.logging.Log
 import org.thoughtcrime.securesms.database.IdentityTable.VerifiedStatus
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.dependencies.AppDependencies
-import org.thoughtcrime.securesms.recipients.RecipientId
+import org.signal.core.models.recipients.RecipientId
 
 /**
  * Accept changed safety numbers automatically (Backchannel, Mike 2026-11-05).

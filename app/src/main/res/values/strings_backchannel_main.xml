@@ -113,8 +113,6 @@
   <string name="Immich__sso_not_enabled">This server doesn\'t have single sign-on turned on</string>
   <string name="Immich__no_browser">No browser to sign in with</string>
   <string name="Backchannel__welcome_move_over">Moving over from Signal? In Signal, make an on-device backup (Settings &gt; Backups) and write down its 30-digit code. Here, tap Restore or transfer and pick that backup. Then disable or uninstall Signal on this phone.</string>
-  <string name="Backchannel__auto_accept_safety_numbers">Accept changed safety numbers</string>
-  <string name="Backchannel__auto_accept_safety_numbers_summary">When someone\'s safety number changes, like on a new phone, keep sending without asking you to confirm. The chat still shows that it changed.</string>
   <string name="Reminders__menu">Remind me</string>
   <string name="Reminders__title">Remind me about this</string>
   <string name="Reminders__in_1_hour">In 1 hour</string>
