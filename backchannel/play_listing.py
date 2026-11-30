@@ -4,6 +4,9 @@
 Text (title, short and full description) and graphics (icon, feature
 graphic, phone screenshots) for each language folder. Uses the service
 account JSON at $PLAY_JSON. Changelogs are left to the Release workflow.
+
+VIDEO_ONLY=1 changes only the promo video (video.txt): the live title and
+descriptions are read back from Play and sent unchanged, and no images are touched.
 """
 import os
 import sys
@@ -40,9 +43,21 @@ creds = service_account.Credentials.from_service_account_file(
 edits = build("androidpublisher", "v3", credentials=creds, cache_discovery=False).edits()
 edit_id = edits.insert(packageName=PACKAGE, body={}).execute()["id"]
 
+VIDEO_ONLY = os.environ.get("VIDEO_ONLY", "") in ("1", "true")
+
 for lang in sorted(os.listdir(ROOT)):
     d = os.path.join(ROOT, lang)
     if not os.path.isdir(d):
+        continue
+    if VIDEO_ONLY:
+        video = os.path.join(d, "video.txt")
+        if not os.path.exists(video):
+            continue
+        live = edits.listings().get(packageName=PACKAGE, editId=edit_id, language=lang).execute()
+        body = {k: live[k] for k in ("language", "title", "shortDescription", "fullDescription") if k in live}
+        body["video"] = read(video)
+        edits.listings().update(packageName=PACKAGE, editId=edit_id, language=lang, body=body).execute()
+        print(f"{lang}: video set to {body['video']} (text unchanged)")
         continue
     body = {
         "language": lang,

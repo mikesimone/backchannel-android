@@ -363,6 +363,8 @@ jobs:
             echo "Keeps up with the latest Signal and Molly fixes." > "$notes"
           fi
           echo "Release notes:"; cat "$notes"; echo
+          # Builds carry only the changelog. The store listing (text, images, video) goes up
+          # only with a production promote (Play promote workflow), per Mike 2026-11-23.
           supply() {
             fastlane supply \
               --json_key play.json \
@@ -371,7 +373,9 @@ jobs:
               --track "${PLAY_TRACK:-alpha}" \
               --release_status "$1" \
               --metadata_path fastlane/metadata/android \
-              --skip_upload_screenshots "${{ vars.PLAY_SKIP_SCREENSHOTS || 'false' }}" 2>&1 | tee supply.log
+              --skip_upload_metadata true \
+              --skip_upload_images true \
+              --skip_upload_screenshots true 2>&1 | tee supply.log
           }
           if ! supply "${PLAY_RELEASE_STATUS:-completed}"; then
             grep -qi 'draft app' supply.log || exit 1

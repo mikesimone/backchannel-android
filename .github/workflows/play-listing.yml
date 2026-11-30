@@ -8,6 +8,11 @@ on:
   # promoting), or by hand once the app is live. backchannel/play_listing.py also refuses
   # to upload while the public store page doesn't exist yet.
   workflow_dispatch:
+    inputs:
+      video_only:
+        description: "Change only the promo video (keep the live text, no images)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -36,6 +41,7 @@ jobs:
           PLAY_JSON="$RUNNER_TEMP/play.json" python3 backchannel/play_listing.py
         env:
           PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          VIDEO_ONLY: ${{ inputs.video_only }}
 
       - name: Skipped
         if: "env.HAVE_PLAY != 'true'"
