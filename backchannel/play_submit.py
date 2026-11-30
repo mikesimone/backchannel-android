@@ -13,6 +13,10 @@ from googleapiclient.discovery import build
 
 PACKAGE = "net.mikesimone.backchannel"
 TRACK = sys.argv[1] if len(sys.argv) > 1 else "alpha"
+# Optional: put the same build on a second track (e.g. production) in the same edit, so both
+# go to review together (Mike 2026-11-30: his phone is on closed testing, so a production
+# release must reach closed testing at the same time).
+ALSO = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else None
 
 creds = service_account.Credentials.from_service_account_file(
     os.environ["PLAY_JSON"], scopes=["https://www.googleapis.com/auth/androidpublisher"]
@@ -29,5 +33,11 @@ draft["status"] = "completed"
 print(f"Sending {draft.get('name')} ({', '.join(draft.get('versionCodes', []))}) on {TRACK} for review")
 track["releases"] = [draft]
 edits.tracks().update(packageName=PACKAGE, editId=edit_id, track=TRACK, body=track).execute()
+if ALSO:
+    release = {k: draft[k] for k in ("name", "versionCodes", "releaseNotes") if k in draft}
+    release["status"] = "completed"
+    edits.tracks().update(packageName=PACKAGE, editId=edit_id, track=ALSO,
+                          body={"track": ALSO, "releases": [release]}).execute()
+    print(f"Also sending it on {ALSO}")
 edits.commit(packageName=PACKAGE, editId=edit_id).execute()
 print("Committed.")
