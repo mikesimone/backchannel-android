@@ -9,6 +9,9 @@ on:
       track:
         description: "Track whose draft to send for review"
         default: alpha
+      also_track:
+        description: "Also release the same build on this track in the same edit (e.g. production); empty = none"
+        default: ""
 
 permissions:
   contents: read
@@ -29,7 +32,8 @@ jobs:
           python3 -m pip install --quiet google-api-python-client==2.154.0 google-auth==2.36.0
           printenv PLAY_JSON > "$RUNNER_TEMP/play.json"
           trap 'rm -f "$RUNNER_TEMP/play.json"' EXIT
-          PLAY_JSON="$RUNNER_TEMP/play.json" python3 backchannel/play_submit.py "$TRACK"
+          PLAY_JSON="$RUNNER_TEMP/play.json" python3 backchannel/play_submit.py "$TRACK" "$ALSO_TRACK"
         env:
           PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           TRACK: ${{ inputs.track }}
+          ALSO_TRACK: ${{ inputs.also_track }}

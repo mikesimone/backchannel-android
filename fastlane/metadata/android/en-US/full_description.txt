@@ -1,58 +1,50 @@
-Signal for people who actually have friends.
+It’s Signal with a bunch of the features people keep asking for. Same Signal network, same encryption, same contacts. Your friends can keep using regular Signal, so there’s zero “hey, can you download another app?” involved. 😄
 
-Backchannel is a messaging app that talks to the Signal network. Your chats, calls and groups are the same ones your friends have in Signal, with the same end-to-end encryption. Backchannel only changes the app on your phone, to make big group chats and lots of friends easier to keep up with.
+Here’s what you get:
 
-Backchannel is not made by Signal and is not affiliated with Signal Messenger LLC or the Signal Foundation. It is built on Molly, an open-source hardened build of Signal for Android.
+🔒 𝗠𝗮𝗸𝗲 𝗦𝗶𝗴𝗻𝗮𝗹 𝘆𝗼𝘂𝗿𝘀
+• Lock any chat with your fingerprint
+• Hide or delete contacts without blocking them
+• Give any contact your own photo and link them to someone in your phone’s contacts
+• Drag your pinned chats into whatever order you want
 
-WHAT BACKCHANNEL ADDS
-Conversations
-• Reply privately: answer someone's group message in a 1:1 chat, with their message and group quoted.
-• Reply to one photo of a multi-photo message, with your own photos, videos, GIFs (or search for one), files or a sticker.
-• Forward or share to many chats (pinned and recent first), with @mentions in groups, your words as the photo's caption, and any photos left out.
-• Send one poll to many chats at once.
-• Sticker replies, favorite stickers, hide sticker packs people send you, and double-tap a message to react.
-• Starred messages, never auto-deleted until you unstar them.
-• Remind me: long-press a message and pick when to be reminded about it.
-• Note to Self works as a reminder: a new note stays unread until you open it.
-• Keyword alerts: muted chats still notify you when someone uses words you pick.
-• Send silently: long-press Send, and people using Backchannel get no sound or buzz.
-• Auto reply: an away message for 1:1 chats, optionally only at set times or until a set date.
-• Hide group updates (joined, left, name changes) from members who aren't admins.
-• Backchannel 2: a second number on the same phone (a separate download from GitHub).
+💬 𝗠𝗼𝗿𝗲 𝘄𝗮𝘆𝘀 𝘁𝗼 𝗰𝗵𝗮𝘁
+• Reply privately to a group message and quote the original
+• Forward to as many chats as you want, with your own note and @mentions
+• Use bold, italics, lists, quotes, and code with a formatting bar. Everyone can see the formatting.
+• Translate messages offline, right on your phone
+• Send one poll to several chats
+• Double-tap a message to react, reply with stickers, favorite the good ones, and hide whole sticker packs
+• Type :) and get 😃. Pick one default skin tone for your emoji, too.
 
-On your phone, nothing leaves it
-• Translate a message with your phone's offline translator.
+🔔 𝗟𝗲𝘀𝘀 𝗻𝗼𝗶𝘀𝗲, 𝗳𝗲𝘄𝗲𝗿 𝗳𝗼𝗿𝗴𝗼𝘁𝘁𝗲𝗻 𝗺𝗲𝘀𝘀𝗮𝗴𝗲𝘀
+• Get pinged for words you pick, even in muted groups
+• Hide the “joined / left / changed the group name” chatter
+• Send silently to other Backchannel users (no buzz)
+• Set an auto-reply when you’re away
+• Set a “remind me” on any message
+• Star messages to keep them from auto-deleting
+• Keep Note to Self unread until you open it again
 
-Writing
-• Markdown: *bold*, _italic_, ~strikethrough~, `monospace`, lists, indents, headings, quotes and code blocks, and Signal users see the formatting too.
-• A formatting bar over the message box: bold, italic, strikethrough, monospace, spoiler and lists.
-• Bold italic in one step. Copy a styled message as styled text you can paste anywhere, even into a text message.
-• :) ;) :( turn into emoji; one default emoji skin tone.
+📸 𝗣𝗵𝗼𝘁𝗼𝘀 𝗮𝗻𝗱 𝘃𝗶𝗱𝗲𝗼𝘀
+• Auto-save photos and videos to your gallery in the chats you choose
+• Blur photos until you tap them
+• Reply to one specific photo out of a bunch
+• Attach photos straight from your Immich server
 
-Photos
-• Attach from your own Immich server (its own login or single sign-on; uses your home address when you're home; search and sort albums), or share from Immich.
-• Attach through Google Photos or any photo app that lets you pick.
-• The photo viewer stays inside the message you opened.
-• Blur received photos and videos until you tap them, in every chat or just the ones you pick.
-• Save received photos and videos to the gallery automatically, in every chat or just the ones you pick.
+📲 𝗧𝘄𝗼 𝗽𝗵𝗼𝗻𝗲 𝗻𝘂𝗺𝗯𝗲𝗿𝘀, 𝗼𝗻𝗲 𝗽𝗵𝗼𝗻𝗲
+• Run two Signal numbers on the same Android phone with Backchannel 2 (a separate download from GitHub).
 
-Contacts and privacy
-• Link anyone to a phone contact, even if they hide their number, and it stays linked.
-• Your own photo for anyone, even people not in your contacts.
-• Linked contacts and your contact photos show on your linked computers too (Backchannel Web and Signal Desktop).
-• Lock any chat behind your fingerprint.
-• Drag pinned chats to reorder them.
-• Hide or delete someone from your contacts without blocking them.
-• Optional: accept changed safety numbers without confirming each one (off by default).
-
-EVERYTHING YOU EXPECT
+✅ 𝗘𝘃𝗲𝗿𝘆𝘁𝗵𝗶𝗻𝗴 𝘆𝗼𝘂 𝗲𝘅𝗽𝗲𝗰𝘁
 Private messages, groups, voice and video calls, voice notes, photos and files, reactions, polls, stickers, disappearing messages, stories, scheduled messages and more.
 
-MOVING OVER FROM SIGNAL
-Make an on-device backup in Signal, restore it in Backchannel, then disable or uninstall Signal. Your chats come with you, and Backchannel takes over your number on that phone.
+🔁 𝗠𝗼𝘃𝗶𝗻𝗴 𝗼𝘃𝗲𝗿 𝗳𝗿𝗼𝗺 𝗦𝗶𝗴𝗻𝗮𝗹
+Make an on-device backup in Signal, restore it in Backchannel, then uninstall Signal. Your chats come with you.
 
-PRIVACY
-Backchannel collects nothing: no ads, no analytics. Your messages go only to the Signal network, end-to-end encrypted. Notifications use Google push when it's available, with a direct connection as the fallback.
+🛡️ 𝗣𝗿𝗶𝘃𝗮𝗰𝘆
+Backchannel collects nothing: no ads, no analytics. Your messages go only to the Signal network, end-to-end encrypted.
 
-OPEN SOURCE
-Backchannel is free software under the GNU AGPLv3. Source code: https://github.com/mikesimone/backchannel-android
+💻 𝗢𝗽𝗲𝗻 𝘀𝗼𝘂𝗿𝗰𝗲
+Free software under the GNU AGPLv3: https://github.com/mikesimone/backchannel-android
+
+Backchannel is not made by Signal and is not affiliated with Signal Messenger LLC or the Signal Foundation. It is built on Molly, an open-source hardened build of Signal for Android.
