@@ -144,6 +144,8 @@ include(":lib:apng")
 include(":lib:emoji")
 include(":lib:archive")
 include(":lib:whisper") // BACKCHANNEL: offline speech recognition
+include(":lib:argon2") // BACKCHANNEL: im.molly:argon2 built from source (16 KB pages)
+include(":lib:native-utils") // BACKCHANNEL: im.molly:native-utils built from source (16 KB pages)
 include(":lib:ui-components")
 include(":lib:signal-login")
 include(":lib:password-manager")

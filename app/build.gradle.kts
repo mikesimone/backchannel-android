@@ -522,8 +522,10 @@ dependencies {
   implementation(project(":feature:media-viewer"))
 
   implementation(project(":lib:netcipher"))
-  implementation(libs.molly.argon2) { artifact { type = "aar" } }
-  implementation(libs.molly.native.utils)
+  // BACKCHANNEL: im.molly:argon2 13.1-1 and im.molly:native-utils 1.0.0, built from source so their
+  // .so files are 16 KB page aligned (Google Play rejects the Maven Central builds). See lib/*/README.md.
+  implementation(project(":lib:argon2"))
+  implementation(project(":lib:native-utils"))
   implementation(libs.gosimple.nbvcxz)
   implementation(libs.osmdroid.android)
   implementation(libs.unifiedpush.connector) {
@@ -596,9 +598,6 @@ licensee {
   allow("BSD-3-Clause")
   allow("MIT")
   allow("MIT-0")
-  allowDependency("im.molly", "native-utils", "1.0.0") {
-    because("AGPL-3.0-or-later")
-  }
   allowUrl("http://opensource.org/licenses/bsd-license.php")
   allowUrl("https://www.gnu.org/licenses/agpl-3.0.html")
   allowUrl("https://www.gnu.org/licenses/agpl-3.0.txt")
