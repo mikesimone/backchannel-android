@@ -54,6 +54,23 @@ class RegistrationNavigationTest {
     mockRepository = mockk<RegistrationRepository>(relaxed = true)
     coEvery { mockRepository.restoreFlowState() } returns null
     coEvery { mockRepository.getPreExistingRegistrationData() } returns null
+    // BACKCHANNEL: the Welcome entry reads RegistrationDependencies.get(); upstream's test relied on another test class
+    // having provided it in the same JVM, so it failed depending on test order (Molly 8.34).
+    RegistrationDependencies.provide(
+      RegistrationDependencies(
+        networkController = mockk(relaxed = true),
+        storageController = mockk(relaxed = true),
+        isLinkAndSyncAvailable = false,
+        isPhoneNumberlessRegistrationAvailable = true,
+        isGooglePlayBillingAvailable = true,
+        webAuthnRelyingPartyId = "signal.org",
+        sensitiveLogger = null,
+        debugLogCallback = null,
+        networkEnableCallback = {},
+        proxyConfigCallback = null,
+        contactSupportController = null
+      )
+    )
     viewModel = RegistrationViewModel(mockRepository, SavedStateHandle())
     // Allow the init coroutine to complete so isRestoring becomes false.
     Shadows.shadowOf(Looper.getMainLooper()).idle()

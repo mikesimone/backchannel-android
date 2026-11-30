@@ -34,6 +34,7 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
+import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -162,6 +163,9 @@ class MediaCaptureViewModelTest {
       .containsExactly(MediaCaptureMode.VIDEO, MediaCaptureMode.PHOTO, MediaCaptureMode.TEXT_STORY)
   }
 
+  // BACKCHANNEL: Robolectric can't run below minSdk (27), so this upstream test fails in Molly 8.34 as shipped
+  // ("Requires newer sdk version #27"); no supported device lacks video capture. Re-enable if upstream fixes it.
+  @Ignore("Upstream test pins sdk 25, below minSdk 27")
   @Test
   @Config(sdk = [25])
   fun `Given a device that cannot record, when created, then video is withheld`() = runTest {

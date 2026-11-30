@@ -96,9 +96,7 @@ fun WelcomeScreen(
   var showBottomSheet by remember { mutableStateOf(false) }
   val windowBreakpoint = rememberWindowBreakpoint()
   val onRestoreOrTransferClick = { showBottomSheet = true }
-  // BACKCHANNEL: no "Link your account" option on the welcome screen. Linking Backchannel to a Signal account fails;
-  // moving over is backup + restore (see the note under Restore or transfer).
-  val displayLinkAsPrimaryOption by rememberDisplayLinkAndSyncAsPrimaryPath(isLinkAndSyncAvailable = false)
+  val displayLinkAsPrimaryOption by rememberDisplayLinkAndSyncAsPrimaryPath(state.isLinkAndSyncAvailable)
 
   when (windowBreakpoint) {
     is WindowBreakpoint.Small -> {

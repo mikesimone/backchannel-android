@@ -536,7 +536,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
       new RegistrationDependencies(
         new AppRegistrationNetworkController(this, AppDependencies.getRegistrationApiV2()),
         new AppRegistrationStorageController(this),
-        Environment.IS_LINK_AND_SYNC_AVAILABLE,
+        false, // BACKCHANNEL: no "Link device" in registration (welcome screen or menu); linking to a Signal account fails, moving over is backup + restore
         Environment.PHONENUMBERLESS_REGISTRATION,
         Environment.supportsGooglePlayBilling(),
         BuildConfig.WEBAUTHN_RP_ID,
