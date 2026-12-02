@@ -15,7 +15,7 @@ import org.thoughtcrime.securesms.util.MediaUtil
 object ForwardCombine {
 
   private const val MAX_ATTACHMENTS = 32
-  private const val SEPARATOR = "\n\n"
+  private const val SEPARATOR = "\n"
 
   @JvmStatic
   fun canJoin(arg: MultiShareArgs): Boolean {
