@@ -18,7 +18,10 @@ data class MultiselectForwardBottomBarState @RememberInComposition constructor(
   val isSendButtonVisible: Boolean = false,
   val isAddMessageVisible: Boolean = false,
   // BACKCHANNEL: photos and videos being forwarded, when there are two or more, so some can be left out
-  val forwardMedia: List<Media> = emptyList()
+  val forwardMedia: List<Media> = emptyList(),
+  // BACKCHANNEL: "Send as one message" is offered when two or more forwarded messages can be joined
+  val combineAvailable: Boolean = false,
+  val combine: Boolean = false
 ) {
   sealed interface SelectedContact {
 

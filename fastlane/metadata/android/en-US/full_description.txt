@@ -11,6 +11,7 @@ Here’s what you get:
 💬 𝗠𝗼𝗿𝗲 𝘄𝗮𝘆𝘀 𝘁𝗼 𝗰𝗵𝗮𝘁
 • Reply privately to a group message and quote the original
 • Forward to as many chats as you want, with your own note and @mentions
+• Forward several messages as one message, in the order they were sent
 • Use bold, italics, lists, quotes, and code with a formatting bar. Everyone can see the formatting.
 • Translate messages offline, right on your phone
 • Have any message read aloud in your phone's own voice, handy while driving

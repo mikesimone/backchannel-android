@@ -33,7 +33,8 @@ class MultiselectForwardViewModel(
     MultiselectForwardBottomBarState(
       sendButtonColors = args.sendButtonColors,
       isSendButtonVisible = !args.selectSingleRecipient,
-      forwardMedia = if (allForwardMedia.size >= 2) allForwardMedia else emptyList()
+      forwardMedia = if (allForwardMedia.size >= 2) allForwardMedia else emptyList(),
+      combineAvailable = net.mikesimone.backchannel.ForwardCombine.isAvailable(args.multiShareArgs)
     )
   )
 
@@ -71,8 +72,17 @@ class MultiselectForwardViewModel(
     }
   }
 
-  /** The forward as it will be sent: photos and videos left out in the bar are dropped. */
+  fun setCombine(combine: Boolean) {
+    internalBottomBarState.update { it.copy(combine = combine && it.combineAvailable) }
+  }
+
+  /** The forward as it will be sent: photos and videos left out in the bar are dropped, and with "Send as one message" the rest are joined in sent order. */
   fun argsToSend(): List<org.thoughtcrime.securesms.sharing.MultiShareArgs> {
+    val kept = keptArgs()
+    return if (internalBottomBarState.value.combine) net.mikesimone.backchannel.ForwardCombine.combine(kept.sortedBy { it.timestamp }) else kept
+  }
+
+  private fun keptArgs(): List<org.thoughtcrime.securesms.sharing.MultiShareArgs> {
     if (allForwardMedia.size < 2) return args.multiShareArgs
     val keep = internalBottomBarState.value.forwardMedia.map { it.uri }.toSet()
     return args.multiShareArgs.mapNotNull { arg ->

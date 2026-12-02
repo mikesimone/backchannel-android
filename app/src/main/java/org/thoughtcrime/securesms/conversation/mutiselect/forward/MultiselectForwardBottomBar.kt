@@ -123,6 +123,10 @@ fun MultiselectForwardBottomBar(
           ForwardMediaStrip(state = state, events = events)
         }
 
+        if (state.combineAvailable) {
+          ForwardCombineRow(state = state, events = events)
+        }
+
         Row(
           verticalAlignment = Alignment.CenterVertically
         ) {
@@ -170,6 +174,32 @@ fun MultiselectForwardBottomBar(
         }
       }
     }
+  }
+}
+
+// BACKCHANNEL: "Send as one message" joins the forwarded messages into one, in the order they were sent
+@Composable
+private fun ForwardCombineRow(
+  state: MultiselectForwardBottomBarState,
+  events: (MultiselectForwardBottomBarEvent) -> Unit
+) {
+  Row(
+    verticalAlignment = Alignment.CenterVertically,
+    modifier = Modifier
+      .fillMaxWidth()
+      .clickable { events(MultiselectForwardBottomBarEvent.SetCombine(!state.combine)) }
+      .padding(horizontal = dimensionResource(org.signal.core.ui.R.dimen.gutter))
+      .padding(bottom = 8.dp)
+  ) {
+    Text(
+      text = stringResource(R.string.ForwardCombine__label),
+      style = MaterialTheme.typography.bodyLarge,
+      modifier = Modifier.weight(1f)
+    )
+    androidx.compose.material3.Switch(
+      checked = state.combine,
+      onCheckedChange = { events(MultiselectForwardBottomBarEvent.SetCombine(it)) }
+    )
   }
 }
 

@@ -341,6 +341,7 @@ class MultiselectForwardFragment :
     when (event) {
       is MultiselectForwardBottomBarEvent.AddMessageUpdate -> viewModel.setMessage(event.message)
       is MultiselectForwardBottomBarEvent.RemoveMedia -> viewModel.removeMedia(event.media) // BACKCHANNEL: drop an item from what's forwarded
+      is MultiselectForwardBottomBarEvent.SetCombine -> viewModel.setCombine(event.combine) // BACKCHANNEL: send as one message
       MultiselectForwardBottomBarEvent.SendClick -> onSend()
     }
   }
