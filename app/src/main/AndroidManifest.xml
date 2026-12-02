@@ -76,6 +76,10 @@
     <!-- BACKCHANNEL: see whether the Immich app can act as a photo picker (ImmichAppPicker) -->
     <queries>
         <package android:name="app.alextran.immich" />
+        <!-- BACKCHANNEL: Read aloud needs to see the phone's text-to-speech engines (Android 11+) -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
     </queries>
 
     <application

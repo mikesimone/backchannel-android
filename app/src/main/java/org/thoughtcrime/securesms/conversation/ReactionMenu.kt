@@ -54,6 +54,11 @@ object ReactionMenu {
       add(R.drawable.symbol_reply_24, R.string.conversation_selection__menu_reply, ReactionAction.REPLY)
     }
 
+    // BACKCHANNEL: read the message out loud with the phone's text-to-speech voice
+    if (net.mikesimone.backchannel.ReadAloud.canRead(conversationMessage.messageRecord)) {
+      add(CoreUiR.drawable.symbol_speaker_24, R.string.ReadAloud__menu, ReactionAction.READ_ALOUD)
+    }
+
     // BACKCHANNEL: reply privately to someone's group message
     if (menuState.shouldShowReplyAction() && net.mikesimone.backchannel.PrivateReply.canReplyPrivately(conversationRecipient, conversationMessage)) {
       add(CoreUiR.drawable.symbol_person_24, R.string.conversation_selection__menu_reply_privately, ReactionAction.REPLY_PRIVATELY)

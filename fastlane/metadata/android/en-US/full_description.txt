@@ -13,6 +13,7 @@ Here’s what you get:
 • Forward to as many chats as you want, with your own note and @mentions
 • Use bold, italics, lists, quotes, and code with a formatting bar. Everyone can see the formatting.
 • Translate messages offline, right on your phone
+• Have any message read aloud in your phone's own voice, handy while driving
 • Send one poll to several chats
 • Double-tap a message to react, reply with stickers, favorite the good ones, and hide whole sticker packs
 • Type :) and get 😃. Pick one default skin tone for your emoji, too.

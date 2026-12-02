@@ -3224,6 +3224,16 @@ class ConversationFragment :
       )
     }
 
+    // BACKCHANNEL: read the message out loud with the phone's text-to-speech voice
+    if (net.mikesimone.backchannel.ReadAloud.canRead(getSelectedConversationMessage().messageRecord)) {
+      items.add(
+        ActionItem(CoreUiR.drawable.symbol_speaker_24, resources.getString(R.string.ReadAloud__menu)) {
+          net.mikesimone.backchannel.ReadAloud.speak(requireContext(), getSelectedConversationMessage())
+          finishActionMode()
+        }
+      )
+    }
+
     // BACKCHANNEL: reply privately to someone's group message
     if (menuState.shouldShowReplyAction() && net.mikesimone.backchannel.PrivateReply.canReplyPrivately(recipient, getSelectedConversationMessage())) {
       items.add(
@@ -5090,6 +5100,7 @@ class ConversationFragment :
         ReactionAction.VIEW_STICKER_PACK -> handleViewStickerPack(conversationMessage)
         ReactionAction.TRANSCRIBE -> net.mikesimone.backchannel.VoiceTranscriber.show(requireContext(), conversationMessage.messageRecord) // BACKCHANNEL
         ReactionAction.TRANSLATE -> net.mikesimone.backchannel.MessageTranslator.show(requireContext(), conversationMessage.messageRecord) // BACKCHANNEL
+        ReactionAction.READ_ALOUD -> net.mikesimone.backchannel.ReadAloud.speak(requireContext(), conversationMessage) // BACKCHANNEL
         ReactionAction.REMIND_ME -> net.mikesimone.backchannel.MessageReminders.pick(requireContext(), conversationMessage.messageRecord.id, conversationMessage.messageRecord.threadId) // BACKCHANNEL
       }
     }
