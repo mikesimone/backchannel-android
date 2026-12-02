@@ -48,7 +48,15 @@ object ReadAloud {
 
   @JvmStatic
   fun speak(context: Context, message: ConversationMessage) {
-    val app = context.applicationContext
+    speakText(context, spokenText(context, message), interactive = true)
+  }
+
+  /**
+   * Speaks [text], or stops if it's already speaking. [interactive] is true when [context] is an
+   * activity that can show the "install a voice" dialogs; the notification button passes false.
+   */
+  @JvmStatic
+  fun speakText(context: Context, text: String, interactive: Boolean) {
     val engine = tts
 
     if (engine != null && ready && engine.isSpeaking) {
@@ -57,7 +65,7 @@ object ReadAloud {
       return
     }
 
-    val text = spokenText(context, message)
+    this.interactive = interactive
     if (engine != null && ready) {
       say(context, engine, text)
       return
@@ -65,12 +73,14 @@ object ReadAloud {
 
     pending = text
     if (engine == null) {
-      tts = TextToSpeech(app) { status ->
+      tts = TextToSpeech(context.applicationContext) { status ->
         // The engine can report back before the constructor returns; finish on the next main-loop turn.
         main.post { onInit(context, status) }
       }
     }
   }
+
+  private var interactive = true
 
   private val main = android.os.Handler(android.os.Looper.getMainLooper())
 
@@ -112,6 +122,10 @@ object ReadAloud {
 
   /** No speech engine at all: offer Google's Speech Services from the Play Store. */
   private fun offerEngine(context: Context) {
+    if (!interactive) {
+      Toast.makeText(context, R.string.ReadAloud__no_voice_toast, Toast.LENGTH_LONG).show()
+      return
+    }
     MaterialAlertDialogBuilder(context)
       .setTitle(R.string.ReadAloud__no_voice_title)
       .setMessage(R.string.ReadAloud__no_engine_message)
@@ -125,6 +139,10 @@ object ReadAloud {
 
   /** An engine but no voice for this language: open the engine's own voice download page. */
   private fun offerVoiceData(context: Context) {
+    if (!interactive) {
+      Toast.makeText(context, R.string.ReadAloud__no_voice_toast, Toast.LENGTH_LONG).show()
+      return
+    }
     MaterialAlertDialogBuilder(context)
       .setTitle(R.string.ReadAloud__no_voice_title)
       .setMessage(R.string.ReadAloud__no_voice_message)

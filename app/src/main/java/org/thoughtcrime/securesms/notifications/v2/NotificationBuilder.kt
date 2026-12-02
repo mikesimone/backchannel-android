@@ -244,6 +244,16 @@ sealed class NotificationBuilder(protected val context: Context) {
         }
       }
 
+      // BACKCHANNEL: Read aloud, so a message can be heard without looking at the phone
+      val readAloud: PendingIntent? = conversation.getReadAloudIntent(context)
+      if (readAloud != null) {
+        val readAloudAction = NotificationCompat.Action.Builder(CoreUiR.drawable.symbol_speaker_24, context.getString(R.string.ReadAloud__menu), readAloud)
+          .setShowsUserInterface(false)
+          .build()
+        builder.addAction(readAloudAction)
+        extender.addAction(readAloudAction)
+      }
+
       builder.extend(extender)
     }
 

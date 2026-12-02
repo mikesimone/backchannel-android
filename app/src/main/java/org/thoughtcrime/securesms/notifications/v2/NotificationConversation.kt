@@ -185,6 +185,26 @@ data class NotificationConversation(
     return NotificationPendingIntentHelper.getBroadcast(context, (thread.threadId * 2).toInt(), intent, PendingIntentFlags.updateCurrent())
   }
 
+  /** BACKCHANNEL: Read aloud button. Null when the notification may not show message text. */
+  fun getReadAloudIntent(context: Context): PendingIntent? {
+    if (!SignalStore.settings.messageNotificationsPrivacy.isDisplayMessage || KeyCachingService.isLocked() || ChatLock.isLocked(context, recipient.id)) {
+      return null
+    }
+
+    val text = notificationItems.takeLast(5).joinToString("\n") { item ->
+      val body = item.getPrimaryText(context).toString().replace('\uFFFC', ' ').trim()
+      "${item.authorRecipient.getDisplayName(context)}: $body"
+    }
+    if (text.isBlank()) return null
+
+    val intent = Intent(context, net.mikesimone.backchannel.ReadAloudReceiver::class.java)
+      .setAction(net.mikesimone.backchannel.ReadAloudReceiver.ACTION)
+      .putExtra(net.mikesimone.backchannel.ReadAloudReceiver.EXTRA_TEXT, text)
+      .makeUniqueToPreventMerging()
+
+    return NotificationPendingIntentHelper.getBroadcast(context, (thread.threadId * 2).toInt() + 0x10000000, intent, PendingIntentFlags.updateCurrent())
+  }
+
   fun getQuickReplyIntent(context: Context): PendingIntent? {
     val intent: Intent = ConversationIntents.createPopUpBuilder(context, recipient.id, mostRecentNotification.thread.threadId, recipient.wallpaper != null)
       .build()
