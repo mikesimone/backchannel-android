@@ -37,6 +37,8 @@ object NotificationIds {
   const val DONOR_BADGE_FAILURE: Int = 200
   /** MOLLY: FCM failure alert posted by the fork's FcmRefreshJob. */
   const val FCM_FAILURE: Int = 210
+  /** BACKCHANNEL: "Reading aloud" while the notification Read aloud button speaks (ReadAloudService). */
+  const val READ_ALOUD: Int = 220
 
   const val THREAD: Int = 10000000
   const val MESSAGE_DELIVERY_FAILURE: Int = 20000000

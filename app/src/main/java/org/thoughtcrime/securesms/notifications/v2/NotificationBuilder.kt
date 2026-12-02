@@ -78,6 +78,7 @@ sealed class NotificationBuilder(protected val context: Context) {
   protected abstract fun setShortcutIdActual(shortcutId: String)
   protected abstract fun setWhen(timestamp: Long)
   protected abstract fun addActions(replyMethod: ReplyMethod, conversation: NotificationConversation)
+  protected abstract fun addReadAloudActionActual(conversation: NotificationConversation) // BACKCHANNEL
   protected abstract fun addMarkAsReadActionActual(conversation: NotificationConversation)
   protected abstract fun addMarkAsReadActionActual(state: NotificationState)
   protected abstract fun addMessagesActual(conversation: NotificationConversation, includeShortcut: Boolean)
@@ -123,6 +124,7 @@ sealed class NotificationBuilder(protected val context: Context) {
         val group: Optional<GroupRecord> = SignalDatabase.groups.getGroup(conversation.recipient.requireGroupId())
         if (group.isPresent && group.get().isAnnouncementGroup && !group.get().isAdmin(Recipient.self())) {
           addMarkAsReadAction(conversation)
+          addReadAloudActionActual(conversation) // BACKCHANNEL: announcement groups can't be replied to, but can be read aloud
           return
         }
       }
@@ -244,17 +246,27 @@ sealed class NotificationBuilder(protected val context: Context) {
         }
       }
 
-      // BACKCHANNEL: Read aloud, so a message can be heard without looking at the phone
-      val readAloud: PendingIntent? = conversation.getReadAloudIntent(context)
-      if (readAloud != null) {
-        val readAloudAction = NotificationCompat.Action.Builder(CoreUiR.drawable.symbol_speaker_24, context.getString(R.string.ReadAloud__menu), readAloud)
-          .setShowsUserInterface(false)
-          .build()
+      // BACKCHANNEL: Read aloud, so a message can be heard without looking at the phone.
+      // Third and last action (Android shows at most three): Mark read, Reply, Read aloud.
+      val readAloudAction: NotificationCompat.Action? = buildReadAloudAction(conversation)
+      if (readAloudAction != null) {
         builder.addAction(readAloudAction)
         extender.addAction(readAloudAction)
       }
 
       builder.extend(extender)
+    }
+
+    override fun addReadAloudActionActual(conversation: NotificationConversation) {
+      buildReadAloudAction(conversation)?.let { builder.addAction(it) }
+    }
+
+    private fun buildReadAloudAction(conversation: NotificationConversation): NotificationCompat.Action? {
+      val readAloud: PendingIntent = conversation.getReadAloudIntent(context) ?: return null
+
+      return NotificationCompat.Action.Builder(CoreUiR.drawable.symbol_speaker_24, context.getString(R.string.ReadAloud__menu), readAloud)
+        .setShowsUserInterface(false)
+        .build()
     }
 
     override fun addMarkAsReadActionActual(conversation: NotificationConversation) {

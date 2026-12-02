@@ -1317,6 +1317,12 @@
             android:exported="false" />
 
 
+        <!-- BACKCHANNEL: Read aloud button on message notifications -->
+        <service
+            android:name="net.mikesimone.backchannel.ReadAloudService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
         <service
             android:name=".components.voice.VoiceNotePlaybackService"
             android:exported="true"
@@ -1418,12 +1424,6 @@
         <!-- ======================================= -->
         <!-- Receivers                               -->
         <!-- ======================================= -->
-        <!-- BACKCHANNEL: Read aloud button on message notifications -->
-        <receiver
-            android:name="net.mikesimone.backchannel.ReadAloudReceiver"
-            android:enabled="true"
-            android:exported="false" />
-
         <receiver
             android:name=".notifications.MarkReadReceiver"
             android:enabled="true"

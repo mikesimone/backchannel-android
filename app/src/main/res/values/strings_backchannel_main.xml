@@ -186,6 +186,10 @@
   <string name="ReadAloud__no_engine_message">Your phone doesn\'t have a text-to-speech engine. Install Google\'s Speech Services to have messages read aloud? It works offline once its voice is downloaded.</string>
   <string name="ReadAloud__no_voice_message">Your phone\'s text-to-speech engine has no voice for this language yet. Download one?</string>
   <string name="ReadAloud__install">Install</string>
+  <string name="ReadAloud__notification_title">Reading aloud</string>
+  <string name="ReadAloud__stop">Stop</string>
+  <!-- Said before the first message when the notification's Read aloud button reads a group chat -->
+  <string name="ReadAloud__in_group">In %1$s.</string>
   <string name="ReadAloud__no_voice_toast">No text-to-speech voice on this phone. Open the message in Backchannel and pick Read aloud to install one.</string>
   <string name="Translate__title">Translation</string>
   <string name="Translate__working">Translating on this phone…</string>

@@ -27,6 +27,7 @@ import org.thoughtcrime.securesms.notifications.RemoteReplyReceiver
 import org.thoughtcrime.securesms.notifications.ReplyMethod
 import org.thoughtcrime.securesms.preferences.widgets.NotificationPrivacyPreference
 import org.thoughtcrime.securesms.recipients.Recipient
+import org.thoughtcrime.securesms.recipients.RecipientUtil
 import org.thoughtcrime.securesms.service.KeyCachingService
 import org.thoughtcrime.securesms.stories.StoryViewerArgs
 import org.thoughtcrime.securesms.stories.viewer.StoryViewerActivity
@@ -185,24 +186,20 @@ data class NotificationConversation(
     return NotificationPendingIntentHelper.getBroadcast(context, (thread.threadId * 2).toInt(), intent, PendingIntentFlags.updateCurrent())
   }
 
-  /** BACKCHANNEL: Read aloud button. Null when the notification may not show message text. */
+  /**
+   * BACKCHANNEL: Read aloud button: reads the messages this notification shows (the last 10), in
+   * order. Null when the notification doesn't show message text (privacy setting, app lock, locked
+   * chat, message request) or shows no messages (only reactions or poll votes).
+   */
   fun getReadAloudIntent(context: Context): PendingIntent? {
-    if (!SignalStore.settings.messageNotificationsPrivacy.isDisplayMessage || KeyCachingService.isLocked() || ChatLock.isLocked(context, recipient.id)) {
+    if (!SignalStore.settings.messageNotificationsPrivacy.isDisplayMessage || KeyCachingService.isLocked() || ChatLock.isLocked(context, recipient.id) || !RecipientUtil.isMessageRequestAccepted(thread.threadId)) {
       return null
     }
 
-    val text = notificationItems.takeLast(5).joinToString("\n") { item ->
-      val body = item.getPrimaryText(context).toString().replace('\uFFFC', ' ').trim()
-      "${item.authorRecipient.getDisplayName(context)}: $body"
-    }
-    if (text.isBlank()) return null
+    val messageIds = notificationItems.filterIsInstance<MessageNotification>().takeLast(net.mikesimone.backchannel.ReadAloudService.MAX_MESSAGES).map { it.id }
+    if (messageIds.isEmpty()) return null
 
-    val intent = Intent(context, net.mikesimone.backchannel.ReadAloudReceiver::class.java)
-      .setAction(net.mikesimone.backchannel.ReadAloudReceiver.ACTION)
-      .putExtra(net.mikesimone.backchannel.ReadAloudReceiver.EXTRA_TEXT, text)
-      .makeUniqueToPreventMerging()
-
-    return NotificationPendingIntentHelper.getBroadcast(context, (thread.threadId * 2).toInt() + 0x10000000, intent, PendingIntentFlags.updateCurrent())
+    return net.mikesimone.backchannel.ReadAloudService.readIntent(context, thread.threadId, messageIds.toLongArray())
   }
 
   fun getQuickReplyIntent(context: Context): PendingIntent? {
