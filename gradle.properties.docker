@@ -3,3 +3,7 @@ org.gradle.configuration-cache=false
 org.gradle.daemon=false
 org.gradle.parallel=false
 systemProp.com.android.tools.r8.deterministicdebugging=true
+# BACKCHANNEL: the project's -Xmx12g plus native memory (R8, lint, Kotlin) outgrew the 16 GB
+# GitHub runner after the Molly 8.34 merge (Gradle daemon killed in lintVitalAnalyzeRelease twice
+# on 2026-12-02). Same flags, smaller heap.
+org.gradle.jvmargs=-Xmx10g -XX:+UseParallelGC -XX:+UnlockExperimentalVMOptions -XX:hashCode=3 -Dcom.android.tools.r8.deterministicdebugging=true
