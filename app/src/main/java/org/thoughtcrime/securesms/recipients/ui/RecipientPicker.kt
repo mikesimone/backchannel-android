@@ -372,7 +372,7 @@ private suspend fun showItemContextMenu(
       // BACKCHANNEL: delete the chat and remove them from your contacts (not a block)
       add(
         ActionItem(
-          iconRes = R.drawable.ic_trash_24,
+          iconRes = CoreUiR.drawable.symbol_trash_24,
           title = context.getString(R.string.DeleteContact__delete_contact),
           tintRes = com.google.android.material.R.attr.colorError,
           action = { callbacks.onDeleteInBackchannel(recipient) }
