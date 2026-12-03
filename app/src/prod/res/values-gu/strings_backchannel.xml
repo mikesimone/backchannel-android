@@ -5,6 +5,7 @@
   <string name="ApkUpdateNotifications_auto_update_success_title">Backchannel સફળતાપૂર્વક અપડેટ થઈ ગયું</string>
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel અપડેટ થવામાં નિષ્ફળ રહ્યું</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Backchannel અપડેટ</string>
+  <string name="AppSettingsScreen__donate_to_signal">Backchannel માટે ફાળો આપો</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel અપડેટ થઈ રહ્યું છે…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">આ કાયમી ધોરણે Backchannel અને મેસેજ નોટિફિકેશનને અનલૉક કરશે.</string>
   <string name="AttachmentKeyboard_signal_has_limited_access">Backchannel પાસે ફોટા અથવા વીડિયોનો મર્યાદિત ઍક્સેસ છે</string>

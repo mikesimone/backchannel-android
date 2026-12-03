@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel 無法更新</string>
   <string name="ApkUpdateNotifications_prompt_install_body">新版本的 Backchannel 現已提供。 輕觸以更新。</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Backchannel 更新</string>
+  <string name="AppSettingsScreen__donate_to_signal">捐款給 Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel 正在更新…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">這將永久解鎖 Backchannel 及訊息通知。</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel 需要獲取權限以顯示你的相片和影片</string>

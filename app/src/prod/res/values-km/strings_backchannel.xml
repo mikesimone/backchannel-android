@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel មិនអាចដំឡើងកំណែបានទេ</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Backchannel មានកំណែថ្មីមួយ។ ចុចដើម្បីដំឡើងកំណែ។</string>
   <string name="ApkUpdateNotifications_prompt_install_title">បច្ចុប្បន្នភាព Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">បរិច្ចាគទៅ Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel កំពុងធ្វើបច្ចុប្បន្នភាព…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">វានឹងដោះសោ Backchannel និងសារជូនដំណឹងជាអចិន្ត្រៃយ៍។</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel ត្រូវការការអនុញ្ញាតដើម្បីបង្ហាញរូបថត និងវីដេអូរបស់អ្នក</string>
@@ -81,7 +82,7 @@
   <string name="DonationReceiptListFragment__if_you_have">ប្រសិនបើអ្នកបានដំឡើង Backchannel ឡើងវិញ បង្កាន់ដៃពីការបរិច្ចាគមុនៗនឹងមិនមានទេ។</string>
   <string name="DozeReminder_this_device_does_not_support_play_services_tap_to_disable_system_battery">ឧបករណ៍នេះ មិនគាំទ្រ Play Services។ ចុច ដើម្បីបិទការបង្កើនប្រសិទ្ធិភាពប្រព័ន្ធថ្ម ដែលរារាំង Backchannel ពីទាញយកសារនានា នៅពេលឧបករណ៍ទុកចោល។</string>
   <string name="EditProfileFragment_deprecated_dialog_body">កំណែ Backchannel នេះបានផុតកំណត់ហើយ។ ដំឡើងកំណែឥឡូវនេះដើម្បីបន្តប្រើប្រាស់ Backchannel។</string>
-  <string name="EditProfileFragment_deprecated_dialog_title">ដំឡើង Backchannel</string>
+  <string name="EditProfileFragment_deprecated_dialog_title">ដំឡើងកំណែ Backchannel</string>
   <string name="EnclaveFailureReminder_update_signal">ដំឡើងកំណែ Backchannel ដើម្បីបន្តប្រើប្រាស់ការបង់ប្រាក់។ សមតុល្យរបស់អ្នកប្រហែលជាមិនមានបច្ចុប្បន្នភាពទេ។</string>
   <string name="EncryptionVerifiedSheet__body_no_longer_unavailable">Backchannel មិនអាចផ្ទៀងផ្ទាត់ការអ៊ីនគ្រីបសម្រាប់ការជជែកនេះដោយស្វ័យប្រវត្តិបានទេ។ នេះអាចបណ្តាលមកពី %1$s បានប្តូរលេខទូរសព្ទរបស់គាត់ ឬការកំណត់ឯកជនភាពនៃលេខទូរសព្ទរបស់គាត់។ ផ្ទៀងផ្ទាត់ការអ៊ីនគ្រីបទាំងសងខាងដោយដៃដោយប្រៀបធៀបលេខនៅលើអេក្រង់មុន ឬស្គែនកូដនៅលើឧបករណ៍របស់គាត់។</string>
   <string name="EncryptionVerifiedSheet__body_success">ចំពោះមនុស្សដែលអ្នកបានភ្ជាប់ទំនាក់ទំនងជាមួយតាមលេខទូរសព្ទ Backchannel អាចបញ្ជាក់ដោយស្វ័យប្រវត្តិថាតើការភ្ជាប់ទំនាក់ទំនងនោះមានសុវត្ថិភាពឬអត់ ដោយប្រើដំណើរការមួយដែលហៅថា តម្លាភាពកូនសោ។ ដើម្បីសុវត្ថិភាពបន្ថែម សូមផ្ទៀងផ្ទាត់ការអ៊ីនគ្រីបទាំងសងខាងដោយដៃដោយប្រៀបធៀបលេខនៅលើអេក្រង់មុន ឬស្គែនកូដនៅលើឧបករណ៍របស់ពួកគេ។</string>
@@ -210,8 +211,8 @@
   <string name="preferences__donate_to_signal">បរិច្ចាគទៅ Backchannel</string>
   <string name="preferences_account_update_signal">ដំឡើងកំណែ Backchannel</string>
   <string name="preferences_app_protection__choose_who_can_see">ជ្រើសរើសអ្នកដែលអាចមើលឃើញលេខទូរសព្ទរបស់អ្នក និងអ្នកណាដែលអាចប្រើវាទាក់ទងអ្នកបាននៅលើ Backchannel។</string>
-  <string name="preferences_automatic_key_verification_body">នៅពេលបើកដំណើរការ Backchannel នឹងព្យាយាមផ្ទៀងផ្ទាត់ដោយស្វ័យប្រវត្តិនូវការអ៊ីនគ្រីបការជជែកមួយទល់មួយ។</string>
-  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">បើសិនបើក Mollyនឹងព្យាយាមចៀសវាងការឃ្លាំមើល។ កុំបើកមុខងារនេះ លុះត្រាអ្នកកំពុងស្ថិតនៅទីតាំងដែល Backchannel ត្រូវបានឃ្លាំមើល។</string>
+  <string name="preferences_automatic_key_verification_body">នៅពេលបើកវា Backchannel នឹងព្យាយាមផ្ទៀងផ្ទាត់ដោយស្វ័យប្រវត្តិនូវការអ៊ីនគ្រីបការជជែកមួយទល់មួយ។</string>
+  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">បើសិនវាបើក នោះ Backchannel នឹងព្យាយាមចៀសវាងការត្រួតពិនិត្យ។ កុំបើកមុខងារនេះ លើកលែងតែអ្នកស្ថិតនៅទីតាំងមួយដែល Backchannel ត្រូវបានត្រួតពិនិត្យ។</string>
   <string name="prompt_passphrase_activity__molly_is_locked">Backchannel ជាប់សោរ</string>
   <string name="prompt_passphrase_activity__screen_lock_is_on">ការចាក់សោអេក្រង់ត្រូវបានបើក ហើយ Backchannel ត្រូវបានធានាសុវត្ថិភាពដោយការកំណត់ចាក់សោឧបករណ៍របស់អ្នក។ ដោះសោ Backchannel តាមធម្មតា តាមវិធីដូចគ្នានឹងពេលដែលអ្នកដោះសោទូរសព្ទរបស់អ្នក ពោលគឺអាចជាការដោះសោមុខ ដោះសោតាមស្នាមម្រាមដៃ លេខកូដសម្ងាត់ ពាក្យសម្ងាត់ ឬលំនាំគំនូស។</string>
   <string name="prompt_passphrase_activity__unlock_signal">ដោះសោ Backchannel</string>

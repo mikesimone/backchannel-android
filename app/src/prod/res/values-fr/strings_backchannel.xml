@@ -6,8 +6,9 @@
   <string name="ApkUpdateNotifications_failed_general_title">Impossible de mettre à jour Backchannel</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Une nouvelle version de Backchannel est disponible. Appuyez pour lancer la mise à jour.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Mise à jour de Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">Faire un don à Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Mise à jour de Backchannel…</string>
-  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Backchannel et les notifications de message seront accessibles en permanence.</string>
+  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">L\'accès à Backchannel et aux notifications de message sera toujours déverrouillé.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Autorisez Backchannel à afficher vos photos et vidéos.</string>
   <string name="AttachmentKeyboard_signal_has_limited_access">Vous n\'avez accordé à Backchannel  qu\'un accès limité à vos photos et vidéos.</string>
   <string name="AttachmentManager_signal_allow_signal_access_location">Autorisez Backchannel à accéder à votre position.</string>
@@ -73,7 +74,7 @@
   <string name="DeprecatedNotificationJob_this_version_of_signal_has_expired">Cette version de Backchannel est arrivée à expiration. Pour passer à la nouvelle version et continuer d\'échanger des messages, appuyez sur cette notification.</string>
   <string name="DeprecatedNotificationJob_update_signal">Mettez à jour Backchannel</string>
   <string name="DeprecatedSdkBanner_body">Votre version d\'Android n\'est plus compatible avec Backchannel. Pour continuer d\'utiliser Backchannel, veuillez mettre à jour votre version d\'Android ou utiliser un appareil plus récent.</string>
-  <string name="DeviceSpecificNotificationBottomSheet__disable_battery_optimizations">Pour être averti de la réception de messages dès leur arrivée, désactivez l’optimisation de la batterie pour Backchannel. Appuyez sur \"Continuer\" pour afficher les instructions propres à votre appareil.</string>
+  <string name="DeviceSpecificNotificationBottomSheet__disable_battery_optimizations">Pour être averti de la réception de messages dès leur arrivée, désactivez l\'optimisation de la batterie pour Backchannel. Appuyez sur \"Continuer\" pour afficher les instructions propres à votre appareil.</string>
   <string name="DeviceTransferInstructions__to_transfer_open_signal_on_your_old_android_device">Pour transférer votre compte, ouvrez Backchannel sur votre ancien appareil Android, puis sélectionnez \"Transférer le compte\".</string>
   <string name="DeviceTransferProgress__cannot_transfer_from_newer_signal">Transfert impossible depuis une version plus récente de Backchannel.</string>
   <string name="DeviceTransferSetup__location_permission_required">Pour détecter votre ancien appareil et s\'y connecter, Backchannel a besoin de l\'autorisation \"Localisation\".</string>
@@ -229,7 +230,7 @@
   <string name="preferences__donate_to_signal">Faire un don à Backchannel</string>
   <string name="preferences__protect_molly_database_with_a_passphrase">Protéger la base de données de Backchannel avec une phrase secrète</string>
   <string name="preferences_account_update_signal">Mettre à jour Backchannel</string>
-  <string name="preferences_app_protection__choose_who_can_see">Choisissez qui peut voir votre numéro de téléphone et qui peut l’utiliser pour vous rechercher sur Backchannel.</string>
+  <string name="preferences_app_protection__choose_who_can_see">Choisissez qui peut voir votre numéro de téléphone et qui peut l\'utiliser pour vous rechercher sur Backchannel.</string>
   <string name="preferences_automatic_key_verification_body">Lorsque cette option est activée, Backchannel tente de vérifier automatiquement le chiffrement des conversations individuelles.</string>
   <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Lorsque cette option est activée, Backchannel tente de contourner la censure. Ne l\'activez que si vous vous trouvez dans une zone géographique où Backchannel est censuré.</string>
   <string name="prompt_passphrase_activity__molly_is_locked">Backchannel est verrouillée</string>

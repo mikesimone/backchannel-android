@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel അപ്ഡേറ്റ് ചെയ്യാനായില്ല</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Backchannel-ന്റെ ഒരു പുതിയ പതിപ്പ് ലഭ്യമാണ്. അപ്ഡേറ്റ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Backchannel അപ്‌ഡേറ്റ്</string>
+  <string name="AppSettingsScreen__donate_to_signal">Backchannel-ന് സംഭാവന നൽകുക</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel അപ്ഡേറ്റ് ചെയ്യുന്നു…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">ഇത് Backchannel, സന്ദേശ അറിയിപ്പുകളെ ശാശ്വതമായി അൺലോക്ക് ചെയ്യും.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">നിങ്ങളുടെ ഫോട്ടോകളും വീഡിയോകളും കാണിക്കാൻ Backchannel-ന് അനുമതി ആവശ്യമാണ്</string>
@@ -216,7 +217,7 @@
   <string name="preferences_account_update_signal">Backchannel അപ്ഡേറ്റ് ചെയ്യുക</string>
   <string name="preferences_app_protection__choose_who_can_see">നിങ്ങളുടെ ഫോൺ നമ്പർ ആർക്കൊക്കെ കാണാനാകുമെന്നും ആർക്കൊക്കെ നിങ്ങളെ Backchannel-ൽ ബന്ധപ്പെടാനാകുമെന്നും തിരഞ്ഞെടുക്കൂ.</string>
   <string name="preferences_automatic_key_verification_body">പ്രവർത്തനക്ഷമമാക്കുമ്പോൾ, 1:1 ചാറ്റുകളുടെ എൻക്രിപ്ഷൻ ഓട്ടോമാറ്റിയ്ക്കായി പരിശോധിച്ചുറപ്പിക്കാന്‍ Backchannel ശ്രമിക്കും.</string>
-  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">പ്രാപ്യമാക്കിയിട്ടുണ്ടെങ്കിൽ, സെൻസർഷിപ്പ് ഒഴിവാക്കാൻ Backchannel ശ്രമം നടത്തും. Backchannel സെൻസർ ചെയ്യുന്ന ഒരു ലൊക്കേഷനിൽ ആണ് നിങ്ങളെങ്കിൽ ഈ ഫീച്ചർ പ്രാപ്യമാക്കരുത്.</string>
+  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">പ്രവർത്തനക്ഷമമാക്കിയാൽ, സെൻസർഷിപ്പ് ഒഴിവാക്കാൻ Backchannel ശ്രമം നടത്തും. Backchannel സെൻസർ ചെയ്യുന്ന ഒരു ലൊക്കേഷനിൽ ആണ് നിങ്ങളെങ്കിൽ ഈ സവിശേഷത പ്രവർത്തനക്ഷമമാക്കരുത്.</string>
   <string name="prompt_passphrase_activity__molly_is_locked">Backchannel പൂട്ടിയിരിക്കുന്നൂ</string>
   <string name="prompt_passphrase_activity__screen_lock_is_on">സ്‌ക്രീൻ ലോക്ക് ഓണാണ്, നിങ്ങളുടെ ഉപകരണ ലോക്ക് ക്രമീകരണങ്ങൾ വഴി Backchannel സുരക്ഷിതമായി പരിരക്ഷിക്കപ്പെട്ടിരിക്കുന്നു. സാധാരണയായി നിങ്ങളുടെ ഫോൺ അൺലോക്ക് ചെയ്യുന്ന അതേ രീതിയിൽ Backchannel-ഉം അൺലോക്ക് ചെയ്യുക, ഇത് ഫേസ് അൺലോക്ക്, ഫിംഗർപ്രിൻ്റ് അൺലോക്ക്, ഒരു PIN, പാസ്‌വേഡ് അല്ലെങ്കിൽ പാറ്റേൺ എന്നിവയിലായിരിക്കാം.</string>
   <string name="prompt_passphrase_activity__unlock_signal">Backchannel അൺലോക്ക് ചെയ്യുക</string>

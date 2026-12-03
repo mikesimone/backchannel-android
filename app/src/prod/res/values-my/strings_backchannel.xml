@@ -7,8 +7,9 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel ကို အပ်ဒိတ်လုပ်ခြင်း မအောင်မြင်ပါ</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Backchannel ဗားရှင်းအသစ် ရနိုင်ပါပြီ။ အပ်ဒိတ်လုပ်ရန် နှိပ်ပါ။</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Backchannel ဗားရှင်းအသစ်</string>
+  <string name="AppSettingsScreen__donate_to_signal">Backchannel ကို လှူဒါန်းရန်</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel ကို အပ်ဒိတ်လုပ်နေသည်…</string>
-  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">ယင်းသည် Backchannel နှင့် စာတိုအသိပေးချက်များကို အမြဲဖွင့်ထားပါလိမ့်မည်။</string>
+  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">ယင်းသည် Backchannel နှင့် မက်ဆေ့ချ် အသိပေးချက်များကို အမြဲဖွင့်ထားပါလိမ့်မည်။</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel သည် သင်၏ဓာတ်ပုံနှင့် ဗီဒီယိုများကိုပြသရန် ခွင့်ပြုချက်လိုအပ်သည်</string>
   <string name="AttachmentKeyboard_signal_has_limited_access">Backchannel သည် သင့်ဓာတ်ပုံနှင့် ဗီဒီယိုများအား ရယူသုံးစွဲခွင့် အကန့်အသတ်ရှိနေသည်</string>
   <string name="AttachmentManager_signal_allow_signal_access_location">သင့်တည်နေရာကို ပေးပို့ရန် Backchannel ကို ဝင်ရောက်ခွင့်ပြုပါ။</string>
@@ -210,8 +211,8 @@
   <string name="preferences__donate_to_signal">Backchannel ကို လှူဒါန်းရန်</string>
   <string name="preferences_account_update_signal">Backchannel ကို အပ်ဒိတ်လုပ်ရန်</string>
   <string name="preferences_app_protection__choose_who_can_see">သင့်ဖုန်းနံပါတ်ကို မြင်နိုင်သူများနှင့် Backchannel တွင် ထိုနံပါတ်ဖြင့် သင့်ထံသို့ ဆက်သွယ်နိုင်သူများကို ရွေးချယ်ပါ။</string>
-  <string name="preferences_automatic_key_verification_body">ဖွင့်ထားသည့်အခါ Backchannel သည် 1:1 chats များ၏ ကုဒ်ပြောင်းဝှက်ခြင်းကို အလိုအလျောက် အတည်ပြုရန် ကြိုးစားပါလိမ့်မည်။</string>
-  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">ဒါကိုဖွင့်ထားပါက signal အနေဖြင့် ပိတ်ထားခြင်းများကို ကျော်သွားရန်ကြိုးစားပါလိမ့်မည်။ Backchannel အားပိတ်ထားသောနေရာတွင်အသုံးပြုနေခြင်းမဟုတ်ပါက ဒါကိုသုံးရန်မလိုပါ။</string>
+  <string name="preferences_automatic_key_verification_body">ဖွင့်ထားသည့်အခါ Backchannel သည် 1:1 ချက်(တ်)များ၏ ကုဒ်ပြောင်းဝှက်ခြင်းကို အလိုအလျောက် အတည်ပြုရန် ကြိုးစားပါလိမ့်မည်။</string>
+  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">ဖွင့်ထားပါက Backchannel အနေဖြင့် ဆင်ဆာရှောင်တိမ်းမှု ပြုလုပ်ရန် ကြိုးပမ်းပါလိမ့်မည်။ Backchannel အားပိတ်ထားသောနေရာတွင် အသုံးပြုနေခြင်းမဟုတ်ပါက ဒါကိုသုံးရန်မလိုပါ။</string>
   <string name="prompt_passphrase_activity__molly_is_locked">Backchannel လော့နေပါသည်</string>
   <string name="prompt_passphrase_activity__screen_lock_is_on">မျက်နှာပြင်လော့ခ်ချထားပြီး Backchannel ကို သင့်စက်၏ လော့ခ်ဆက်တင်ဖြင့် လုံခြုံစွာ ကာကွယ်ထားပါသည်။ Backchannel ကို သင့်ဖုန်းအား ပုံမှန်လော့ခ်ဖွင့်သကဲ့သို့ပင် မျက်နှာဖြင့် လော့ခ်ဖွင့်ခြင်း လက်ဗွေဖြင့် လော့ခ်ဖွင့်ခြင်း၊ PIN တစ်ခု၊ စကားဝှက် သို့မဟုတ် ပုံစံတို့ဖြင့် လော့ခ်ဖွင့်နိုင်သည်။</string>
   <string name="prompt_passphrase_activity__unlock_signal">Backchannel ကို ပြန်ဖွင့်ပါ</string>

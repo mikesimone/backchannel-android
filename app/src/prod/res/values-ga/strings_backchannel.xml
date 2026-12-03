@@ -7,8 +7,9 @@
   <string name="ApkUpdateNotifications_failed_general_title">Theip ar nuashonrú Backchannel</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Tá leagan nua de Backchannel ar fáil. Tapáil lena nuashonrú.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Nuashonrú Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">Tabhair airgead do Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Tá Backchannel ag nuashonrú…</string>
-  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Baineann sé seo glas de Backchannel agus de fógraí teachtaireachta go deo.</string>
+  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Bainfidh sé seo an glas de Backchannel agus d\'fhógraí teachtaireachta go deo.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Teastaíonn cead ó Backchannel chun do ghrianghraif agus físeáin a thaispeáint</string>
   <string name="AttachmentKeyboard_signal_has_limited_access">Tá rochtain theoranta ag Backchannel ar ghrianghraif nó físeáin</string>
   <string name="AttachmentManager_signal_allow_signal_access_location">Tabhair cead rochtana do Backchannel chun do shuíomh a sheoladh.</string>
@@ -237,7 +238,7 @@
   <string name="preferences_account_update_signal">Nuashonraigh Backchannel</string>
   <string name="preferences_app_protection__choose_who_can_see">Roghnaigh na daoine atá in ann d\'uimhir ghutháin a fheiceáil agus teagmháil a dhéanamh leat ar Backchannel léi.</string>
   <string name="preferences_automatic_key_verification_body">Agus é cumasaithe, déanfaidh Backchannel iarracht criptiú comhráite 1:1 a fhíorú go huathoibríoch.</string>
-  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Leis an rogha seo, déanfaidh Backchannel iarracht an chinsireacht a shárú. Ná húsáid an rogha seo mura bhfuil tú i dtír a dhéanann cinsireacht ar Backchannel.</string>
+  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Leis an rogha seo, déanfaidh Backchannel iarracht an chinsireacht a shárú. Ná cumasaigh an ghné seo ach amháin más i dtír a dhéanann cinsireacht ar Backchannel thú.</string>
   <string name="prompt_passphrase_activity__molly_is_locked">Tá Backchannel faoi ghlas</string>
   <string name="prompt_passphrase_activity__screen_lock_is_on">Tá glas scáileáin air agus tá Backchannel slán sábháilte le socruithe glasála do ghléis. Díghlasáil Backchannel ar an mbealach céanna a dhíghlasálann tú do ghuthán de ghnáth, bíodh sin le d\'aghaidh, do mhéarlorg, UAP, pasfhocal nó patrún.</string>
   <string name="prompt_passphrase_activity__unlock_signal">Díghlasáil Backchannel</string>

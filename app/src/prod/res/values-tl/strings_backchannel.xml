@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Failed ang pag-update ng Backchannel</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Available na ang bagong version ng Backchannel. I-tap para mag-update.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Update sa Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">Mag-donate sa Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Nag-u-update ang Backchannel…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Permanente nitong i-u-unlock ang Backchannel at ang message notifications.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Kailangan ng Backchannel ng pahintulot para maipakita ang photos at videos mo</string>
@@ -218,7 +219,7 @@
   <string name="preferences_account_update_signal">I-update ang Backchannel</string>
   <string name="preferences_app_protection__choose_who_can_see">Piliin kung sinong pwedeng makakita ng phone number mo at kung sinong pwedeng kumontak sa \'yo sa Backchannel gamit ito.</string>
   <string name="preferences_automatic_key_verification_body">Kapag naka-enable ito, susubukan ng Backchannel na i-verify automatically ang encryption ng 1:1 chats.</string>
-  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Kung gumagana, susubukin ng Backchannel na ikutan ang censorship. Huwag paganahin ang feature na ito maliban na lang kung ika\'y nasa lugar na naka-censor ang Backchannel.</string>
+  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Kapag naka-enable ito, susubukan ng Backchannel na iwasan ang censorship. Huwag paganahin ang feature na ito maliban na lang kung ika\'y nasa lugar na naka-censor ang Backchannel.</string>
   <string name="prompt_passphrase_activity__molly_is_locked">Naka-lock ang Backchannel</string>
   <string name="prompt_passphrase_activity__screen_lock_is_on">Naka-on ang screen lock at safely secured ang Backchannel gamit ang iyong device lock settings. I-unlock ang Backchannel gaya nang kung paano mo ina-unlock ang iyong phone, maaaring sa pamamagitan ng Face Unlock, Fingerprint Unlock, PIN, password o pattern.</string>
   <string name="prompt_passphrase_activity__unlock_signal">I-unlock ang Backchannel</string>

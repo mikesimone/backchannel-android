@@ -6,6 +6,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel 업데이트 실패</string>
   <string name="ApkUpdateNotifications_prompt_install_body">새 Backchannel 버전을 이용할 수 있습니다. 탭하여 업데이트하세요.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Backchannel 업데이트</string>
+  <string name="AppSettingsScreen__donate_to_signal">Backchannel 후원하기</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel 업데이트 중…</string>
   <string name="AttachmentSaver__media_offloaded_message">\'Backchannel 저장 공간 최적화\' 기능이 켜져 있어, 이 미디어가 기기에서 오프로드되었습니다. 항목을 한 번에 하나씩 저장하거나, \'Backchannel 저장 공간 최적화\' 기능을 해제하여 모든 미디어를 한꺼번에 기기에 다운로드하세요.</string>
   <string name="AttachmentSaver__some_media_offloaded_message">\'Backchannel 저장 공간 최적화\' 기능이 켜져 있어, 선택한 미디어 중 일부가 기기에서 오프로드되었습니다. 항목을 한 번에 하나씩 저장하거나, \'Backchannel 저장 공간 최적화\' 기능을 해제하여 모든 미디어를 한꺼번에 기기에 다운로드하세요.</string>

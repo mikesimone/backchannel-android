@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel gagal dikemas kini</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Versi baharu Backchannel tersedia. Ketik untuk mengemas kini.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Kemas kini Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">Derma kepada Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel sedang mengemas kini…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Ini akan membuka kunci Backchannel dan pemberitahuan mesej secara kekal.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel perlukan kebenaran anda untuk menunjukkan gambar dan video anda</string>

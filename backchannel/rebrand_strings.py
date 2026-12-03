@@ -48,6 +48,10 @@ def overlay_for(values_dir_name):
         if not d.is_dir():
             continue
         for f in sorted(d.glob("strings*.xml")):
+            if f.name.startswith("strings_backchannel"):
+                # Our own strings: where they say "Molly" they mean Molly
+                # (What's New: "built on the latest Signal and Molly").
+                continue
             text = f.read_text(encoding="utf-8")
             m = ROOT_TAG.search(text)
             if m and "xmlns" in m.group(0) and root_tag == "<resources>":

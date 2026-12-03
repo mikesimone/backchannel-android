@@ -4,6 +4,7 @@
   <string name="AllowNotificationsScreen__signal_would_like_to_request_the_notification_permission">Backchannel želi pridobiti dovoljenje za pošiljanje obvestil. To omogoča, da vaša naprava prikaže obvestila, ko prejmete nova sporočila.</string>
   <string name="ApkUpdateNotifications_auto_update_success_title">Backchannel je bil uspešno posodobljen</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Nadgradnja aplikacije Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">Podprite Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Aplikacija Backchannel se posodablja …</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">S tem boste odklenili aplikacijo Backchannel in obvestila o sporočilih.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel potrebuje dovoljenje za prikaz vaših fotografij in videoposnetkov</string>

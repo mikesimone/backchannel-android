@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel güncellenemedi</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Backchannel\'in yeni bir sürümü mevcut. Güncellemek için dokun.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Backchannel güncellemesi</string>
+  <string name="AppSettingsScreen__donate_to_signal">Backchannel\'a Bağış Yap</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel güncelleniyor…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Bu işlem Backchannel ve ileti bildirimlerinin kilidini kalıcı olarak açacaktır.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel\'in fotoğraflarını ve videolarını göstermek için izne ihtiyacı var</string>
@@ -232,7 +233,7 @@
   <string name="preferences_account_update_signal">Backchannel\'ı Güncelle</string>
   <string name="preferences_app_protection__choose_who_can_see">Telefon numaranı kimlerin görebileceğini ve seninle kimlerin Backchannel üzerinden iletişim kurabileceğini seç.</string>
   <string name="preferences_automatic_key_verification_body">Etkinleştirildiğinde, Backchannel bire bir sohbetlerin şifrelemesini otomatik olarak doğrulamaya çalışacaktır.</string>
-  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Etkinleştirildiğinde, Backchannel sansürü atlatmaya çalışacaktır. Backchannel\'in sansürlendiği bir konumda olmadığınız sürece bu özelliği etkinleştirmeyin.</string>
+  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Etkinleştirildiğinde, Backchannel sansürü atlatmaya çalışacaktır. Backchannel\'ın sansürlendiği bir konumda olmadığınız sürece bu özelliği etkinleştirmeyin.</string>
   <string name="prompt_passphrase_activity__molly_is_locked">Backchannel kilitli</string>
   <string name="prompt_passphrase_activity__screen_lock_is_on">Ekran kilidi açık ve Backchannel cihazının kilit ayarlarıyla güvenli bir şekilde korunuyor. Backchannel\'in kilidini, normalde telefonunun kilidini açtığın aynı şekilde aç; bu Yüzle Kilit Açma, Parmak İziyle Kilit Açma, PIN, parola veya desen ile olabilir.</string>
   <string name="prompt_passphrase_activity__unlock_signal">Backchannel\'in Kilidini Aç</string>

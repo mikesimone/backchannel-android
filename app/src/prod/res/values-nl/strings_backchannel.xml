@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel kan niet worden bijgewerkt</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Er is een nieuwe versie van Backchannel beschikbaar. Tik om bij te werken.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Nieuwe versie van Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">Aan Backchannel doneren</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel wordt nu bijgewerkt…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Hierdoor zijn de Backchannel-app en berichtmeldingen niet langer vergrendeld.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel heeft toestemming nodig om je afbeeldingen en video\'s te kunnen weergeven</string>

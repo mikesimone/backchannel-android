@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel kunne ikke opdateres</string>
   <string name="ApkUpdateNotifications_prompt_install_body">En ny version af Backchannel er tilgængelig. Tryk for at opdatere.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Opdater Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">Donér til Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel opdaterer …</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Dette låser permanent op for Backchannel og besked-notifikationer.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel skal have tilladelse til at vise dine billeder og videoer</string>

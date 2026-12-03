@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel আপডেট করতে ব্যর্থ হয়েছে</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Backchannel-এর একটি নতুন সংস্করণ পাওয়া যাচ্ছে। আপডেট করতে ট্যাপ করুন।</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Backchannel আপডেট</string>
+  <string name="AppSettingsScreen__donate_to_signal">Backchannel-এ ডোনেট করুন</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">এটি স্থায়ীভাবে Backchannel এবং বার্তা নোটিফিকেশনগুলিকে আনলক করবে।</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">আপনার ছবি ও ভিডিও দেখানোর জন্য Backchannel-এর অনুমতি প্রয়োজন</string>
   <string name="AttachmentKeyboard_signal_has_limited_access">ছবি বা ভিডিওতে Backchannel-এর সীমিত অ্যাক্সেস রয়েছে</string>

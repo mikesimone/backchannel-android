@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Cập nhật Backchannel không thành công</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Đã có phiên bản mới của Backchannel. Nhấn để cập nhật.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Cập nhật Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">Ủng hộ Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel đang cập nhật…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Thao tác này sẽ vĩnh viễn mở khóa Backchannel và thông báo tin nhắn.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel cần quyền để hiển thị ảnh và video của bạn</string>
