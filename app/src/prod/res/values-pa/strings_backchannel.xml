@@ -7,8 +7,9 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel ਨੂੰ ਅੱਪਡੇਟ ਕਰਨਾ ਅਸਫਲ ਰਿਹਾ</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Backchannel ਦਾ ਨਵਾਂ ਵਰਜ਼ਨ ਉਪਲਬਧ ਹੈ। ਅੱਪਡੇਟ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ।</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Backchannel ਅੱਪਡੇਟ</string>
+  <string name="AppSettingsScreen__donate_to_signal">Backchannel ਨੂੰ ਦਾਨ ਦਿਓ</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel ਅੱਪਡੇਟ ਹੋ ਰਿਹਾ ਹੈ…</string>
-  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">ਇਹ ਹਮੇਸ਼ਾ ਲਈ Backchannel ਅਤੇ ਸੁਨੇਹਾ ਨੋਟੀਫਿਕੇਸ਼ਨ ਨੂੰ ਅਣ-ਲਾਕ ਕਰ ਦੇਵੇਗਾ।</string>
+  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">ਅਜਿਹਾ ਕਰਨ \'ਤੇ Backchannel ਅਤੇ ਸੁਨੇਹੇ ਦੀਆਂ ਸੂਚਨਾਵਾਂ ਨੂੰ ਸਥਾਈ ਤੌਰ \'ਤੇ ਅਨਲੌਕ ਕਰ ਦਿੱਤਾ ਜਾਵੇਗਾ।</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">ਤੁਹਾਡੀਆਂ ਫ਼ੋਟੋਆਂ ਅਤੇ ਵੀਡੀਓ ਦਿਖਾਉਣ ਲਈ Backchannel ਨੂੰ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ</string>
   <string name="AttachmentKeyboard_signal_has_limited_access">Backchannel ਕੋਲ ਫ਼ੋਟੋਆਂ ਜਾਂ ਵੀਡੀਓ ਤੱਕ ਸੀਮਿਤ ਪਹੁੰਚ ਹੈ</string>
   <string name="AttachmentManager_signal_allow_signal_access_location">ਆਪਣਾ ਟਿਕਾਣਾ ਭੇਜਣ ਲਈ Backchannel ਨੂੰ ਉਸ ਤੱਕ ਪਹੁੰਚ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।</string>
@@ -142,7 +143,7 @@
   <string name="NotificationBarManager__establishing_signal_call">Backchannel ਕਾਲ ਸਥਾਪਤ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ</string>
   <string name="NotificationBarManager__starting_signal_call_service">Backchannel ਕਾਲ ਸੇਵਾ ਸ਼ੁਰੂ ਹੋ ਰਹੀ ਹੈ</string>
   <string name="NotificationBarManager__stopping_signal_call_service">Backchannel ਕਾਲ ਸੇਵਾ ਬੰਦ ਹੋ ਰਹੀ ਹੈ</string>
-  <string name="NotificationSettingsFragment__to_enable_notifications">ਸੂਚਨਾਵਾਂ ਨੂੰ ਚਾਲੂ ਕਰਨ ਲਈ, Backchannel ਨੂੰ ਉਹਨਾਂ ਨੂੰ ਦਿਖਾਉਣ ਦੀ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ।</string>
+  <string name="NotificationSettingsFragment__to_enable_notifications">ਸੂਚਨਾਵਾਂ ਨੂੰ ਸਮਰੱਥ ਕਰਨ ਲਈ, Backchannel ਨੂੰ ਉਹਨਾਂ ਨੂੰ ਦਿਖਾਉਣ ਦੀ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ।</string>
   <string name="Notification_youve_reached_your_backup_storage_limit">ਤੁਸੀਂ ਆਪਣੀ ਬੈਕਅੱਪ ਸਟੋਰੇਜ ਦੀ ਸੀਮਾ \'ਤੇ ਪਹੁੰਚ ਗਏ ਹੋ। ਚੈਟਾਂ ਅਤੇ ਮੀਡੀਆ ਦਾ ਬੈਕਅੱਪ ਲੈਣਾ ਜਾਰੀ ਰੱਖਣ ਲਈ Backchannel ਵਿੱਚ ਥਾਂ ਖਾਲੀ ਕਰੋ।</string>
   <string name="NotificationsSettingsFragment__mollysocket_server">Backchannel-ਸਾਕਟ ਸਰਵਰ</string>
   <string name="OldDeviceTransferInstructions__download_signal_on_your_new_android_device">ਆਪਣੇ ਨਵੇਂ Android ਡਿਵਾਈਸ ਉੱਤੇ Backchannel ਡਾਊਨਲੋਡ ਕਰੋ</string>
@@ -232,8 +233,8 @@
   <string name="preferences__protect_molly_database_with_a_passphrase">ਮੋਲੀ(Backchannel) ਦੇ ਡਾਟਾਬੇਸ ਨੂੰ ਵਾਕ ਨਾਲ ਸੁਰੱਖਿਅਤ ਕਰੋ</string>
   <string name="preferences_account_update_signal">Backchannel ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ</string>
   <string name="preferences_app_protection__choose_who_can_see">ਚੁਣੋ ਕਿ ਤੁਹਾਡਾ ਫ਼ੋਨ ਨੰਬਰ ਕੌਣ ਦੇਖ ਸਕਦਾ ਹੈ ਅਤੇ ਕੌਣ ਤੁਹਾਡੇ ਨਾਲ Backchannel \'ਤੇ ਸੰਪਰਕ ਕਰ ਸਕਦਾ ਹੈ।</string>
-  <string name="preferences_automatic_key_verification_body">ਸਮਰੱਥ ਹੋਣ \'ਤੇ, Backchannel ਆਪਣੇ-ਆਪ 1:1 ਚੈਟਾਂ ਦੀ ਇਨਕ੍ਰਿਪਸ਼ਨ ਦੀ ਤਸਦੀਕ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੇਗਾ।</string>
-  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">ਸਮਰੱਥ ਕੀਤੇ ਹੋਣ \'ਤੇ, Backchannel ਸੈਂਸਸ਼ਿਪ ਨੂੰ ਝਾਂਸਾ ਦੇਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੇਗੀ. ਇਸ ਫੀਚਰ ਨੂੰ ਸਮਰੱਥ ਨਾ ਕਰੋ ਜਦੋਂ ਤੱਕ ਕਿ ਤੁਸੀਂ ਕਿਸੇ ਅਜਿਹੇ ਟਿਕਾਣੇ \'ਤੇ ਨਾ ਹੋਵੋ ਜਿੱਥੇ Backchannel ਸੈਂਸਰਡ ਹੋਵੇ.</string>
+  <string name="preferences_automatic_key_verification_body">ਜਦੋਂ ਸਮਰੱਥ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਤਾਂ Backchannel ਆਪਣੇ-ਆਪ 1:1 ਚੈਟਾਂ ਦੀ ਇਨਕ੍ਰਿਪਸ਼ਨ ਦੀ ਤਸਦੀਕ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੇਗਾ।</string>
+  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">ਜੇਕਰ ਸਮਰੱਥ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਤਾਂ Backchannel ਵੱਲੋਂ ਸੈਂਸਰਸ਼ਿਪ ਨੂੰ ਝਾਂਸਾ ਦੇਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ ਜਾਵੇਗੀ। ਇਸ ਫੀਚਰ ਨੂੰ ਉਦੋਂ ਤੱਕ ਸਮਰੱਥ ਨਾ ਕਰੋ ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਕਿਸੇ ਅਜਿਹੇ ਟਿਕਾਣੇ \'ਤੇ ਨਾ ਹੋਵੋ ਜਿੱਥੇ Backchannel ਸੈਂਸਰ ਕੀਤਾ ਗਿਆ ਹੈ।</string>
   <string name="prompt_passphrase_activity__molly_is_locked">Backchannel ਲਾਕ ਹੈ</string>
   <string name="prompt_passphrase_activity__screen_lock_is_on">ਸਕ੍ਰੀਨ ਲੌਕ ਚਾਲੂ ਹੈ ਅਤੇ Backchannel ਨੂੰ ਤੁਹਾਡੇ ਡਿਵਾਈਸ ਦੀਆਂ ਲੌਕ ਸੈਟਿੰਗਾਂ ਨਾਲ ਸੁਰੱਖਿਆ ਹੈ। Backchannel ਨੂੰ ਉਸੇ ਤਰ੍ਹਾਂ ਅਨਲੌਕ ਕਰੋ ਜਿਵੇਂ ਤੁਸੀਂ ਆਪਣੇ ਫ਼ੋਨ ਨੂੰ ਅਨਲੌਕ ਕਰਦੇ ਹੋ। ਅਜਿਹਾ ਤੁਸੀਂ ਫੇਸ ਅਨਲੌਕ, ਫਿੰਗਰਪ੍ਰਿੰਟ ਅਨਲੌਕ, PIN, ਪਾਸਵਰਡ ਜਾਂ ਪੈਟਰਨ ਰਾਹੀਂ ਕਰ ਸਕਦੇ ਹੋ।</string>
   <string name="prompt_passphrase_activity__unlock_signal">Backchannel ਨੂੰ ਅਨਲੌਕ ਕਰੋ</string>

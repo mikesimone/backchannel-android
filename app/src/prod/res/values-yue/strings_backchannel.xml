@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel 更新失敗</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Backchannel 出咗新版本喇。 㩒一下就可以更新。</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Backchannel 更新</string>
+  <string name="AppSettingsScreen__donate_to_signal">課金 Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel 更新緊…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">咁樣以後 Backchannel 同埋訊息通知就唔會再上鎖㗎喇。</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel 要有權限先可以顯示你嘅相片同影片</string>

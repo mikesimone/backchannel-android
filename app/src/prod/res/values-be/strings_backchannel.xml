@@ -7,8 +7,9 @@
   <string name="ApkUpdateNotifications_failed_general_title">Не атрымалася абнавіць Backchannel</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Даступная новая версія Backchannel. Націсніце, каб абнавіць.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Абнаўленне Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">Ахвяраваць для Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Ідзе абнаўленне Backchannel…</string>
-  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Пасля гэтага праграма Backchannel і яе апавяшчэння заўсёды будуць бачныя без уводу пароля.</string>
+  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Пасля гэтага праграма Backchannel і апавяшчэнні аб паведамленнях заўсёды будуць бачныя без уводу пароля.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel патрабуе дазволу, каб паказаць вашы фота і відэа</string>
   <string name="AttachmentKeyboard_signal_has_limited_access">Backchannel мае абмежаваны доступ да фота ці відэа</string>
   <string name="AttachmentManager_signal_allow_signal_access_location">Дазвольце Backchannel доступ, каб адправіць карыстальнікам месца, дзе вы знаходзіцеся.</string>
@@ -219,7 +220,7 @@
   <string name="preferences__donate_to_signal">Ахвяраваць для Backchannel</string>
   <string name="preferences_account_update_signal">Абнавіць Backchannel</string>
   <string name="preferences_app_protection__choose_who_can_see">Выберыце тых, хто можа бачыць ваш нумар тэлефона і хто можа па ім звязвацца з вамі праз Backchannel.</string>
-  <string name="preferences_automatic_key_verification_body">Калі гэта функцыя ўключана, Backchannel будзе спрабаваць аўтаматычна правяраць шыфраванне прыватных чатаў.</string>
+  <string name="preferences_automatic_key_verification_body">Калі гэта функцыя ўключана, Backchannel будзе спрабаваць аўтаматычна правяраць шыфраванне асабістых чатаў.</string>
   <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Калі ўключыць гэтую опцыю, Backchannel будзе спрабаваць абысці цэнзуру (блакіроўку правайдарам). Не ўключайце яе, калі там, дзе вы знаходзіцеся, Backchannel не блакуецца.</string>
   <string name="prompt_passphrase_activity__screen_lock_is_on">Блакіроўка экрана ўключана, і з дапамогай наладаў блакіроўкі прылады Backchannel надзейна абаронены. Разблакіруйце Backchannel так, як вы звычайна разблакіруеце свой тэлефон: з дапамогай распазнавання твару, разблакіроўкі адбіткам пальца, PIN-кода, пароля або графічнага ключа.</string>
   <string name="prompt_passphrase_activity__unlock_signal">Разблакіраваць Backchannel</string>

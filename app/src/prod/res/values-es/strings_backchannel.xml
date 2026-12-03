@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel no se ha podido actualizar.</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Una nueva versión de Backchannel está disponible. Toca para actualizar.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Actualización de Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">Haz una donación a Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel se está actualizando…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Se desbloqueará Backchannel y las notificaciones de mensajes de forma permanente.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel necesita permiso para mostrar tus fotos y vídeos</string>
@@ -169,9 +170,9 @@
   <string name="PaymentsTransferFragment__to_scan_a_qr_code_signal_needs">Para escanear el código QR, Backchannel necesita acceso a la cámara.</string>
   <string name="PaymentsTransferFragment__to_scan_a_qr_code_signal_needs_access_to_the_camera">Para escanear códigos QR, Backchannel necesita acceso a la cámara.</string>
   <string name="PaymentsTransferFragment__you_cant_transfer_to_your_own_signal_wallet_address">No puedes transferir a tu propia cartera de Backchannel. Introduce la dirección de la cartera de tu cuenta en una plataforma de intercambio que admita MobileCoin.</string>
-  <string name="PinEntryScreen__contact_support_email_subject">Registrarte en Backchannel: Ayuda con el PIN en Android</string>
+  <string name="PinEntryScreen__contact_support_email_subject">Registro en Backchannel: Ayuda con el PIN en Android</string>
   <string name="PinEntryScreen__enter_the_pin_you_created">Introduce el PIN que creaste cuando instalaste Backchannel por primera vez.</string>
-  <string name="PinRestoreEntryFragment_signal_registration_need_help_with_pin">Registrarte en Backchannel: Ayuda con el PIN en Android</string>
+  <string name="PinRestoreEntryFragment_signal_registration_need_help_with_pin">Registro en Backchannel: Ayuda con el PIN en Android</string>
   <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Bloquear el acceso de Backchannel con huella dactilar o reconocimiento facial</string>
   <string name="PrivacySettingsScreen__signal">Backchannel</string>
   <string name="ProfileNameBottomSheet__signal_cant_verify">Backchannel no puede verificar los nombres ni las fotos.</string>
@@ -181,7 +182,7 @@
   <string name="ReRegistrationScannedDialog__the_device_you_are_transferring_to_is_out_of_date">El dispositivo al que quieres transferir tu cuenta no está actualizado. Descarga la última versión de Backchannel e inténtalo de nuevo.</string>
   <string name="RecaptchaRequiredBottomSheetFragment_to_help_prevent_spam_on_signal">Para ayudarnos a prevenir spam en Backchannel, completa la verificación.</string>
   <string name="Recipient_signal_call">Llamada de Backchannel</string>
-  <string name="RegistrationActivity_code_support_subject">Registrarte en Backchannel: Clave de verificación en Android</string>
+  <string name="RegistrationActivity_code_support_subject">Registro en Backchannel: Clave de verificación en Android</string>
   <string name="RemoteBackupsSettingsFragment__back_up_your_message_history">Haz una copia de seguridad de tu historial de mensajes para no perder ningún dato si cambias de teléfono o reinstalas Backchannel.</string>
   <string name="RemoteRestoreScreen__contact_support_email_subject">Error permanente: no se ha podido restaurar la copia de seguridad de Backchannel Android</string>
   <string name="RemoteRestoreScreen__update_latest">Esta versión de Backchannel no puede restaurar tu copia de seguridad. Actualiza a la última versión e inténtalo de nuevo.</string>
@@ -205,7 +206,7 @@
   <string name="UpdateSignalExpiredDialog__title">Actualizar Backchannel</string>
   <string name="UsernameLinkSettingsScreen__allow_camera_to_scan">Para escanear el código QR, permite que Backchannel acceda a la cámara.</string>
   <string name="UsernameLinkSettingsScreen__camera_needed">Backchannel necesita acceso a la cámara para escanear códigos QR</string>
-  <string name="VerificationCodeScreen__contact_support_email_subject">Registrarte en Backchannel: Clave de verificación en Android</string>
+  <string name="VerificationCodeScreen__contact_support_email_subject">Registro en Backchannel: Clave de verificación en Android</string>
   <string name="VerifyAutomaticallyEducationSheet__body">Para los contactos con los que hayas iniciado la comunicación mediante un número de teléfono, Backchannel puede confirmar automáticamente si la conexión es segura usando un proceso llamado transparencia de claves. Para mayor seguridad, puedes seguir verificando tus contactos manualmente usando un código QR o un número de seguridad.</string>
   <string name="VerifyAutomaticallyEducationSheet__title">Ahora, Backchannel puede verificar el cifrado automáticamente</string>
   <string name="VerifyIdentityActivity_signal_needs_the_camera_permission_in_order_to_scan_a_qr_code_but_it_has_been_permanently_denied">Backchannel necesita acceso a la cámara para escanear el código QR. Ve al menú Ajustes de tu dispositivo y selecciona Aplicaciones y notificaciones &gt; Backchannel &gt; Permisos de la aplicación &gt; Cámara &gt; Permitir. Estos pasos pueden variar dependiendo de tu dispositivo.</string>
@@ -233,7 +234,7 @@
   <string name="preferences_account_update_signal">Actualizar Backchannel</string>
   <string name="preferences_app_protection__choose_who_can_see">Elige quién puede ver tu número de teléfono y quién puede usarlo para buscarte en Backchannel.</string>
   <string name="preferences_automatic_key_verification_body">Cuando esta opción está activada, Backchannel intentará verificar automáticamente el cifrado de los chats individuales.</string>
-  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Si activas Evitar censura, Backchannel intentará enviar mensajes evitando la censura. Activa esta función solo si te encuentras en un país que bloquee Backchannel.</string>
+  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Si activas esta función, Backchannel intentará enviar mensajes evitando la censura. Activa esta función solo si te encuentras en un país en el que la app Backchannel está bloqueada.</string>
   <string name="prompt_passphrase_activity__molly_is_locked">Backchannel está bloqueado</string>
   <string name="prompt_passphrase_activity__screen_lock_is_on">El bloqueo de pantalla está activado y Backchannel está protegido con los ajustes de bloqueo de tu dispositivo. Desbloquea Backchannel del mismo modo que desbloqueas normalmente tu teléfono, ya sea mediante reconocimiento facial, huella dactilar, PIN, contraseña o patrón.</string>
   <string name="prompt_passphrase_activity__unlock_signal">Desbloquear Backchannel</string>

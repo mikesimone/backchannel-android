@@ -4,6 +4,7 @@
   <string name="AllowNotificationsScreen__signal_would_like_to_request_the_notification_permission">Backchannel žiada o povolenie na odosielanie upozornení. Vďaka tomu môže vaše zariadenie zobrazovať upozornenia, keď vám prídu nové správy.</string>
   <string name="ApkUpdateNotifications_auto_update_success_title">Backchannel bol úspešne aktualizovaný</string>
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel sa nepodarilo aktualizovať</string>
+  <string name="AppSettingsScreen__donate_to_signal">Prispieť na Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel sa aktualizuje…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Toto natrvalo odomkne Backchannel a upozornenia na správy.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Na zobrazenie vašich fotiek a videí potrebuje Backchannel povolenie</string>
@@ -66,7 +67,7 @@
   <string name="DeviceTransfer__keep_both_devices_near_each_other">Ponechajte obe zariadenia blízko seba. Nevypínajte zariadenia a nechajte Backchannel otvorený. Prenosy sú zabezpečené prostredníctvom koncového šifrovania.</string>
   <string name="DonationReceiptListFragment__if_you_have">Ak ste preinštalovali Backchannel, potvrdenia o predchádzajúcich príspevkoch nebudú k dispozícii.</string>
   <string name="EditProfileFragment_deprecated_dialog_body">Táto verzia Mollyu vypršala. Aktualizujte ju, aby ste mohli Backchannel používať naďalej.</string>
-  <string name="EditProfileFragment_deprecated_dialog_title">Aktualizovať Backchannel</string>
+  <string name="EditProfileFragment_deprecated_dialog_title">Aktualizujte Backchannel</string>
   <string name="EnclaveFailureReminder_update_signal">Aktualizujte Backchannel, aby ste mohli naďalej používať platby. Je možné, že váš zostatok nie je aktuálny.</string>
   <string name="EncryptionVerifiedSheet__body_no_longer_unavailable">Backchannel nedokáže automaticky overiť šifrovanie tohto četu. Je to pravdepodobne preto, že používateľ %1$s zmenil svoje telefónne číslo alebo nastavenia súkromia tohto čísla. Overte end-to-end šifrovanie manuálne porovnaním čísel na predchádzajúcej obrazovke alebo naskenovaním kódu na zariadení používateľa.</string>
   <string name="EncryptionVerifiedSheet__body_success">V prípade ľudí, s ktorými ste prepojení prostredníctvom telefónneho čísla, dokáže Backchannel automaticky overiť, či je pripojenie bezpečné, prostredníctvom procesu nazývaného transparentnosť kľúča. Pre zvýšenie bezpečnosti overte end-to-end šifrovanie manuálne porovnaním čísel na predchádzajúcej obrazovke alebo naskenovaním kódu na zariadení používateľa.</string>
@@ -176,7 +177,7 @@
   <string name="preferences_account_update_signal">Aktualizovať Backchannel</string>
   <string name="preferences_app_protection__choose_who_can_see">Vyberte si, kto môže vidieť vaše telefónne číslo a kto vás môže pomocou neho kontaktovať v službe Backchannel.</string>
   <string name="preferences_automatic_key_verification_body">Keď je táto funkcia povolená, Backchannel sa pokúsi automaticky overiť šifrovanie 1:1 četov.</string>
-  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Keď je povolené, Backchannel sa pokúsi obísť cenzúru. Nepovoľujte v umiestneniach, kde Backchannel nie je cenzurovaný.</string>
+  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Keď je táto možnosť povolená, Backchannel sa pokúsi obísť cenzúru. Nepovoľujte na miestach, kde Backchannel nie je cenzurovaný.</string>
   <string name="prompt_passphrase_activity__molly_is_locked">Backchannel je zamknutý</string>
   <string name="prompt_passphrase_activity__screen_lock_is_on">Zámok obrazovky je zapnutý a Backchannel je zabezpečený pomocou nastavení zámku zariadenia. Odomknite Backchannel rovnakým spôsobom, ako bežne odomykáte telefón, t.j. odomknutím tvárou, odomknutím odtlačkom prsta, zadaním PIN kódu, hesla alebo vzoru.</string>
   <string name="prompt_passphrase_activity__unlock_signal">Odomknite Backchannel</string>

@@ -3,6 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
   <string name="AllowNotificationsScreen__signal_would_like_to_request_the_notification_permission">Backchannel želi zatražiti dozvolu za slanje obavještenja. Ovo omogućava uređaju da prikazuje upozorenja kada stignu nove poruke.</string>
   <string name="ApkUpdateNotifications_auto_update_success_title">Backchannel je uspješno ažuriran</string>
+  <string name="AppSettingsScreen__donate_to_signal">Donirajte za Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel se ažurira …</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Ovo će trajno otključati Backchannel i obavještenja o porukama.</string>
   <string name="AttachmentKeyboard_signal_has_limited_access">Backchannel ima ograničen pristup fotografijama ili videozapisima</string>

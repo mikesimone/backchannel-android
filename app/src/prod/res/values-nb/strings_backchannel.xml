@@ -7,8 +7,9 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel kunne ikke oppdateres</string>
   <string name="ApkUpdateNotifications_prompt_install_body">En ny versjon av Backchannel er tilgjengelig. Trykk for å oppdatere appen.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Backchannel oppdatering</string>
+  <string name="AppSettingsScreen__donate_to_signal">Gi penger til Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel oppdateres…</string>
-  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Dette vil låse opp Backchannel og meldingsvarsler permanent.</string>
+  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Dette låser opp Backchannel og meldingsvarsler permanent.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel trenger tillatelse til å vise bildene og videoene dine</string>
   <string name="AttachmentKeyboard_signal_has_limited_access">Backchannel har begrenset tilgang til bildene og videoene dine</string>
   <string name="AttachmentManager_signal_allow_signal_access_location">Gi Backchannel tilgang til posisjonen din.</string>
@@ -226,8 +227,8 @@
   <string name="preferences__protect_molly_database_with_a_passphrase">Beskytt Backchannel-databasen med et passord</string>
   <string name="preferences_account_update_signal">Oppdater Backchannel</string>
   <string name="preferences_app_protection__choose_who_can_see">Velg hvem som kan se telefonnummeret ditt og bruke det til å komme i kontakt med deg på Backchannel.</string>
-  <string name="preferences_automatic_key_verification_body">Når dette er aktivert, vil Backchannel forsøke å bekrefte krypteringen i personlige samtaler automatisk.</string>
-  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Når slått på, vil Backchannel forsøke å unngå sensurforsøk. Ikke skru på denne funksjonen om du ikke er i et område hvor Backchannel blir forsøkt sensurert.</string>
+  <string name="preferences_automatic_key_verification_body">Når dette er aktivert, forsøker Backchannel å bekrefte krypteringen i personlige samtaler automatisk.</string>
+  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Når dette er aktivert, forsøker Backchannel å omgå sensur. Ikke slå på denne funksjonen med mindre du er i et område hvor Backchannel er sensurert.</string>
   <string name="prompt_passphrase_activity__molly_is_locked">Backchannel er låst</string>
   <string name="prompt_passphrase_activity__screen_lock_is_on">Skjermlås er aktivert, og Backchannel er beskyttet via skjermlåsen på enheten din. Lås opp Backchannel på samme måte som telefonen, for eksempel med ansiktsgjenkjenning, fingeravtrykk, PIN-kode, mønster eller passord.</string>
   <string name="prompt_passphrase_activity__unlock_signal">Lås opp Backchannel</string>

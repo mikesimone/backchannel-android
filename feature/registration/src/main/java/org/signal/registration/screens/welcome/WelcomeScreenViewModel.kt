@@ -32,8 +32,7 @@ class WelcomeScreenViewModel(
   private val parentState: StateFlow<RegistrationFlowState>,
   private val parentEventEmitter: (RegistrationFlowEvent) -> Unit,
   private val enableNetwork: () -> Unit,
-  private val hasPermissions: () -> Boolean,
-  private val getRequiredLinkedDevicePermission: () -> String?
+  private val hasPermissions: () -> Boolean
 ) : EventDrivenViewModel<WelcomeScreenEvents>(TAG, shouldLogEvents = false) {
 
   companion object {
@@ -78,11 +77,7 @@ class WelcomeScreenViewModel(
       }
       WelcomeScreenEvents.LinkDevice -> {
         enableNetwork()
-        if (getRequiredLinkedDevicePermission().isNullOrBlank()) {
-          parentEventEmitter.navigateTo(RegistrationRoute.LinkAccount())
-        } else {
-          parentEventEmitter.navigateTo(RegistrationRoute.AllowNotifications(RegistrationRoute.LinkAccount()))
-        }
+        navigateRequestingPermissions(RegistrationRoute.LinkAccount(), parentEventEmitter)
       }
       WelcomeScreenEvents.ViewTermsAndPrivacy -> _actions.trySend(WelcomeScreenActions.ViewTermsAndPrivacy)
       WelcomeScreenEvents.ViewProxySettings -> _actions.trySend(WelcomeScreenActions.ViewProxySettings)

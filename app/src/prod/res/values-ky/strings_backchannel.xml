@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel жаңырбай калды</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Backchannel\'дын жаңы версиясы чыкты. Жаңыртуу үчүн басыңыз.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Backchannel\'ды жаңыртуу</string>
+  <string name="AppSettingsScreen__donate_to_signal">Backchannel\'га колдоо көрсөтүү</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel жаңырууда…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Ушуну менен, Backchannel колдонмосу такыр кулпуланбай, билдирмелери сырсөзсүз көрүнө берет.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel сүрөттөрүңүз менен видеолоруңузду сиздин уруксатыңыз менен көрсөтөт</string>

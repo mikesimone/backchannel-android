@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Не вдалось оновити Backchannel</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Доступна нова версія Backchannel. Торкніться, щоб оновити.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Оновлення Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">Підтримати Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Триває оновлення Backchannel…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Backchannel і сповіщення про повідомлення буде безстроково розблоковано.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel потребує дозволу, щоб показувати ваші фото і відео</string>
@@ -189,7 +190,7 @@
   <string name="ResetRecoveryKeyBottomSheet__if_backups_are_enabled_you_will_have_to_re_upload">Якщо у вас увімкнено резервне копіювання, вам потрібно буде заново завантажити резервну копію, включно з медіафайлами. Якщо у вас увімкнена функція «Оптимізувати сховище Backchannel», спочатку потрібно завантажити медіафайли, вивантажені з пристрою.</string>
   <string name="ScreenLockSettingsFragment__turn_off_signal_lock">Вимкнути блокування екрана в Backchannel?</string>
   <string name="ScreenLockSettingsFragment__use_signal_screen_lock">Використовувати блокування екрана в Backchannel?</string>
-  <string name="ScreenLockSettingsFragment__your_android_device">Якщо ви вийдете із застосунку чи перейдете в інший, то повинні будете розблокувати Backchannel — так само, як розблоковуєте свій пристрій. Під час блокування екрана застосунку в сповіщеннях не буде показано вміст повідомлень.</string>
+  <string name="ScreenLockSettingsFragment__your_android_device">Якщо ви вийдете із застосунку або перейдете в інший, то повинні будете розблокувати Backchannel — так само, як розблоковуєте свій пристрій. Під час блокування екрана застосунку в сповіщеннях не буде показано вміст повідомлень.</string>
   <string name="SharedContactDetailsScreen__invite_to_signal">Запросити в Backchannel</string>
   <string name="SharedContactDetailsScreen__join_me_on_signal">Запрошення в Backchannel</string>
   <string name="SharedContactView_invite_to_signal">Запросити в Backchannel</string>

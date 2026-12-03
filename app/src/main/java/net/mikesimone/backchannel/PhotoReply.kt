@@ -15,7 +15,9 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.ActivityResultRegistry
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
@@ -37,6 +39,7 @@ import org.signal.core.util.logging.Log
 import org.signal.glide.decryptableuri.DecryptableUri
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.attachments.Attachment
+import org.signal.core.models.database.AttachmentId
 import org.thoughtcrime.securesms.database.MediaTable
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.database.StickerTables
@@ -53,7 +56,7 @@ import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.sms.MessageSender
 import org.thoughtcrime.securesms.stickers.StickerLocator
 import org.thoughtcrime.securesms.util.MediaUtil
-import org.thoughtcrime.securesms.util.RemoteConfig
+import org.signal.remoteconfig.RemoteConfig
 import java.util.UUID
 import kotlin.time.Duration.Companion.seconds
 import org.signal.core.ui.R as CoreUiR
@@ -112,12 +115,36 @@ object PhotoReply {
     return item.attachment != null && item.threadId > 0 && item.messageId > 0
   }
 
+  /** Whether the media viewer's item can get a photo reply: a real message in a real chat. */
+  @JvmStatic
+  fun canReply(messageId: Long, threadId: Long): Boolean {
+    return threadId > 0 && messageId > 0
+  }
+
+  /**
+   * Shows the comment box for the photo [attachmentId] of [threadId], from the media viewer
+   * (Molly 8.37's Compose viewer replaced the old MediaPreviewFragment). Loads its record first.
+   */
+  @JvmStatic
+  fun show(activity: ComponentActivity, attachmentId: AttachmentId, threadId: Long) {
+    SignalExecutors.BOUNDED.execute {
+      val record = SignalDatabase.media.getViewableGalleryMediaForAttachment(threadId, attachmentId.id)
+      ThreadUtil.runOnMain {
+        if (record != null && canReply(record) && !activity.isFinishing && !activity.isDestroyed) {
+          show(activity, activity.activityResultRegistry, record)
+        }
+      }
+    }
+  }
+
   /** Shows the comment box for [item]. (Emoji row removed: Mike 2026-11-06 didn't like it.) */
   @JvmStatic
   fun show(fragment: Fragment, item: MediaTable.MediaRecord) {
-    val context = fragment.requireContext()
+    show(fragment.requireContext(), fragment.requireActivity().activityResultRegistry, item)
+  }
+
+  private fun show(context: Context, registry: ActivityResultRegistry, item: MediaTable.MediaRecord) {
     val appContext = context.applicationContext
-    val registry = fragment.requireActivity().activityResultRegistry
     val dialog = BottomSheetDialog(context)
     val pad = dp(context, 16)
 

@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">A Backchannel frissítése sikertelen</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Megjelent a Backchannel új verziója. A frissítéshez koppints.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Backchannel frissítés</string>
+  <string name="AppSettingsScreen__donate_to_signal">Adomány a Backchannel számára</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">A Backchannel frissít…</string>
   <string name="AttachmentKeyboard_signal_has_limited_access">A Backchannel korlátozott hozzáféréssel rendelkezik a fotókhoz és videókhoz</string>
   <string name="AttachmentSaver__media_offloaded_message">Ez a médiafájl áthelyezésre került az eszközödről, mert be van kapcsolva a „Backchannel-tárhely optimalizálása” lehetőség. Az elemeket letöltheted egyenként, vagy kikapcsolhatod a „Backchannel-tárhely optimalizálása” funkciót, hogy az összes médiatartalmat letöltsd az eszközödre.</string>

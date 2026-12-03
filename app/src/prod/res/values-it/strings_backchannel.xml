@@ -7,8 +7,9 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel non è riuscito ad aggiornarsi</string>
   <string name="ApkUpdateNotifications_prompt_install_body">È disponibile una nuova versione di Backchannel. Tocca qui per aggiornare.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Aggiornamento Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">Dona a Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel si sta aggiornando…</string>
-  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Saranno sbloccati definitivamente Backchannel e le relative notifiche.</string>
+  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Questa operazione sbloccherà definitivamente Backchannel e le relative notifiche.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel ha bisogno della tua autorizzazione per mostrare le tue foto e video</string>
   <string name="AttachmentKeyboard_signal_has_limited_access">Backchannel ha accesso limitato alle tue foto e video</string>
   <string name="AttachmentManager_signal_allow_signal_access_location">Autorizza Backchannel ad accedere alla tua posizione per inviarla.</string>
@@ -227,7 +228,7 @@
   <string name="preferences_account_update_signal">Aggiorna Backchannel</string>
   <string name="preferences_app_protection__choose_who_can_see">Scegli chi può vedere il tuo numero di telefono e chi può contattarti su Backchannel tramite il tuo numero.</string>
   <string name="preferences_automatic_key_verification_body">Quando attivi questa opzione, Backchannel proverà a verificare in automatico la crittografia delle tue chat individuali.</string>
-  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Se attivo, Backchannel cercherà di raggirare la censura. Non attivare questa funzione se non ti trovi in un luogo dove Backchannel è soggetto a censura.</string>
+  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Se attivo, Backchannel cercherà di raggirare la censura. Non attivare questa funzione se non ti trovi in un luogo in cui Backchannel è soggetto a censura.</string>
   <string name="prompt_passphrase_activity__molly_is_locked">Backchannel è bloccato</string>
   <string name="prompt_passphrase_activity__screen_lock_is_on">Il blocco schermo è attivo: Backchannel è al sicuro grazie alle impostazioni di blocco del tuo dispositivo. Puoi sbloccare Backchannel nello stesso modo in cui sblocchi il tuo telefono: con il tuo volto, le tue impronte digitali, il tuo PIN, il tuo pattern o la tua password.</string>
   <string name="prompt_passphrase_activity__unlock_signal">Sblocca Backchannel</string>

@@ -83,6 +83,8 @@ COPY . .
 
 FROM source AS deps-overlay
 
+# BACKCHANNEL: Molly 8.37 dropped this stage; we keep it so local builds can
+# overlay libsignal/ringrtc built from source (prebuilts/, Maven layout).
 # Stage 4: deps-overlay
 # Hook for pre-built dependencies, supplied via named build contexts.
 
@@ -95,8 +97,6 @@ FROM deps-overlay AS assemble
 
 # Stage 5: assemble
 # Build stage for the project.
-# Can be overridden with a prebuilt image via:
-#  --build-context assemble=docker-image://<image>
 
 RUN make assemble
 

@@ -622,7 +622,7 @@ private fun StickerPreviewSheet(
   isPackInstalled: Boolean,
   onEvent: (StickerPackPreviewEvent) -> Unit
 ) {
-  val sheetState = rememberModalBottomSheetState()
+  val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
   val scope = rememberCoroutineScope()
 
   BottomSheets.BottomSheet(
@@ -634,7 +634,7 @@ private fun StickerPreviewSheet(
       sticker = sticker,
       canForward = isPackInstalled,
       onForwardClick = { sheetState.dismissWithAnimation(scope, onComplete = { onEvent(StickerPackPreviewEvent.StickerSent(sticker)) }) },
-      isFavorite = if (isPackInstalled) isFavorite else null, // BACKCHANNEL: favorites for everyone (upstream: internal users only)
+      isFavorite = if (isPackInstalled) isFavorite else null,
       onFavoriteClick = { sheetState.dismissWithAnimation(scope, onComplete = { onEvent(StickerPackPreviewEvent.FavoriteClicked(sticker, isFavorite)) }) }
     )
   }

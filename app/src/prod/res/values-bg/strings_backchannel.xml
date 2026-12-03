@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel не успя да се актуализира</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Има нова версия на Backchannel. Докоснете за актуализиране.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Обновление на Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">Дарете на Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel се обновява…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Това ще отключи изцяло всички известия за съобщения и Backchannel.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel има нужда от разрешение, за да показва вашите снимки и видеа</string>
@@ -83,7 +84,7 @@
   <string name="DonationReceiptListFragment__if_you_have">Ако сте преинсталирали Backchannel, разписките за предишни дарения няма да бъдат налични.</string>
   <string name="DozeReminder_this_device_does_not_support_play_services_tap_to_disable_system_battery">Това устройство не поддържа Play услуги. Натиснете, за да изключите оптимизациите на батерията, за да преустановите опитите на Backchannel да изтегля съобщения, когато не е активен.</string>
   <string name="EditProfileFragment_deprecated_dialog_body">Тази версия на Backchannel е изтекла. Актуализирайте сега, за да продължите да използвате Backchannel.</string>
-  <string name="EditProfileFragment_deprecated_dialog_title">Обновяване на Backchannel</string>
+  <string name="EditProfileFragment_deprecated_dialog_title">Актуализиране на Backchannel</string>
   <string name="EnclaveFailureReminder_update_signal">Актуализирайте Backchannel, за да продължите да използвате плащания. Възможно е балансът ви да не е актуален.</string>
   <string name="EncryptionVerifiedSheet__body_no_longer_unavailable">Backchannel не може автоматично да провери криптирането на този чат. Причината за това би могла да бъде, че %1$s промени телефонния си номер или своите настройки за поверителност на телефонния номер. Проверете криптирането от край до край ръчно, като сравните цифрите на предишния екран или сканирате кода на другото устройство.</string>
   <string name="EncryptionVerifiedSheet__body_success">При хората, с които сте свързани чрез телефонен номер, Backchannel може автоматично да потвърди дали връзката е сигурна, като използва процес, наречен „прозрачност на ключа“. За допълнителна сигурност проверете криптирането от край до край ръчно, като сравните цифрите на предишния екран или сканирате кода на устройството на другия.</string>

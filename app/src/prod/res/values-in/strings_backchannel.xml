@@ -7,8 +7,9 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel gagal diperbarui</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Backchannel versi baru telah tersedia. Ketuk untuk memperbarui.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Pembaharuan Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">Donasi ke Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel sedang diperbarui …</string>
-  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Tindakan ini akan secara permanen mengaktifkan Backchannel dan notifikasi pesan.</string>
+  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Tindakan ini akan secara permanen membuka kunci Backchannel dan notifikasi pesan.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel memerlukan izin untuk menampilkan foto dan video Anda</string>
   <string name="AttachmentKeyboard_signal_has_limited_access">Akses Backchannel ke foto atau video terbatas</string>
   <string name="AttachmentManager_signal_allow_signal_access_location">Beri Backchannel akses untuk mengirim info lokasi Anda.</string>
@@ -233,7 +234,7 @@
   <string name="preferences_account_update_signal">Perbarui Backchannel</string>
   <string name="preferences_app_protection__choose_who_can_see">Pilih siapa yang bisa melihat nomor telepon Anda dan siapa yang bisa menghubungi Anda di Backchannel dengan nomor tersebut.</string>
   <string name="preferences_automatic_key_verification_body">Jika diaktifkan, Backchannel akan mencoba proses verifikasi enkripsi chat 1:1 secara otomatis.</string>
-  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Jika diaktifkan, Backchannel akan menggagalkan penyensoran. Jangan nonaktifkan fitur ini kecuali Anda berada di lokasi di mana Backchannel disensor.</string>
+  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Jika diaktifkan, Backchannel akan menggagalkan penyensoran. Jangan menonaktifkan fitur ini kecuali Anda berada di lokasi tempat Backchannel disensor.</string>
   <string name="prompt_passphrase_activity__molly_is_locked">Backchannel terkunci</string>
   <string name="prompt_passphrase_activity__screen_lock_is_on">Kunci layar aktif dan Backchannel diamankan dengan pengaturan kunci perangkat Anda. Buka kunci Backchannel dengan cara yang sama seperti biasanya Anda membuka kunci ponsel, bisa berupa Pemindaian Wajah, Sidik Jari, PIN, kata sandi, atau pola.</string>
   <string name="prompt_passphrase_activity__unlock_signal">Buka kunci Backchannel</string>

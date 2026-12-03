@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Nie udało się zaktualizować aplikacji Backchannel</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Dostępna jest nowa wersja aplikacji Backchannel. Dotknij, aby pobrać aktualizację.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Aktualizacja Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">Wesprzyj Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Aktualizowanie aplikacji Backchannel…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Spowoduje to odblokowanie na stałe aplikacji Backchannel oraz powiadomień o wiadomościach.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Aby wyświetlać Twoje zdjęcia i filmy, Backchannel potrzebuje odpowiedniego uprawnienia</string>

@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">อัปเดต Backchannel ไม่สำเร็จ</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Backchannel เวอร์ชันใหม่พร้อมให้บริการแล้ว แตะเพื่ออัปเดต</string>
   <string name="ApkUpdateNotifications_prompt_install_title">ปรับรุ่น Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">บริจาคให้ Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel กำลังปรับรุ่น…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Backchannel และการแจ้งเตือนข้อความจะถูกปลดล็อกอย่างถาวร</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel จำเป็นต้องได้รับสิทธิ์เข้าถึงเพื่อแสดงรูปและวิดีโอของคุณ</string>
@@ -217,7 +218,7 @@
   <string name="preferences_account_update_signal">อัปเดต Backchannel</string>
   <string name="preferences_app_protection__choose_who_can_see">เลือกว่าจะให้ใครเห็นหมายเลขโทรศัพท์ของคุณและใช้หมายเลขโทรศัพท์นั้นติดต่อคุณบน Backchannel ได้</string>
   <string name="preferences_automatic_key_verification_body">หากเปิดใช้งาน Backchannel จะพยายามตรวจยืนยันการเข้ารหัสของแชทส่วนตัวโดยอัตโนมัติ</string>
-  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">หากเปิดใช้ Backchannel จะพยายามหลบเลี่ยงการปิดกั้นข้อมูล อย่าเปิดใช้ความสามารถนี้ เว้นแต่ว่าคุณอยู่ในที่ที่ Backchannel ถูกปิดกั้น</string>
+  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">หากเปิดใช้ Backchannel จะพยายามหลบเลี่ยงการเซ็นเซอร์ อย่าเปิดใช้ความสามารถนี้ เว้นแต่ว่าคุณอยู่ในที่ที่ Backchannel ถูกปิดกั้น</string>
   <string name="prompt_passphrase_activity__molly_is_locked">Backchannel ได้ถูกล็อก</string>
   <string name="prompt_passphrase_activity__screen_lock_is_on">กำลังใช้งานการล็อกหน้าจอพร้อมรักษาความปลอดภัยให้ Backchannel ด้วยรูปแบบการล็อกอุปกรณ์ที่คุณตั้งค่าไว้ คุณสามารถปลดล็อก Backchannel โดยใช้วิธีเดียวกับที่ใช้ปลดล็อกโทรศัพท์ ไม่ว่าจะด้วยการสแกนใบหน้า, สแกนลายนิ้วมือ, ระบุ PIN, รหัสผ่าน หรือรูปแบบการวาดเส้น</string>
   <string name="prompt_passphrase_activity__unlock_signal">ปลดล็อก Backchannel</string>

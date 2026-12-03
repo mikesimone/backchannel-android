@@ -58,7 +58,7 @@ class MediaViewerViewModel(
   private val context: Context = AppDependencies.application,
   private val repository: MediaViewerRepository = MediaViewerRepository,
   private val dataSourceFactory: () -> MediaViewerPagedDataSource = {
-    MediaViewerPagedDataSource(AppDependencies.application, args.threadId, args.sorting, args.leftIsRecent)
+    MediaViewerPagedDataSource(AppDependencies.application, args.threadId, args.sorting, args.leftIsRecent, singleMessage = true) // BACKCHANNEL
   },
   private val databaseObserver: DatabaseObserver = AppDependencies.databaseObserver,
   private val pagedDataFactory: (MediaViewerPagedDataSource, PagingConfig) -> StateFlowPagedData<AttachmentId, MediaViewerItem> = { source, config ->
@@ -334,6 +334,10 @@ class MediaViewerViewModel(
     val item = _state.value.currentItem ?: return
     viewModelScope.launch {
       val validity = repository.getDeleteValidity(item.attachmentId)
+      if (validity.isStarred) {
+        _actions.send(MediaViewerAction.ShowUnstarFirst) // BACKCHANNEL: unstar before deleting
+        return@launch
+      }
       onEvent(MediaViewerEvent.DeleteForEveryoneValidityResolved(validity.canDeleteForEveryone, validity.isNoteToSelf))
     }
   }

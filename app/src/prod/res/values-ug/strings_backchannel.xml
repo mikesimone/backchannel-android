@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel نى يېڭىلىغىلى بولمىدى</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Backchannel نىڭ يېڭى نۇسخىسى بار. چېكىپ يېڭىلاڭ.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Backchannel يېڭىلاش</string>
+  <string name="AppSettingsScreen__donate_to_signal">‫Backchannel غا ئىئانە قىلىڭ</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel يېڭىلىنىۋاتىدۇ…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">بۇ Backchannel ۋە ئۇچۇر ئۇقتۇرۇش قۇلۇپىنى مەڭگۈ ئوچۇق قويىدۇ.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">رەسىم ۋە ۋىدېيولىرىڭىزنى كۆرسىتىش ئۈچۈن Backchannel ئىجازىتىڭىزگە ئېھتىياجلىق</string>

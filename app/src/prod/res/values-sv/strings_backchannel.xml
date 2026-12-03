@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Det gick inte att uppdatera Backchannel</string>
   <string name="ApkUpdateNotifications_prompt_install_body">En ny version av Backchannel är tillgänglig. Tryck för att uppdatera.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Backchannel-uppdatering</string>
+  <string name="AppSettingsScreen__donate_to_signal">Donera till Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel uppdateras…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Detta låser upp Backchannel och meddelandeaviseringar permanent.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel behöver behörighet för att visa dina foton och videor</string>

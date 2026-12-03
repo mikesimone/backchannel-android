@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel 更新失败</string>
   <string name="ApkUpdateNotifications_prompt_install_body">我们推出了 Backchannel 的新版本。点击更新。</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Backchannel 更新</string>
+  <string name="AppSettingsScreen__donate_to_signal">捐款给 Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel 正在更新…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">这将永久解锁 Backchannel 和消息通知。</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel 需要权限来显示图片和视频</string>
@@ -87,7 +88,7 @@
   <string name="DozeReminder_allow_molly_to_deliver_timely_notifications">允许 Backchannel 及时传递通知，即便在设备处于待机状态时。</string>
   <string name="DozeReminder_this_device_does_not_support_play_services_tap_to_disable_system_battery">该设备不支持 Google Play 服务。点击禁用系统电池优化，防止 Backchannel 非活动时无法获取新消息。</string>
   <string name="EditProfileFragment_deprecated_dialog_body">此 Backchannel 版本已过期。请立即更新以继续使用 Backchannel。</string>
-  <string name="EditProfileFragment_deprecated_dialog_title">升级 Backchannel</string>
+  <string name="EditProfileFragment_deprecated_dialog_title">更新 Backchannel</string>
   <string name="EnableAppUpdatesMegaphone_molly_can_periodically_check_for_new_releases_and_ask_you_to_install_them">Backchannel 可以定期检查新版本并请求安装。</string>
   <string name="EnclaveFailureReminder_update_signal">更新 Backchannel 以继续使用付款功能。您的余额可能未刷新。</string>
   <string name="EncryptionVerifiedSheet__body_no_longer_unavailable">Backchannel 无法自动验证此聊天的加密。这可能是因为 %1$s 更改了手机号码或手机号码隐私设置。请通过比对前一个屏幕上的数字或扫描对方设备上的二维码来手动验证端对端加密。</string>
@@ -229,7 +230,7 @@
   <string name="preferences__protect_molly_database_with_a_passphrase">用密码短语保护 Backchannel 数据库</string>
   <string name="preferences_account_update_signal">升级 Backchannel</string>
   <string name="preferences_app_protection__choose_who_can_see">选择谁可以在 Backchannel 上看到您的手机号码，以及谁可以通过您的手机号码与您联系。</string>
-  <string name="preferences_automatic_key_verification_body">如果启用此功能，Backchannel 会尝试自动验证一对一聊天加密。</string>
+  <string name="preferences_automatic_key_verification_body">启用后，Backchannel 会尝试自动验证一对一聊天加密。</string>
   <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">若启用，Backchannel 会尝试规避审查。除非 Backchannel 在您所在地受到审查，否则不要打开该功能。</string>
   <string name="prompt_passphrase_activity__molly_is_locked">Backchannel 已锁定</string>
   <string name="prompt_passphrase_activity__screen_lock_is_on">屏幕锁定已开启，Backchannel 正通过您的设备锁设置得到安全保护。您可以像解锁手机一样解锁 Backchannel，例如使用人脸解锁、指纹解锁、PIN 码、密码或解锁图案。</string>

@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel-ის განახლება ვერ მოხერხდა</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Backchannel-ის ახალი ვერსია ხელმისაწვდომია. დააჭირე განახლებისთვის.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Backchannel-ის განახლება</string>
+  <string name="AppSettingsScreen__donate_to_signal">Backchannel-ისთვის დონაციის გაკეთება</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">მიმდინარეობს Backchannel-ის განახლება…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">ეს სამუდამოდ განბლოკავს Backchannel-ს და მიმოწერის შეტყობინებებს.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">შენი ფოტოებისა და ვიდეოების საჩვენებლად Backchannel-ს ნებართვა სჭირდება</string>

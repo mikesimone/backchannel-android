@@ -400,7 +400,7 @@ class ConversationSettingsFragment : ComposeFragment() {
     item {
       Rows.TextRow(
         text = stringResource(R.string.DeleteContact__delete_contact),
-        icon = painterResource(R.drawable.ic_trash_24),
+        icon = painterResource(CoreUiR.drawable.symbol_trash_24),
         foregroundTint = MaterialTheme.colorScheme.error,
         onClick = {
           net.mikesimone.backchannel.DeleteContact.confirm(requireContext(), recipient) { goToConversationList() }

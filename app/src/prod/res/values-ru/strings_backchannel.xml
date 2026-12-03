@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Не удалось обновить Backchannel</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Доступна новая версия Backchannel. Нажмите, чтобы обновить.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Обновление Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">Поддержите Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel обновляется…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">После этого приложение Backchannel и его уведомления всегда будут видны без ввода пароля.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel требуется разрешение, чтобы показывать ваши недавние фото и видео</string>

@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Nepavyko atnaujinti „Backchannel“</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Galima nauja „Backchannel“ versija. Bakstelėk, jei nori atnaujinti.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Backchannel atnaujinimas</string>
+  <string name="AppSettingsScreen__donate_to_signal">Paremk „Backchannel“</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel yra atnaujinama…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Tai visiems laikams atrakins Backchannel ir žinučių pranešimus.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">„Backchannel“ reikia leidimo rodyti jūsų nuotraukas ir vaizdo įrašus</string>

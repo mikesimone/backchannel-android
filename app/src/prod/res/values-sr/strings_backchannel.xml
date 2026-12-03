@@ -7,6 +7,7 @@
   <string name="ApkUpdateNotifications_failed_general_title">Ажурирање Backchannel-а није успело</string>
   <string name="ApkUpdateNotifications_prompt_install_body">Доступна је нова верзија Backchannel-а. Додирните да ажурирате.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Надоградња Backchannel-a</string>
+  <string name="AppSettingsScreen__donate_to_signal">Донирајте Backchannel-у</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel се ажурира…</string>
   <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Овим ћете трајно откључати Backchannel и обавештења о порукама.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Backchannel-у је потребна дозвола за приказивање ваших слика и видео записа</string>
@@ -190,7 +191,7 @@
   <string name="UnauthorizedReminder_this_is_likely_because_you_registered_your_phone_number_with_Signal_on_a_different_device">Овај уређај више није регистрован. Могуће је да је ваш број телефона регистрован на Backchannel-у на другом уређају.</string>
   <string name="UpdateSignalExpiredDialog__message">Ова верзија Backchannel-а је истекла. Ажурирајте апликацију сада да наставите да користите Backchannel.</string>
   <string name="UpdateSignalExpiredDialog__title">Ажурирај Backchannel</string>
-  <string name="UsernameLinkSettingsScreen__allow_camera_to_scan">Да бисте могли да скенирате QR код, дозволите Backchannel-у приступ камери.</string>
+  <string name="UsernameLinkSettingsScreen__allow_camera_to_scan">Да бисте могли да скенирате QR кôд, дозволите Backchannel-у приступ камери.</string>
   <string name="UsernameLinkSettingsScreen__camera_needed">Backchannel-у је потребан приступ камери да би скенирао QR кодове</string>
   <string name="VerificationCodeScreen__contact_support_email_subject">Rегистрација Backchannel-a – кôд за верификацију за Android</string>
   <string name="VerifyAutomaticallyEducationSheet__body">За контакте с којима сте повезани преко броја телефона, Backchannel може аутоматски да потврди да ли је веза сигурна помоћу процеса који се зове транспарентност кључева. Ради додатне безбедности, везе и даље можете потврђивати ручно, помоћу QR кода или сигурносног броја.</string>
@@ -218,7 +219,7 @@
   <string name="preferences_account_update_signal">Ажурирај Backchannel</string>
   <string name="preferences_app_protection__choose_who_can_see">Одаберите ко може да види ваш број телефона и ко може да вам се обрати у Backchannel-у преко њега.</string>
   <string name="preferences_automatic_key_verification_body">Када је та опција омогућена, Backchannel ће покушати да аутоматски потврди шифровање ћаскања један на један.</string>
-  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Ако је ова опција укључена, Backchannel ће покушати да заобиђе цензуру. Немојте да укључујете ову функционалност ако се не налазите негде где је Backchannel цензурисан.</string>
+  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Ако је ова опција укључена, Backchannel ће покушати да заобиђе цензуру. Укључите ову функционалност само ако се налазите негде где је Backchannel цензурисан.</string>
   <string name="prompt_passphrase_activity__molly_is_locked">Backchannel је закључан</string>
   <string name="prompt_passphrase_activity__screen_lock_is_on">Закључавање екрана је активирано и Backchannel је безбедно заштићен подешавањима за закључавање на вашем уређају. Откључајте Backchannel на исти начин на који бисте иначе откључали телефон, што може бити помоћу откључавања лицем, откључавања отиском прста, PIN-а, лозинке или шаблона.</string>
   <string name="prompt_passphrase_activity__unlock_signal">Откључајте Backchannel</string>

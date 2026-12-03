@@ -10,6 +10,7 @@ import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
 
 import org.thoughtcrime.securesms.R;
+import org.thoughtcrime.securesms.keyvalue.EmojiValuesExtKt;
 import org.thoughtcrime.securesms.keyvalue.SignalStore;
 import org.thoughtcrime.securesms.util.adapter.mapping.LayoutFactory;
 import org.thoughtcrime.securesms.util.adapter.mapping.MappingAdapter;
@@ -144,7 +145,7 @@ public class EmojiPageViewGridAdapter extends MappingAdapter implements PopupWin
     @Override
     public void bind(@NonNull EmojiModel model) {
       // BACKCHANNEL: show and send each emoji in the tone the user chose (or the default skin tone).
-      final String   value    = model.emoji.hasMultipleVariations() ? SignalStore.emoji().getPreferredVariation(model.emoji.getValue()) : model.emoji.getValue();
+      final String   value    = model.emoji.hasMultipleVariations() ? EmojiValuesExtKt.getPreferredVariation(SignalStore.emoji(), model.emoji.getValue()) : model.emoji.getValue();
       final Drawable drawable = EmojiProvider.getEmojiDrawable(imageView.getContext(), value);
 
       imageView.setContentDescription(value);

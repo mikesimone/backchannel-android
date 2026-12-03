@@ -17,6 +17,10 @@ import assertk.assertions.isTrue
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkObject
+import io.mockk.mockkStatic
+import io.mockk.unmockkObject
+import io.mockk.unmockkStatic
 import io.mockk.verify
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -34,6 +38,8 @@ import org.signal.mediakeyboard.MediaKeyboardAction
 import org.signal.mediakeyboard.data.KeyboardSticker
 import org.signal.mediakeyboard.data.KeyboardStickerPack
 import org.signal.mediakeyboard.data.StickerKeyboardRepository
+import org.signal.remoteconfig.FakeRemoteConfigDependencies
+import org.signal.remoteconfig.RemoteConfig
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class StickerPageViewModelTest {
@@ -59,6 +65,10 @@ class StickerPageViewModelTest {
     repository = mockk(relaxed = true)
     every { repository.allowStickerAnimation } returns true
     every { repository.observeStickerPacks() } returns packsFlow
+    RemoteConfig.initDependencies(FakeRemoteConfigDependencies())
+    mockkObject(RemoteConfig)
+    mockkStatic(RemoteConfig::class)
+    every { RemoteConfig.internalUser } returns false
 
     actions = mutableListOf()
     collectorScope = CoroutineScope(testDispatcher)
@@ -67,6 +77,8 @@ class StickerPageViewModelTest {
   @After
   fun tearDown() {
     collectorScope.cancel()
+    unmockkStatic(RemoteConfig::class)
+    unmockkObject(RemoteConfig)
     Dispatchers.resetMain()
   }
 
@@ -170,6 +182,15 @@ class StickerPageViewModelTest {
 
     verify(exactly = 0) { repository.onStickerUsed(any()) }
     assertThat(actions).isEqualTo(listOf(MediaKeyboardAction.StickerSelected(sticker)))
+  }
+
+  @Test
+  fun `sticker long pressed in favorites - reports that it is in favorites`() {
+    val viewModel = createViewModel()
+    viewModel.onEvent(StickerPageScreenEvents.StickerLongPressed(sticker, isInFavorites = true))
+    testDispatcher.scheduler.advanceUntilIdle()
+
+    assertThat(actions).isEqualTo(listOf(MediaKeyboardAction.StickerSelected(sticker, isInFavorites = true)))
   }
 
   @Test

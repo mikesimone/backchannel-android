@@ -7,8 +7,9 @@
   <string name="ApkUpdateNotifications_failed_general_title">Backchannel se nepodařilo aktualizovat</string>
   <string name="ApkUpdateNotifications_prompt_install_body">K dispozici je nová verze aplikace Backchannel. Klepnutím ji aktualizujete.</string>
   <string name="ApkUpdateNotifications_prompt_install_title">Aktualizace Backchannel</string>
+  <string name="AppSettingsScreen__donate_to_signal">Přispějte na Backchannel</string>
   <string name="ApplicationMigrationActivity__signal_is_updating">Backchannel se aktualizuje…</string>
-  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Tímto trvale odemknete Backchannel a upozornění na zprávy.</string>
+  <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Tímto trvale odemknete Backchannel a oznámení zpráv.</string>
   <string name="AttachmentKeyboard_Signal_needs_permission_to_show_your_photos_and_videos">Aplikace Backchannel potřebuje povolení, aby mohla zobrazovat vaše fotografie a videa.</string>
   <string name="AttachmentKeyboard_signal_has_limited_access">Aplikace Backchannel má omezený přístup k fotkám nebo videím</string>
   <string name="AttachmentManager_signal_allow_signal_access_location">Povolte pro aplikaci Backchannel přístup k odeslání polohy.</string>
@@ -124,7 +125,7 @@
   <string name="LoggedOutNotification_you_have_been_logged_out">Na tomto zařízení jste odhlášeni ze služby Backchannel.</string>
   <string name="ManageStorageSettingsFragment__on_device_storage">Úložiště Backchannel</string>
   <string name="ManageStorageSettingsFragment__optimize_on_device_storage">Optimalizovat úložiště Backchannel</string>
-  <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">Zapnutím funkce Optimalizovat úložiště Backchannel dojde k odložení starších médií z vašeho zařízení. Kdykoliv si je můžete opět stáhnout. Tím se stará média odeberou i ze zálohy ve vašem zařízení.</string>
+  <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">Zapnutím funkce „Optimalizovat úložiště Backchannel“ se ze zařízení odloží starší média. Kdykoliv si je můžete stáhnout znovu. Zároveň se stará média odstraní ze zálohy v zařízení.</string>
   <string name="MediaGalleryFragment__no_photos_found">Nebyly nalezeny žádné fotografie ani videa. Aplikace Backchannel má přístup pouze k vybraným fotografiím a videím.</string>
   <string name="MediaSelectScreen__no_photos_or_videos_found">Nebyly nalezeny žádné fotografie ani videa. Aplikace Backchannel má přístup pouze k vybraným fotografiím a videím.</string>
   <string name="MediaSelectScreen__signal_has_limited_access">Aplikace Backchannel má omezený přístup k fotografiím nebo videím</string>
@@ -229,8 +230,8 @@
   <string name="preferences__protect_molly_database_with_a_passphrase">Ochraňovat databázi Backchannel pomocí hesla</string>
   <string name="preferences_account_update_signal">Aktualizovat Backchannel</string>
   <string name="preferences_app_protection__choose_who_can_see">Zvolte si, kdo uvidí vaše telefonní číslo a kdo vás pomocí něj může v aplikaci Backchannel kontaktovat.</string>
-  <string name="preferences_automatic_key_verification_body">Pokud je tato funkce povolena, služba Backchannel se pokusí automaticky ověřit šifrování 1:1 chatů.</string>
-  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Pokud je povoleno, Backchannel se pokusí obejít cenzuru. Nepovolujte v místech, kde Backchannel není cenzurován.</string>
+  <string name="preferences_automatic_key_verification_body">Pokud tuto funkci zapnete, Backchannel se pokusí automaticky ověřovat šifrování soukromých chatů.</string>
+  <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Pokud tuto funkci zapnete, Backchannel se pokusí obejít cenzuru. Zapínejte ji pouze v místech, kde je Backchannel cenzurován.</string>
   <string name="prompt_passphrase_activity__molly_is_locked">Backchannel je zamčen</string>
   <string name="prompt_passphrase_activity__screen_lock_is_on">Zámek obrazovky je zapnutý a aplikace Backchannel je zabezpečena pomocí nastavení zámku zařízení. Aplikaci Backchannel odemknete stejným způsobem, jakým běžně odemykáte telefon, tedy pomocí rozpoznání obličeje, otisku prstu, kódu PIN, hesla nebo vzorce.</string>
   <string name="prompt_passphrase_activity__unlock_signal">Odemknout Backchannel</string>

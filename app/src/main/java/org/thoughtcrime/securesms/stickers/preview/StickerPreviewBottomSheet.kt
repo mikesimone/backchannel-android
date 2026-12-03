@@ -114,7 +114,7 @@ class StickerPreviewBottomSheet : ComposeBottomSheetDialogFragment() {
           openPack(sticker)
           dismissAllowingStateLoss()
         },
-        isFavorite = state.isFavorite, // BACKCHANNEL: favorites for everyone (upstream: internal users only)
+        isFavorite = state.isFavorite,
         onFavoriteClick = { viewModel.onEvent(StickerPreviewEvent.FavoriteClicked) }
       )
     }
@@ -188,7 +188,7 @@ fun StickerPreviewSheetContent(
       sticker = sticker,
       modifier = Modifier
         .padding(vertical = 24.dp)
-        .size(144.dp)
+        .size(240.dp)
     )
 
     val packDetails = if (stickerManifest != null) {
