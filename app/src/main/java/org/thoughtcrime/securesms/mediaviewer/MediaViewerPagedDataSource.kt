@@ -28,12 +28,27 @@ class MediaViewerPagedDataSource(
   private val context: Context,
   private val threadId: Long,
   private val sorting: MediaTable.Sorting,
-  private val leftIsRecent: Boolean
+  private val leftIsRecent: Boolean,
+  // BACKCHANNEL: page only through the attachments of the opened message (set by findDisplayIndex)
+  private val singleMessage: Boolean = false
 ) : PagedDataSource<AttachmentId, MediaViewerItem> {
 
   private val primedCount = AtomicInteger(-1)
 
+  @Volatile
+  private var singleMessageId: Long = -1
+
+  /** BACKCHANNEL: the opened message's viewable media, in display order. */
+  private fun loadSingleMessageRecords(): List<MediaTable.MediaRecord> {
+    val records = SignalDatabase.media.getViewableGalleryMediaForMessage(threadId, singleMessageId, sorting)
+    return if (leftIsRecent) records else records.reversed()
+  }
+
   override fun size(): Int {
+    if (singleMessageId > 0) {
+      primedCount.set(-1)
+      return loadSingleMessageRecords().size // BACKCHANNEL
+    }
     val primed = primedCount.getAndSet(-1)
     if (primed >= 0) {
       Log.d(TAG, "size(), thread $threadId: $primed (primed by findDisplayIndex)")
@@ -45,6 +60,15 @@ class MediaViewerPagedDataSource(
   }
 
   override fun load(start: Int, length: Int, totalSize: Int, cancellationSignal: PagedDataSource.CancellationSignal): List<MediaViewerItem> {
+    if (singleMessageId > 0) {
+      // BACKCHANNEL: one message's attachments; a size mismatch means it changed, so wait for the invalidation
+      val records = loadSingleMessageRecords()
+      if (start + length > records.size) {
+        return emptyList()
+      }
+      return records.subList(start, start + length).mapNotNull { it.toMediaViewerItem(context) }
+    }
+
     val stopwatch = Stopwatch(title = "load($start, $length), thread $threadId", decimalPlaces = 2)
 
     val end = start + length
@@ -78,6 +102,13 @@ class MediaViewerPagedDataSource(
    * Also primes the next [size] call, since both come from the same scan of the gallery.
    */
   fun findDisplayIndex(attachmentId: AttachmentId): Int {
+    if (singleMessage) {
+      // BACKCHANNEL: the viewer steps only through the opened message's attachments
+      val anchor = SignalDatabase.media.getViewableGalleryMediaForAttachment(threadId, attachmentId.id) ?: return -1
+      singleMessageId = anchor.messageId
+      return loadSingleMessageRecords().indexOfFirst { it.attachment?.attachmentId == attachmentId }
+    }
+
     val positionAndCount = logTime(TAG, "findDisplayIndex($attachmentId), thread $threadId", decimalPlaces = 2) {
       SignalDatabase.media.getViewableGalleryMediaPositionAndCount(threadId, sorting, attachmentId.id)
     } ?: return -1

@@ -297,6 +297,29 @@ class PhoneNumberScreenTest {
   }
 
   @Test
+  fun `the captcha not accepted dialog emits contact support when the contact support button is clicked`() {
+    // Given
+    var emittedEvent: PhoneNumberEntryScreenEvents? = null
+
+    composeTestRule.setContent {
+      SignalTheme {
+        PhoneNumberScreen(
+          state = PhoneNumberEntryState(dialogs = PhoneNumberEntryState.Dialogs(captchaNotAccepted = true)),
+          onEvent = { event -> emittedEvent = event }
+        )
+      }
+    }
+
+    // When
+    composeTestRule.onNodeWithText(context.getString(R.string.PhoneNumberEntryScreen__contact_support)).performClick()
+
+    // Then
+    assert(emittedEvent == PhoneNumberEntryScreenEvents.CaptchaNotAcceptedContactSupport) {
+      "Expected CaptchaNotAcceptedContactSupport but got $emittedEvent"
+    }
+  }
+
+  @Test
   fun `the country code control shows the selected calling code`() {
     // Given
     composeTestRule.setContent {
@@ -336,7 +359,7 @@ class PhoneNumberScreenTest {
   }
 
   @Test
-  fun `the numberless button offers to register without a number when the user has no existing account`() {
+  fun `the numberless registration button is hidden when the user has no existing account`() {
     // Given
     composeTestRule.setContent {
       SignalTheme {
@@ -348,7 +371,7 @@ class PhoneNumberScreenTest {
     }
 
     // Then
-    composeTestRule.onNodeWithText(context.getString(R.string.RegistrationActivity_register_without_number)).assertExists()
+    composeTestRule.onNodeWithTag(TestTags.PHONE_NUMBER_REGISTER_WITHOUT_NUMBER_BUTTON).assertDoesNotExist()
   }
 
   @Test

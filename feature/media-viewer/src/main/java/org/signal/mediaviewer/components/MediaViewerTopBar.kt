@@ -10,6 +10,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -53,7 +54,8 @@ internal fun MediaViewerTopBar(
   showThread: Boolean,
   playbackController: MediaViewerPlaybackController,
   onEvent: (MediaViewerEvent) -> Unit,
-  modifier: Modifier = Modifier
+  modifier: Modifier = Modifier,
+  extraActions: @Composable RowScope.(MediaViewerItem?) -> Unit = {} // BACKCHANNEL: host-supplied buttons (photo reply)
 ) {
   Row(
     verticalAlignment = Alignment.CenterVertically,
@@ -82,6 +84,10 @@ internal fun MediaViewerTopBar(
         .weight(1f)
         .padding(horizontal = 4.dp)
     )
+
+    if (!isDraft) {
+      extraActions(item) // BACKCHANNEL
+    }
 
     IconButton(
       onClick = {

@@ -22,10 +22,15 @@ import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.core.app.ShareCompat
 import androidx.core.transition.addListener
 import androidx.core.view.WindowCompat
@@ -42,9 +47,9 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.signal.core.ui.compose.CollectActions
+import org.signal.core.ui.compose.DragToDismissState
 import org.signal.core.ui.compose.theme.SignalTheme
 import org.signal.core.util.logging.Log
-import org.signal.mediaviewer.DragToDismissState
 import org.signal.mediaviewer.MediaViewerAction
 import org.signal.mediaviewer.MediaViewerEvent
 import org.signal.mediaviewer.MediaViewerScreen
@@ -58,7 +63,6 @@ import org.thoughtcrime.securesms.components.voice.VoiceNoteMediaControllerOwner
 import org.thoughtcrime.securesms.conversation.mutiselect.forward.MultiselectForwardFragment
 import org.thoughtcrime.securesms.conversation.mutiselect.forward.MultiselectForwardFragmentArgs
 import org.thoughtcrime.securesms.mediapreview.MediaIntentFactory
-import org.thoughtcrime.securesms.mediapreview.MediaPreviewActivity
 import org.thoughtcrime.securesms.mediapreview.MediaPreviewCache
 import org.thoughtcrime.securesms.mediapreview.RecycledBitmapGuardDrawable
 import org.thoughtcrime.securesms.mediasend.MediaSendLauncher
@@ -66,14 +70,13 @@ import org.thoughtcrime.securesms.mms.PartAuthority
 import org.thoughtcrime.securesms.sharing.v2.ShareActivity
 import org.thoughtcrime.securesms.util.DynamicMediaPreviewTheme
 import org.thoughtcrime.securesms.util.DynamicTheme
-import org.thoughtcrime.securesms.util.RemoteConfig
 import org.thoughtcrime.securesms.util.SaveAttachmentUtil
 import org.thoughtcrime.securesms.util.WindowUtil
 import kotlin.math.roundToInt
+import org.signal.core.ui.R as CoreUiR
 
 /**
- * Compose re-implementation of [MediaPreviewActivity], gated by [RemoteConfig.useNewMediaViewer]. Hosts
- * [MediaViewerScreen] and owns everything window-level: the shared element transition, the HDR
+ * Hosts [MediaViewerScreen] and owns everything window-level: the shared element transition, the HDR
  * window color mode, and system bar visibility.
  */
 class MediaViewerActivity : PassphraseRequiredActivity(), VoiceNoteMediaControllerOwner {
@@ -174,7 +177,19 @@ class MediaViewerActivity : PassphraseRequiredActivity(), VoiceNoteMediaControll
         MediaViewerScreen(
           state = state,
           onEvent = viewModel::onEvent,
-          dismissState = dismissState
+          dismissState = dismissState,
+          // BACKCHANNEL: reply or react to just this photo of a multi-photo message
+          topBarExtraActions = { item ->
+            if (item != null && net.mikesimone.backchannel.PhotoReply.canReply(item.messageId, item.threadId)) {
+              IconButton(onClick = { net.mikesimone.backchannel.PhotoReply.show(this@MediaViewerActivity, item.attachmentId, item.threadId) }) {
+                Icon(
+                  painter = painterResource(CoreUiR.drawable.symbol_reply_24),
+                  contentDescription = stringResource(R.string.PhotoReply__menu),
+                  tint = MaterialTheme.colorScheme.onSurface
+                )
+              }
+            }
+          }
         )
       }
     }
@@ -182,7 +197,7 @@ class MediaViewerActivity : PassphraseRequiredActivity(), VoiceNoteMediaControll
 
   private fun buildContainerTransform(startShape: ShapeAppearanceModel, endShape: ShapeAppearanceModel, isEnter: Boolean): MaterialContainerTransform {
     return MaterialContainerTransform().apply {
-      addTarget(MediaPreviewActivity.SHARED_ELEMENT_TRANSITION_NAME)
+      addTarget(SHARED_ELEMENT_TRANSITION_NAME)
       drawingViewId = R.id.transition_container
       startShapeAppearanceModel = startShape
       endShapeAppearanceModel = endShape
@@ -310,7 +325,7 @@ class MediaViewerActivity : PassphraseRequiredActivity(), VoiceNoteMediaControll
         }
         transitionImageView.translationX = dismissState.offsetX
         transitionImageView.translationY = dismissState.offsetY
-        onBackPressedDispatcher.onBackPressed()
+        finishAfterTransition()
       }
       MediaViewerAction.FinishAfterDragDismiss -> {
         finish()
@@ -350,6 +365,9 @@ class MediaViewerActivity : PassphraseRequiredActivity(), VoiceNoteMediaControll
       }
       MediaViewerAction.OpenStorageSettings -> {
         startActivity(AppSettingsActivity.manageStorage(this))
+      }
+      MediaViewerAction.ShowUnstarFirst -> {
+        net.mikesimone.backchannel.StarredGuard.showUnstarFirst(this, chat = false) // BACKCHANNEL
       }
     }
   }
@@ -410,6 +428,8 @@ class MediaViewerActivity : PassphraseRequiredActivity(), VoiceNoteMediaControll
 
   companion object {
     private val TAG = Log.tag(MediaViewerActivity::class)
+
+    const val SHARED_ELEMENT_TRANSITION_NAME = "thumb"
 
     private const val TRANSITION_DURATION_MS = 250L
     private const val TRANSITION_IMAGE_FADE_DURATION_MS = 200L

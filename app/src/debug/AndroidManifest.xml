@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Debug builds only (Backchannel): test entries for voice-message transcription (TranscribeProbeActivity) and the notification Read aloud service (ReadAloudProbeActivity). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
   <application>
+    <!-- Debug-only entry point for driving the language picker without a registered account. -->
+    <activity
+      android:name=".testing.LanguageSplitTestActivity"
+      android:exported="true"
+      android:theme="@style/Theme.Signal.DayNight.NoActionBar" />
     <activity
         android:name="net.mikesimone.backchannel.TranscribeProbeActivity"
         android:exported="true"
@@ -11,4 +17,5 @@
         android:exported="true"
         android:theme="@android:style/Theme.Translucent.NoTitleBar" />
   </application>
+
 </manifest>

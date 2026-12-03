@@ -5,6 +5,7 @@
 
 package org.signal.mediaviewer
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Spring
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
@@ -57,7 +59,10 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.flow.distinctUntilChanged
 import org.signal.core.ui.compose.AllDevicePreviews
 import org.signal.core.ui.compose.Dialogs
+import org.signal.core.ui.compose.DragToDismissState
 import org.signal.core.ui.compose.Previews
+import org.signal.core.ui.compose.dragToDismiss
+import org.signal.core.ui.compose.rememberDragToDismissState
 import org.signal.mediaviewer.components.ExpandingCaption
 import org.signal.mediaviewer.components.MediaViewerBottomBar
 import org.signal.mediaviewer.components.MediaViewerTopBar
@@ -80,10 +85,16 @@ fun MediaViewerScreen(
   onEvent: (MediaViewerEvent) -> Unit,
   modifier: Modifier = Modifier,
   playbackController: MediaViewerPlaybackController = remember { MediaViewerPlaybackController() },
-  dismissState: DragToDismissState = rememberDragToDismissState()
+  dismissState: DragToDismissState = rememberDragToDismissState(),
+  // BACKCHANNEL: extra toolbar buttons from the host (Backchannel's photo reply), before Forward
+  topBarExtraActions: @Composable RowScope.(MediaViewerItem?) -> Unit = {}
 ) {
   LaunchedEffect(playbackController) {
     playbackController.runPositionTicker()
+  }
+
+  BackHandler {
+    onEvent(MediaViewerEvent.BackClicked)
   }
 
   val lifecycleOwner = LocalLifecycleOwner.current
@@ -131,6 +142,7 @@ fun MediaViewerScreen(
       showThread = state.showThread,
       playbackController = playbackController,
       onEvent = onEvent,
+      extraActions = topBarExtraActions, // BACKCHANNEL
       modifier = Modifier
         .align(Alignment.TopCenter)
         .fadingChrome(chromeAlpha)

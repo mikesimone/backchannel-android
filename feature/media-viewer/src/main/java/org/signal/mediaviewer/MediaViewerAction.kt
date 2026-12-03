@@ -38,4 +38,7 @@ sealed interface MediaViewerAction {
   data object PauseVoiceNotes : MediaViewerAction
 
   data object OpenStorageSettings : MediaViewerAction
+
+  /** BACKCHANNEL: the user tried to delete media of a starred message; ask them to unstar it first. */
+  data object ShowUnstarFirst : MediaViewerAction
 }

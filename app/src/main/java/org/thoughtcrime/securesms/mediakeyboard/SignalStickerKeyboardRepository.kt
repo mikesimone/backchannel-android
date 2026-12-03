@@ -47,10 +47,6 @@ class SignalStickerKeyboardRepository(
 
   override val allowStickerAnimation: Boolean = true
 
-  // BACKCHANNEL: favorite stickers for everyone (upstream gates on RemoteConfig.internalUser); replaces Backchannel's own FavoriteStickers tab
-  override val favoritesEnabled: Boolean
-    get() = true
-
   override fun observeStickerPacks(): Flow<List<KeyboardStickerPack>> {
     return callbackFlow {
       val observer = DatabaseObserver.Observer { trySend(Unit) }
@@ -102,19 +98,14 @@ class SignalStickerKeyboardRepository(
 
     val packs = loadInstalledPackRecords().map { it.toKeyboardStickerPack() }
 
-    val favoritesPack = if (favoritesEnabled) {
-      val favoriteStickers = StickerRecordReader(stickerTable.getFavoriteStickers()).use { reader -> reader.asSequence().toList() }
-
-      KeyboardStickerPack(
-        id = StickerKeyboardRepository.FAVORITES_PACK_ID,
-        packKey = null,
-        title = null,
-        cover = null,
-        stickers = favoriteStickers.map { it.toKeyboardSticker() }
-      )
-    } else {
-      null
-    }
+    val favoriteStickers = StickerRecordReader(stickerTable.getFavoriteStickers()).use { reader -> reader.asSequence().toList() }
+    val favoritesPack = KeyboardStickerPack(
+      id = StickerKeyboardRepository.FAVORITES_PACK_ID,
+      packKey = null,
+      title = null,
+      cover = null,
+      stickers = favoriteStickers.map { it.toKeyboardSticker() }
+    )
 
     val recentStickers = StickerRecordReader(stickerTable.getRecentlyUsedStickers(RECENT_LIMIT)).use { reader -> reader.asSequence().toList() }
     if (recentStickers.isEmpty()) {
