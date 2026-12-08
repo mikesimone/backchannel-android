@@ -47,16 +47,20 @@ jobs:
           if ! GIT_LFS_SKIP_SMUDGE=1 git merge --no-ff --no-edit -m "Merge Molly $latest" "$latest"; then
             files=$(git diff --name-only --diff-filter=U)
             git merge --abort
-            printf 'Merging Molly %s into main conflicts in:\n\n```\n%s\n```\n\nMerge it by hand, run `python3 backchannel/rebrand_strings.py`, reset `backchannelRevision=1` in app/gradle.properties, and push with a tag `%s-bc1`.\n' \
+            printf 'Merging Molly %s into main conflicts in:\n\n```\n%s\n```\n\nMerge it by hand, run `python3 backchannel/rebrand_strings.py`, set `backchannelRevision` to the next release number (highest bcNN tag + 1) in app/gradle.properties, and push with a tag `%s-bcNN`.\n' \
               "$latest" "$files" "$latest" >> "$GITHUB_STEP_SUMMARY"
             echo "::error::Molly $latest needs a manual merge (conflicts listed in the run summary)"
             exit 1
           fi
           python3 backchannel/rebrand_strings.py
-          sed -i 's/^backchannelRevision=.*/backchannelRevision=1/' app/gradle.properties
+          # BACKCHANNEL (Mike 2026-11-30): release numbers keep counting across Molly merges
+          # (v21, v22, ...), never back to 1. Next = highest bcNN tag + 1.
+          GIT_LFS_SKIP_SMUDGE=1 git fetch --no-tags origin '+refs/tags/*:refs/tags/*'
+          rev=$(( $(git tag -l 'v*-bc*' | sed -nE 's/.*-bc([0-9]+)$/\1/p' | sort -n | tail -1) + 1 ))
+          sed -i "s/^backchannelRevision=.*/backchannelRevision=$rev/" app/gradle.properties
           git add -A app/src/prod/res app/gradle.properties
           git diff --cached --quiet || git commit -m "Backchannel: strings and revision for Molly $latest"
-          tag="${latest}-bc1"
+          tag="${latest}-bc${rev}"
           git tag "$tag"
           git push origin main
           # Tag pushed with GITHUB_TOKEN so it does not also trigger release.yml
