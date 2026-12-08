@@ -27,13 +27,16 @@ The same applies to builds: while a production release waits for review, the rep
 review). On 2026-11-18 a bc19 tag two minutes after the production submission went to review
 with it. `backchannel/play-live-watch.sh` deletes the variable once the app is live.
 
-## Every release goes to closed testing AND production at once (Mike, 2026-12-08)
+## Which Play track(s) a release goes to (Mike, 2026-12-08)
 
-"Make sure all the stuff we've built goes to both tracks at once." The first production review
-took weeks, so there is no gap for a separate testing round. Standard procedure: the tag build
-uploads to `alpha` as a draft (`PLAY_RELEASE_STATUS=draft`), then run the `Play submit` workflow
-with `track=alpha` and `also_track=production`, so the same build goes to both tracks in one
-submission. Each release carries everything on main and the latest Molly release.
+- **Major releases go to closed testing AND production together, at the same version:** Molly
+  merges, Signal-compatibility or security fixes, anything that would break or block users if
+  production lagged. The tag build uploads to `alpha` as a draft (`PLAY_RELEASE_STATUS=draft`), then
+  run `Play submit` with `track=alpha` and `also_track=production` (one submission, same build).
+- **Feature releases that don't break functionality go to closed testing first:** `Play submit` with
+  `track=alpha` only. Mike tries them, and if he likes them, promote that build to production with
+  `Play promote` (which also uploads the store listing, per the rule above).
+- Ask Mike when it's unclear which kind a release is.
 
 Other standing rules (author identity, no AI attribution, commit and push) come from
 `~/Environment/AI/GLOBAL-RULES.md`.
