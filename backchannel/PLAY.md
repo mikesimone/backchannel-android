@@ -169,3 +169,22 @@ Nothing in it blocks a release. What applies to Backchannel:
 - Not applicable: SMS and call log (store build requests neither), local
   network and the location button (API 37+ only; we target 36), All Files
   Access, Accessibility, payments, crypto.
+
+## Google Play policy deadlines (from Google's emails, checked 2026-12-09)
+
+- **Contacts Permission declaration, by 2027-01-27.** Enforced only for apps targeting SDK 37+ that
+  use READ_CONTACTS; Backchannel targets 36 today, but Molly/Signal will move to 37. Signal-style
+  contact discovery (finding which phone contacts use Signal) is core functionality, so submit the
+  declaration in Play Console > Monitor and improve > Policy and programs > App content > Contacts
+  Permission. It goes to review: submit it only when no production release is waiting in review.
+  Draft text: "Backchannel is a Signal-network messenger. READ_CONTACTS lets it find which of the
+  user's contacts are on Signal (Signal's private contact discovery) and show their names in chats,
+  which is the app's core messaging function. Contacts are processed on the device and through
+  Signal's encrypted contact discovery; nothing is uploaded elsewhere."
+- **Product requirements, by 2027-02-15.** (1) Memory: P90 anonymous RSS + swap and bitmap memory
+  under Android's thresholds; check Android vitals once there is enough install data. (2) DEX: apps
+  with >10 MB of DEX need >=25% optimization/shrinking/obfuscation coverage; release builds already
+  run R8 with shrinking and optimization (`isMinifyEnabled = true`, `isShrinkResources = true`;
+  obfuscation is off, `-dontobfuscate`, as upstream). Confirm the coverage in Play Console's app bundle
+  explorer; turn obfuscation on only if it falls short.
+
