@@ -890,7 +890,7 @@ object DataMessageProcessor {
               AttachmentDownloadJob(
                 messageId = insertResult.messageId,
                 attachmentId = attachmentId,
-                forceDownload = false,
+                forceDownload = net.mikesimone.backchannel.GroupBackground.isMarked(message.body), // BACKCHANNEL: a group background always downloads
                 skipInCallConstraint = attachment.isSticker,
                 isHighPriority = attachment.isSticker
               )
@@ -964,6 +964,7 @@ object DataMessageProcessor {
       }
       AppDependencies.messageNotifier.updateNotification(context, ConversationId.forConversation(insertResult.threadId))
       net.mikesimone.backchannel.AutoReply.onIncomingMessage(context, senderRecipient, threadRecipient, groupId != null, body, insertResult.threadId) // BACKCHANNEL: auto reply
+      net.mikesimone.backchannel.GroupBackground.onIncomingText(context, senderRecipient, groupId, body, insertResult.messageId, insertResult.threadId) // BACKCHANNEL: admin removed the group background
       insertResult
     } else {
       null

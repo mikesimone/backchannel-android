@@ -146,6 +146,7 @@ class ConversationSettingsFragment : ComposeFragment() {
   private lateinit var nicknameLauncher: ActivityResultLauncher<NicknameActivity.Args>
   private lateinit var pickContactLauncher: ActivityResultLauncher<Void?> // BACKCHANNEL: link to phone contact
   private lateinit var pickPhotoLauncher: ActivityResultLauncher<PickVisualMediaRequest> // BACKCHANNEL: custom contact photo
+  private lateinit var pickBackgroundLauncher: ActivityResultLauncher<PickVisualMediaRequest> // BACKCHANNEL: group background
 
   /** BACKCHANNEL: Backchannel's rows read their values from its own stores, so bump this to redraw them after a change. */
   private val backchannelRefresh = mutableIntStateOf(0)
@@ -166,6 +167,10 @@ class ConversationSettingsFragment : ComposeFragment() {
     }
     pickContactLauncher = registerForActivityResult(ActivityResultContracts.PickContact()) { uri -> if (uri != null) onContactPicked(uri) } // BACKCHANNEL
     pickPhotoLauncher = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) onContactPhotoPicked(uri) } // BACKCHANNEL
+    pickBackgroundLauncher = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> // BACKCHANNEL
+      val recipient = args.recipientId?.let { Recipient.resolved(it) }
+      if (uri != null && recipient != null) net.mikesimone.backchannel.GroupBackground.send(requireContext(), recipient, uri)
+    }
   }
 
   override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -375,6 +380,19 @@ class ConversationSettingsFragment : ComposeFragment() {
       )
     }
 
+    // BACKCHANNEL: group background, set by an admin for every Backchannel member
+    if (recipient.isPushV2Group && net.mikesimone.backchannel.GroupBackground.canSet(recipient)) {
+      item {
+        backchannelRefresh.intValue
+        Rows.TextRow(
+          text = stringResource(R.string.GroupBackground__title),
+          label = stringResource(R.string.GroupBackground__summary),
+          icon = painterResource(CoreUiR.drawable.symbol_photo_24),
+          onClick = { onGroupBackgroundClicked(recipient) }
+        )
+      }
+    }
+
     // BACKCHANNEL: hide group updates caused by regular members, for this group (Default / Hide / Show)
     if (recipient.isPushV2Group) {
       item {
@@ -487,6 +505,21 @@ class ConversationSettingsFragment : ComposeFragment() {
   private fun onContactPicked(contactUri: Uri) {
     val id = args.recipientId ?: return
     runContactOverride(R.string.ContactOverrides__couldnt_link) { ContactOverrides.link(it, id, contactUri) }
+  }
+
+  // BACKCHANNEL: pick a group background, or remove the one an admin set
+  private fun onGroupBackgroundClicked(recipient: Recipient) {
+    val pick = { pickBackgroundLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+    if (!net.mikesimone.backchannel.GroupBackground.isAdminBackground(requireContext(), recipient.id)) {
+      pick()
+      return
+    }
+    MaterialAlertDialogBuilder(requireContext())
+      .setTitle(R.string.GroupBackground__title)
+      .setItems(arrayOf(getString(R.string.GroupBackground__choose), getString(R.string.GroupBackground__remove))) { _, which ->
+        if (which == 0) pick() else net.mikesimone.backchannel.GroupBackground.sendRemove(requireContext(), recipient)
+      }
+      .show()
   }
 
   private fun onContactPhotoPicked(imageUri: Uri) {

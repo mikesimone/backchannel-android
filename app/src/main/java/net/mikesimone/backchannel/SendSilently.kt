@@ -42,6 +42,7 @@ object SendSilently {
     return when {
       body.endsWith(MARKER) -> body.dropLast(MARKER.length)
       body.endsWith(AutoReply.MARKER) -> body.dropLast(AutoReply.MARKER.length)
+      body.endsWith(GroupBackground.MARKER) -> body.dropLast(GroupBackground.MARKER.length)
       else -> body
     }
   }

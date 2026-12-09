@@ -7,6 +7,7 @@ Other Signal apps render nothing for them. Receivers strip the marker before dis
 |---------------|------------------|-------------------------------------------------|
 | Send silently | U+2063 U+2064    | strip it; show the message, no sound/vibration/notification |
 | Auto-reply    | U+2063 U+2062    | strip it; never auto-reply to an auto-reply     |
+| Group background | U+2063 U+2061 | group only, sender must be a group admin: a photo message becomes the group's wallpaper (unless the member set their own), a text-only one removes it; then delete the message, no notification |
 
 Double auto-reply guard (Mike can enable auto-reply on Android and Web at once):
 before sending, skip if this account already sent a message ending in the

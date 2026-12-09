@@ -242,7 +242,7 @@ class MessageNotification(threadRecipient: Recipient, record: MessageRecord, val
   override val isNewNotification: Boolean = notifiedTimestamp == 0L && !record.isEditMessage
   val isReplyToSelf = record is MmsMessageRecord && threadRecipient.isGroup && record.quote?.author == Recipient.self().id
   val hasSelfMention = record.hasSelfMention()
-  val isSentSilently: Boolean = !record.isOutgoing && net.mikesimone.backchannel.SendSilently.isMarked(record.body) // BACKCHANNEL: send silently
+  val isSentSilently: Boolean = !record.isOutgoing && (net.mikesimone.backchannel.SendSilently.isMarked(record.body) || net.mikesimone.backchannel.GroupBackground.isMarked(record.body)) // BACKCHANNEL: send silently; group backgrounds are applied quietly
 
   private var thumbnailInfo: ThumbnailInfo = NotificationThumbnails.getWithoutModifying(this)
 

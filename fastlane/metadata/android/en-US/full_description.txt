@@ -27,6 +27,7 @@ Here’s what you get:
 • Set an auto-reply when you’re away
 • Set a “remind me” on any message
 • Have any message read aloud to you, even straight from its notification
+• Give a group its own chat background (admins), seen by everyone on Backchannel
 • Star messages to keep them from auto-deleting
 • Keep Note to Self unread until you open it again
 

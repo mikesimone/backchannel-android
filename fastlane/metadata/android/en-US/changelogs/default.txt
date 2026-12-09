@@ -1,1 +1,1 @@
-Updated: Backchannel is now built on the latest Signal and Molly (8.37). New: forward several messages as one (select them, tap Forward, turn on Send as one message). New: Read aloud. Long-press a message, or tap the button on its notification, to hear it in your phone's text-to-speech voice.
+New: group backgrounds. A group admin can set a chat background for everyone in the group who uses Backchannel (group settings > Group background); people on other Signal apps just see the picture. Fixed: selecting more than one message no longer crashes the app.

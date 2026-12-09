@@ -370,7 +370,10 @@ class AttachmentDownloadJob private constructor(
       decryptingStream.use { input ->
         SignalDatabase.attachments.finalizeAttachmentAfterDownload(messageId, attachmentId, input)
       }
-      AutoSaveMedia.onDownloaded(context, messageId, attachmentId) // BACKCHANNEL: save received photos and videos to the gallery
+      // BACKCHANNEL: a group admin's background becomes the wallpaper (and isn't saved); other photos and videos may be saved to the gallery
+      if (!net.mikesimone.backchannel.GroupBackground.onDownloaded(context, messageId, attachmentId)) {
+        AutoSaveMedia.onDownloaded(context, messageId, attachmentId)
+      }
       net.mikesimone.backchannel.VoiceTranscripts.onDownloaded(context, messageId, attachmentId) // BACKCHANNEL: transcribe voice messages automatically
     } catch (e: RangeException) {
       Log.w(TAG, "[$attachmentId] Range exception, file size " + attachmentFile.length(), e)
