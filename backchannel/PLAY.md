@@ -170,6 +170,14 @@ Nothing in it blocks a release. What applies to Backchannel:
   network and the location button (API 37+ only; we target 36), All Files
   Access, Accessibility, payments, crypto.
 
+## Play Console in a browser (2026-12-09)
+
+Six's shared desktop Chrome (user `desktop`, `desk-run`) is signed in to Google as mike@mikesimone.net
+for Play Console, via the 1Password Agents item "Google Workspace - Personal" (password + TOTP; Google
+asks for a passkey first: Try another way > Enter your password, then the Authenticator code; decline
+"Sign in to Chrome"). Deep links into an app often fail ("unexpected error"); open the home page and
+click through. Mike, 2026-12-09: agents may sign in as him there for Play Console and the RCS forwarder.
+
 ## Google Play policy deadlines (from Google's emails, checked 2026-12-09)
 
 - **Contacts Permission declaration, by 2027-01-27.** Enforced only for apps targeting SDK 37+ that
