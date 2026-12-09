@@ -35,7 +35,7 @@ class ReadAloudProbeActivity : Activity() {
       try {
         NotificationManagerCompat.from(this).notify(PROBE_NOTIFICATION, notification)
       } catch (e: SecurityException) {
-        org.signal.core.util.logging.Log.w("ReadAloudProbe", "No notification permission", e)
+        org.signal.core.util.logging.Log.w(TAG, "No notification permission", e)
       }
     } else {
       button?.send()
@@ -45,5 +45,6 @@ class ReadAloudProbeActivity : Activity() {
 
   private companion object {
     const val PROBE_NOTIFICATION = 919191
+    val TAG = org.signal.core.util.logging.Log.tag(ReadAloudProbeActivity::class.java)
   }
 }
