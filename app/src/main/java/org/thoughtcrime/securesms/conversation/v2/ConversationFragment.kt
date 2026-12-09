@@ -3295,8 +3295,10 @@ class ConversationFragment :
       )
     }
 
-    // BACKCHANNEL: read the message out loud with the phone's text-to-speech voice
-    if (net.mikesimone.backchannel.ReadAloud.canRead(getSelectedConversationMessage().messageRecord)) {
+    // BACKCHANNEL: read the message out loud with the phone's text-to-speech voice (one message selected only:
+    // getSelectedConversationMessage() throws when several are selected)
+    val singleSelection = selectedParts.map(MultiselectPart::conversationMessage).distinct().size == 1
+    if (singleSelection && net.mikesimone.backchannel.ReadAloud.canRead(getSelectedConversationMessage().messageRecord)) {
       items.add(
         ActionItem(CoreUiR.drawable.symbol_speaker_24, resources.getString(R.string.ReadAloud__menu)) {
           net.mikesimone.backchannel.ReadAloud.speak(requireContext(), getSelectedConversationMessage())
