@@ -35,7 +35,7 @@ class ReadAloudProbeActivity : Activity() {
       try {
         NotificationManagerCompat.from(this).notify(PROBE_NOTIFICATION, notification)
       } catch (e: SecurityException) {
-        android.util.Log.w("ReadAloudProbe", "No notification permission", e)
+        org.signal.core.util.logging.Log.w("ReadAloudProbe", "No notification permission", e)
       }
     } else {
       button?.send()
