@@ -314,10 +314,15 @@ object ImmichClient {
     return false
   }
 
-  /** Newest first. [albumId] limits it to one album; [query] uses Immich's smart search. */
+  /**
+   * Newest first. [albumId] limits it to one album (archived photos included); [query] uses Immich's smart search.
+   * With neither, it's the Recent page: only timeline photos, nothing archived and nothing in an album
+   * (Mike 2026-12-11: albums have their own page, so Recent stays uncluttered).
+   */
   @WorkerThread
   fun assets(context: Context, page: Int, albumId: String? = null, query: String? = null): Page {
     val body = JSONObject().put("page", page).put("size", PAGE_SIZE)
+    val recent = query.isNullOrBlank() && albumId == null
     val path = if (!query.isNullOrBlank()) {
       body.put("query", query.trim())
       "search/smart"
@@ -326,7 +331,17 @@ object ImmichClient {
       if (albumId != null) body.put("albumIds", JSONArray().put(albumId))
       "search/metadata"
     }
-    val assets = JSONObject(post(context, path, body)).getJSONObject("assets")
+    if (recent) body.put("isNotInAlbum", true).put("visibility", "timeline")
+    val response = try {
+      post(context, path, body)
+    } catch (e: ImmichException) {
+      // Immich before 1.133 has isArchived instead of visibility, and refuses fields it doesn't know.
+      if (!recent || e.code != 400) throw e
+      body.remove("visibility")
+      body.put("isArchived", false)
+      post(context, path, body)
+    }
+    val assets = JSONObject(response).getJSONObject("assets")
     val items = assets.getJSONArray("items")
     val list = (0 until items.length()).mapNotNull { i ->
       val a = items.getJSONObject(i)
