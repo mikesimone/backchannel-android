@@ -43,6 +43,13 @@ public class ChatWallpaperSelectionFragment extends Fragment {
     recyclerView.setClipToPadding(false);
     SystemWindowInsetsSetter.attach(recyclerView, getViewLifecycleOwner(), WindowInsetsCompat.Type.navigationBars());
 
+    // BACKCHANNEL: Choose from Immich, when Immich is set up; the picked photo goes through the same crop screen
+    View chooseFromImmich = view.findViewById(R.id.chat_wallpaper_choose_from_immich);
+    if (net.mikesimone.backchannel.immich.ImmichClient.INSTANCE.isConnected(requireContext())) {
+      chooseFromImmich.setVisibility(View.VISIBLE);
+      chooseFromImmich.setOnClickListener(unused -> immichLauncher.launch(kotlin.Unit.INSTANCE));
+    }
+
     chooseFromPhotos.setOnClickListener(unused -> {
       startActivityForResult(WallpaperImageSelectionActivity.getIntent(requireContext(), viewModel.getRecipientId()), CHOOSE_WALLPAPER);
     });
@@ -60,6 +67,14 @@ public class ChatWallpaperSelectionFragment extends Fragment {
     viewModel = new ViewModelProvider(requireActivity()).get(ChatWallpaperViewModel.class);
     viewModel.getWallpapers().observe(getViewLifecycleOwner(), adapter::submitList);
   }
+
+  // BACKCHANNEL: Immich picker for the background
+  private final androidx.activity.result.ActivityResultLauncher<kotlin.Unit> immichLauncher =
+      registerForActivityResult(net.mikesimone.backchannel.immich.ImmichPickerActivity.Contract.INSTANCE, uris -> {
+        if (uris != null && !uris.isEmpty() && org.thoughtcrime.securesms.util.MediaUtil.isImageType(org.thoughtcrime.securesms.util.MediaUtil.getMimeType(requireContext(), uris.get(0)))) {
+          startActivityForResult(org.thoughtcrime.securesms.wallpaper.crop.WallpaperCropActivity.newIntent(requireContext(), viewModel.getRecipientId(), uris.get(0)), CHOOSE_WALLPAPER);
+        }
+      });
 
   @Override
   public void onResume() {

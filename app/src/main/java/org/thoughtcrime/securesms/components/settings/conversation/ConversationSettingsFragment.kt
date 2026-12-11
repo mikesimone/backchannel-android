@@ -147,6 +147,7 @@ class ConversationSettingsFragment : ComposeFragment() {
   private lateinit var pickContactLauncher: ActivityResultLauncher<Void?> // BACKCHANNEL: link to phone contact
   private lateinit var pickPhotoLauncher: ActivityResultLauncher<PickVisualMediaRequest> // BACKCHANNEL: custom contact photo
   private lateinit var pickBackgroundLauncher: ActivityResultLauncher<PickVisualMediaRequest> // BACKCHANNEL: group background
+  private lateinit var pickBackgroundImmichLauncher: ActivityResultLauncher<Unit> // BACKCHANNEL: group background from Immich
 
   /** BACKCHANNEL: Backchannel's rows read their values from its own stores, so bump this to redraw them after a change. */
   private val backchannelRefresh = mutableIntStateOf(0)
@@ -169,6 +170,11 @@ class ConversationSettingsFragment : ComposeFragment() {
     pickPhotoLauncher = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) onContactPhotoPicked(uri) } // BACKCHANNEL
     pickBackgroundLauncher = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> // BACKCHANNEL
       val recipient = args.recipientId?.let { Recipient.resolved(it) }
+      if (uri != null && recipient != null) net.mikesimone.backchannel.GroupBackground.send(requireContext(), recipient, uri)
+    }
+    pickBackgroundImmichLauncher = registerForActivityResult(net.mikesimone.backchannel.immich.ImmichPickerActivity.Contract) { uris -> // BACKCHANNEL
+      val recipient = args.recipientId?.let { Recipient.resolved(it) }
+      val uri = uris.firstOrNull()
       if (uri != null && recipient != null) net.mikesimone.backchannel.GroupBackground.send(requireContext(), recipient, uri)
     }
   }
@@ -509,7 +515,19 @@ class ConversationSettingsFragment : ComposeFragment() {
 
   // BACKCHANNEL: pick a group background, or remove the one an admin set
   private fun onGroupBackgroundClicked(recipient: Recipient) {
-    val pick = { pickBackgroundLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+    val pickPhotos = { pickBackgroundLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+    val pick = {
+      if (net.mikesimone.backchannel.immich.ImmichClient.isConnected(requireContext())) {
+        MaterialAlertDialogBuilder(requireContext())
+          .setTitle(R.string.GroupBackground__choose_from)
+          .setItems(arrayOf(getString(R.string.GroupBackground__source_photos), getString(R.string.GroupBackground__source_immich))) { _, which ->
+            if (which == 0) pickPhotos() else pickBackgroundImmichLauncher.launch(Unit)
+          }
+          .show()
+      } else {
+        pickPhotos()
+      }
+    }
     if (!net.mikesimone.backchannel.GroupBackground.isAdminBackground(requireContext(), recipient.id)) {
       pick()
       return

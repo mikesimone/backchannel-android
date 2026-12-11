@@ -270,6 +270,10 @@
   <string name="ForwardCombine__label">Send as one message</string>
   <!-- Group background (Backchannel) -->
   <string name="GroupBackground__title">Group background</string>
+  <string name="ChatWallpaper__choose_from_immich">Choose from Immich</string>
+  <string name="GroupBackground__choose_from">Choose a picture from</string>
+  <string name="GroupBackground__source_photos">Photos</string>
+  <string name="GroupBackground__source_immich">Immich</string>
   <string name="GroupBackground__summary">Set a chat background for everyone in this group who uses Backchannel</string>
   <string name="GroupBackground__choose">Choose a new background</string>
   <string name="GroupBackground__remove">Remove the background</string>

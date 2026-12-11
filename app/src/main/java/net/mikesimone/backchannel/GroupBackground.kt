@@ -74,6 +74,7 @@ object GroupBackground {
       val ok = try {
         if (!canSet(groupRecipient)) throw IllegalStateException("Not an admin")
         val type = app.contentResolver.getType(imageUri) ?: MediaUtil.getMimeType(app, imageUri) ?: MediaUtil.IMAGE_JPEG
+        if (!MediaUtil.isImageType(type)) throw IllegalArgumentException("Not a picture: $type")
         val size = PartAuthority.getAttachmentSize(app, imageUri) ?: MediaUtil.getMediaSize(app, imageUri)
         val blob = app.contentResolver.openInputStream(imageUri)!!.use { input ->
           AppDependencies.blobs.forData(input, size).withMimeType(type).createForSingleSessionOnDisk(app)
