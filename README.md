@@ -29,9 +29,15 @@ Backchannel replaces Signal on your phone. To move over with your chats:
 3. Disable or uninstall Signal on that phone. Restoring registers your
    number in Backchannel, which signs the Signal app out.
 
-You can also register a number fresh, with no history. Backchannel doesn't
-offer linking to Signal on another phone (like Signal Desktop does): it
-didn't work, so the welcome screen has no Link device button.
+You can also register a number fresh, with no history.
+
+### Tablets
+
+On a tablet, Backchannel can be a linked device of your phone, the same
+account on both (like Signal Desktop). On the tablet, tap Link device and
+scan the code with your phone: Settings > Linked devices > Link a new device.
+Phones don't show the Link device option; they move over by backup and
+restore as above.
 
 ## Notifications
 

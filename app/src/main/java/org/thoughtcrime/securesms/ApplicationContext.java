@@ -550,12 +550,21 @@ public class ApplicationContext extends Application implements AppForegroundObse
     RemoteConfig.initDependencies(AppRemoteConfigDependencies.INSTANCE);
   }
 
+  /**
+   * BACKCHANNEL: a tablet (no phone radio, or a screen at least 600dp across on its short side) can sign up as a
+   * linked device of your phone, like Signal Desktop. Phones don't get the Link device option.
+   */
+  private boolean isTabletForLinking() {
+    boolean telephony = getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_TELEPHONY);
+    return !telephony || getResources().getConfiguration().smallestScreenWidthDp >= 600;
+  }
+
   private void initializeRegistrationDependencies() {
     RegistrationDependencies.provide(
       new RegistrationDependencies(
         new AppRegistrationNetworkController(this, AppDependencies.getRegistrationApiV2()),
         new AppRegistrationStorageController(this),
-        false, // BACKCHANNEL: no "Link device" in registration (welcome screen or menu); linking to a Signal account fails, moving over is backup + restore
+        isTabletForLinking(), // BACKCHANNEL: "Link device" only on tablets (Mike 2026-12-11: a tablet links to your phone's Backchannel); phones move over by backup + restore
         Environment.PHONENUMBERLESS_REGISTRATION,
         Environment.supportsGooglePlayBilling(),
         BuildConfig.WEBAUTHN_RP_ID,
