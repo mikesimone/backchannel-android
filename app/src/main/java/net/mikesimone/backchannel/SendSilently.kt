@@ -43,6 +43,7 @@ object SendSilently {
       body.endsWith(MARKER) -> body.dropLast(MARKER.length)
       body.endsWith(AutoReply.MARKER) -> body.dropLast(AutoReply.MARKER.length)
       body.endsWith(GroupBackground.MARKER) -> body.dropLast(GroupBackground.MARKER.length)
+      body.endsWith(ChatBackgroundSync.MARKER) -> body.dropLast(ChatBackgroundSync.MARKER.length)
       else -> body
     }
   }

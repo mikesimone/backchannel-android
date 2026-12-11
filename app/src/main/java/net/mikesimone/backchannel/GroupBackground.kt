@@ -65,6 +65,12 @@ object GroupBackground {
     return current != null && current.toString() == stored
   }
 
+  /** Your own background replaced this chat's admin background (set on another of your devices). */
+  @JvmStatic
+  fun forgetAdminBackground(context: Context, recipientId: RecipientId) {
+    prefs(context).edit().remove(recipientId.serialize()).apply()
+  }
+
   // ---- Sending (admin) ----
 
   @JvmStatic

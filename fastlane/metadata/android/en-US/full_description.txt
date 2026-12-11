@@ -28,6 +28,8 @@ Here’s what you get:
 • Set a “remind me” on any message
 • Have any message read aloud to you, even straight from its notification
 • Give a group its own chat background (admins), seen by everyone on Backchannel
+• Use it on a tablet as a linked device of your phone, same account on both
+• Chat backgrounds from your Immich server, synced across your Backchannel devices
 • Star messages to keep them from auto-deleting
 • Keep Note to Self unread until you open it again
 

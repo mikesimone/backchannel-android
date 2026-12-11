@@ -906,7 +906,7 @@ object SyncMessageProcessor {
               null
             }
           } else {
-            AttachmentDownloadJob(messageId = insertResult.messageId, attachmentId = attachmentId, forceDownload = false)
+            AttachmentDownloadJob(messageId = insertResult.messageId, attachmentId = attachmentId, forceDownload = net.mikesimone.backchannel.ChatBackgroundSync.isMarked(dataMessage.body)) // BACKCHANNEL: a synced chat background always downloads
           }
         }
         AppDependencies.jobManager.addAll(downloadJobs)
@@ -969,6 +969,9 @@ object SyncMessageProcessor {
     if (recipient.isSelf) {
       SignalDatabase.messages.incrementDeliveryReceiptCount(sent.timestamp!!, recipient.id, System.currentTimeMillis())
       SignalDatabase.messages.incrementReadReceiptCount(sent.timestamp!!, recipient.id, System.currentTimeMillis())
+      if (net.mikesimone.backchannel.ChatBackgroundSync.isMarked(body)) { // BACKCHANNEL: you removed a chat background on another device
+        SignalDatabase.runPostSuccessfulTransaction { net.mikesimone.backchannel.ChatBackgroundSync.onSyncText(AppDependencies.application, body, messageId, threadId) }
+      }
     }
 
     return threadId

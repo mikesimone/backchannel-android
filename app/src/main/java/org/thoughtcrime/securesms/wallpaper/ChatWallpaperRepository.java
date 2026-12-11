@@ -10,6 +10,7 @@ import org.signal.core.util.concurrent.SignalExecutors;
 import org.thoughtcrime.securesms.conversation.colors.ChatColors;
 import org.thoughtcrime.securesms.conversation.colors.ChatColorsPalette;
 import org.thoughtcrime.securesms.database.SignalDatabase;
+import org.thoughtcrime.securesms.dependencies.AppDependencies;
 import org.thoughtcrime.securesms.keyvalue.SignalStore;
 import org.thoughtcrime.securesms.recipients.Recipient;
 import org.signal.core.util.concurrent.SerialExecutor;
@@ -57,8 +58,9 @@ class ChatWallpaperRepository {
   void saveWallpaper(@Nullable RecipientId recipientId, @Nullable ChatWallpaper chatWallpaper, @NonNull Runnable onWallpaperSaved) {
     EXECUTOR.execute(() -> {
       if (recipientId != null) {
-        //noinspection CodeBlock2Expr
+        android.net.Uri before = net.mikesimone.backchannel.ChatBackgroundSync.ownPhoto(recipientId); // BACKCHANNEL
         SignalDatabase.recipients().setWallpaper(recipientId, chatWallpaper, true);
+        net.mikesimone.backchannel.ChatBackgroundSync.onLocalChange(AppDependencies.getApplication(), recipientId, chatWallpaper, before); // BACKCHANNEL: carry it to your other Backchannel devices
         onWallpaperSaved.run();
       } else {
         SignalStore.wallpaper().setWallpaper(chatWallpaper);
