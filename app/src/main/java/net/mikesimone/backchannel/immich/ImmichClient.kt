@@ -322,7 +322,16 @@ object ImmichClient {
   @WorkerThread
   fun assets(context: Context, page: Int, albumId: String? = null, query: String? = null): Page {
     val body = JSONObject().put("page", page).put("size", PAGE_SIZE)
-    val recent = query.isNullOrBlank() && albumId == null
+    if (query.isNullOrBlank() && albumId == null) {
+      try {
+        return timelineNotInAlbum(context, page)
+      } catch (e: ImmichException) {
+        // An Immich without the timeline API: metadata search, which at least leaves out album photos.
+        if (e.code != 400 && e.code != 404) throw e
+        body.put("order", "desc").put("withDeleted", false).put("isNotInAlbum", true).put("isArchived", false)
+        return parsePage(post(context, "search/metadata", body))
+      }
+    }
     val path = if (!query.isNullOrBlank()) {
       body.put("query", query.trim())
       "search/smart"
@@ -331,30 +340,80 @@ object ImmichClient {
       if (albumId != null) body.put("albumIds", JSONArray().put(albumId))
       "search/metadata"
     }
-    if (recent) body.put("isNotInAlbum", true).put("visibility", "timeline")
-    val response = try {
-      post(context, path, body)
-    } catch (e: ImmichException) {
-      // Immich before 1.133 has isArchived instead of visibility, and refuses fields it doesn't know.
-      if (!recent || e.code != 400) throw e
-      body.remove("visibility")
-      body.put("isArchived", false)
-      post(context, path, body)
+    return parsePage(post(context, path, body))
+  }
+
+  private const val MAX_RECENT_CHECKS = 1000
+  private val recentChecks = java.util.concurrent.Executors.newFixedThreadPool(8)
+
+  /** Asset id -> the picker item if it's in no album, or empty if it is in one. Cleared when Recent reopens. */
+  private val unfiledCache = java.util.concurrent.ConcurrentHashMap<String, java.util.Optional<Asset>>()
+
+  /**
+   * Recent, the way Immich's own Photos page lists it: the timeline API honors visibility (metadata search
+   * ignores visibility=timeline on Immich 3.4), and each photo's albums are checked here, because Immich's
+   * isNotInAlbum only counts albums the signed-in user owns (Mike's photos are filed into another user's albums).
+   * Same as Backchannel Web.
+   */
+  private fun timelineNotInAlbum(context: Context, page: Int): Page {
+    val query = "visibility=timeline&order=desc"
+    if (page <= 1) unfiledCache.clear() // a fresh look each time Recent opens; paging reuses what was checked
+    val buckets = JSONArray(get(context, "timeline/buckets?$query"))
+    val first = (page - 1) * PAGE_SIZE
+    val wanted = first + PAGE_SIZE + 1
+    val kept = ArrayList<Asset>()
+    var checked = 0
+    for (b in 0 until buckets.length()) {
+      if (kept.size >= wanted || checked >= MAX_RECENT_CHECKS) break
+      val timeBucket = java.net.URLEncoder.encode(buckets.getJSONObject(b).getString("timeBucket"), "UTF-8")
+      val column = JSONObject(get(context, "timeline/bucket?timeBucket=$timeBucket&$query"))
+      val ids = column.optJSONArray("id") ?: continue
+      val all = (0 until ids.length()).map { ids.getString(it) }
+      for (batch in all.chunked(8)) {
+        if (kept.size >= wanted || checked >= MAX_RECENT_CHECKS) break
+        checked += batch.size
+        val results = batch.map { id -> recentChecks.submit<java.util.Optional<Asset>> { unfiled(context, id) } }.map {
+          try {
+            it.get()
+          } catch (e: java.util.concurrent.ExecutionException) {
+            throw (e.cause as? IOException) ?: IOException(e.cause)
+          }
+        }
+        results.forEach { r -> r.ifPresent { kept.add(it) } }
+      }
     }
+    val next = if (kept.size > first + PAGE_SIZE) page + 1 else null
+    return Page(kept.drop(first).take(PAGE_SIZE), next)
+  }
+
+  private fun unfiled(context: Context, id: String): java.util.Optional<Asset> {
+    unfiledCache[id]?.let { return it }
+    val albums = JSONArray(get(context, "albums?assetId=$id"))
+    val result = if (albums.length() > 0) {
+      java.util.Optional.empty()
+    } else {
+      java.util.Optional.ofNullable(toAsset(JSONObject(get(context, "assets/$id"))))
+    }
+    unfiledCache[id] = result
+    return result
+  }
+
+  private fun toAsset(a: JSONObject): Asset? {
+    val type = a.optString("type")
+    if (type != "IMAGE" && type != "VIDEO") return null
+    if (a.optBoolean("isTrashed")) return null
+    return Asset(
+      id = a.getString("id"),
+      isVideo = type == "VIDEO",
+      mimeType = a.optString("originalMimeType").ifBlank { if (type == "VIDEO") "video/mp4" else "image/jpeg" },
+      duration = a.optString("duration").takeIf { type == "VIDEO" }?.let(::shortDuration)
+    )
+  }
+
+  private fun parsePage(response: String): Page {
     val assets = JSONObject(response).getJSONObject("assets")
     val items = assets.getJSONArray("items")
-    val list = (0 until items.length()).mapNotNull { i ->
-      val a = items.getJSONObject(i)
-      val type = a.optString("type")
-      if (type != "IMAGE" && type != "VIDEO") return@mapNotNull null
-      if (a.optBoolean("isTrashed")) return@mapNotNull null
-      Asset(
-        id = a.getString("id"),
-        isVideo = type == "VIDEO",
-        mimeType = a.optString("originalMimeType").ifBlank { if (type == "VIDEO") "video/mp4" else "image/jpeg" },
-        duration = a.optString("duration").takeIf { type == "VIDEO" }?.let(::shortDuration)
-      )
-    }
+    val list = (0 until items.length()).mapNotNull { i -> toAsset(items.getJSONObject(i)) }
     val next = if (assets.isNull("nextPage")) null else assets.optString("nextPage").toIntOrNull()
     return Page(list, next)
   }
