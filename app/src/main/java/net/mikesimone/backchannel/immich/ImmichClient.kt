@@ -351,9 +351,8 @@ object ImmichClient {
 
   /**
    * Recent, the way Immich's own Photos page lists it: the timeline API honors visibility (metadata search
-   * ignores visibility=timeline on Immich 3.4), and each photo's albums are checked here, because Immich's
-   * isNotInAlbum only counts albums the signed-in user owns (Mike's photos are filed into another user's albums).
-   * Same as Backchannel Web.
+   * ignores visibility=timeline on Immich 3.4), and each photo's albums are checked here, because metadata
+   * search's isNotInAlbum let album photos through on Immich 3.4. Same as Backchannel Web.
    */
   private fun timelineNotInAlbum(context: Context, page: Int): Page {
     val query = "visibility=timeline&order=desc"
