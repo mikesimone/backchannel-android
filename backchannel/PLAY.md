@@ -180,7 +180,8 @@ click through. Mike, 2026-12-09: agents may sign in as him there for Play Consol
 
 ## Google Play policy deadlines (from Google's emails, checked 2026-12-09)
 
-- **Location permissions declaration (deadline 2027-01-28): filled in and SAVED 2026-12-13, not yet sent.**
+- **Location permissions declaration (deadline 2027-01-28): filled in 2026-12-13 and sent with bc27** (closed-testing submission
+  17860227 at 18:17 PT carried it: Publishing overview lists it under "What you've told us").
   This, not Contacts, is what Play Console's App content listed under "Need attention" (the Dec 3 email
   was titled "Location Permission policy reminder"). Answer: User-facing feature = "One-time location
   sharing" only (ACCESS_FINE_LOCATION is used solely to send your location in a chat). Precise-location
