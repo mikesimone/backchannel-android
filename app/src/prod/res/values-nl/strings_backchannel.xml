@@ -110,6 +110,8 @@
   <string name="HelpSettingsFragment__molly_im_website">Backchannel.im website</string>
   <string name="InactivePrimary__body">Open Backchannel op je primaire apparaat om je account actief te houden.</string>
   <string name="InactivePrimary__title">Open Backchannel op je telefoon</string>
+  <string name="Invite__invite_to_signal">Uitnodigen voor Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Laten we overstappen naar Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Vergrendel Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel is ontgrendeld</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Heb je Backchannel niet op een ander apparaat?</string>

@@ -95,6 +95,8 @@
   <string name="HelpFragment__signal_android_support_request">Backchannel Android 支援請求</string>
   <string name="InactivePrimary__body">若要讓你的帳戶保持在活躍狀態，請在主要裝置上開啟 Backchannel。</string>
   <string name="InactivePrimary__title">在手機上開啟 Backchannel</string>
+  <string name="Invite__invite_to_signal">邀請至 Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">讓我們切換到 Backchannel：%1$s</string>
   <string name="KeyCachingService_lock">鎖定 Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel 已經解鎖</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">其他裝置上沒有安裝 Backchannel 嗎？</string>

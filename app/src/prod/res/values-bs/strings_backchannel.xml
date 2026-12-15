@@ -70,6 +70,8 @@
   <string name="HelpSettingsFragment__molly_im_website">Backchannel.im internet-stranica</string>
   <string name="InactivePrimary__body">Da vaš račun ostane aktivan, otvorite Backchannel na svom primarnom uređaju.</string>
   <string name="InactivePrimary__title">Otvorite Backchannel na telefonu</string>
+  <string name="Invite__invite_to_signal">Pozovite na Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Pređimo na Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Zaključaj Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel je otključan</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Nemate Backchannel na drugom uređaju?</string>

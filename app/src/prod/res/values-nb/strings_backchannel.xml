@@ -107,6 +107,8 @@
   <string name="HelpSettingsFragment__molly_im_website">Backchannel-im-nettsiden</string>
   <string name="InactivePrimary__body">Åpne Backchannel på hovedenheten din for å holde kontoen aktiv.</string>
   <string name="InactivePrimary__title">Åpne Backchannel på telefonen</string>
+  <string name="Invite__invite_to_signal">Inviter til Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">La oss bytte til Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Lås Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel er låst opp</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Har du ikke Backchannel på en annen enhet?</string>

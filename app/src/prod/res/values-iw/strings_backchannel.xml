@@ -109,6 +109,8 @@
   <string name="HelpSettingsFragment__molly_im_website">האתר של Backchannel.im</string>
   <string name="InactivePrimary__body">כדי לשמור על החשבון שלך פעיל, צריך לפתוח את Backchannel במכשיר הראשי שלך.</string>
   <string name="InactivePrimary__title">פתח את Backchannel בטלפון שלך</string>
+  <string name="Invite__invite_to_signal">הזמנה אל Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">בוא נחליף אל Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">נעל את Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel אינו נעול</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">אין לך את Backchannel במכשיר אחר?</string>

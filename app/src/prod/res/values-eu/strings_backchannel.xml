@@ -101,6 +101,7 @@
   <string name="HelpSettingsFragment__molly_im_website">Backchannel.im webgunea</string>
   <string name="InactivePrimary__body">Kontua aktibo mantentzeko, ireki Backchannel gailu nagusian.</string>
   <string name="InactivePrimary__title">Ireki Backchannel telefonoan</string>
+  <string name="Invite__invite_to_signal">Gonbidatu Backchannel erabiltzera</string>
   <string name="KeyCachingService_lock">Blokeatu Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel desblokeatuta dago</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Ez duzu Backchannel beste gailu batean?</string>

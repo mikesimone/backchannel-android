@@ -18,7 +18,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "app/src/prod/res"
 OUT_NAME = "strings_backchannel.xml"
 # App first: app resources win over library resources with the same name.
-SOURCE_RES = [ROOT / "app/src/main/res"] + sorted((ROOT / "feature").glob("*/src/main/res"))
+SOURCE_RES = (
+    [ROOT / "app/src/main/res"]
+    + sorted((ROOT / "feature").glob("*/src/main/res"))
+    # Core libraries too: the invite text ("Let's switch to Molly") lives in core/util.
+    + sorted((ROOT / "core").glob("*/src/main/res"))
+)
 
 # "Molly" as a word. Leaves MollySocket and molly.im alone.
 WORD = re.compile(r"\bMolly\b")

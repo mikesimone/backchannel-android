@@ -104,6 +104,8 @@
   <string name="HelpFragment__signal_android_support_request">Backchannel Android na pangsuportang hiling</string>
   <string name="InactivePrimary__body">Para mapanatiling active ang account mo, buksan ang Backchannel sa iyong primary device.</string>
   <string name="InactivePrimary__title">I-open ang Backchannel sa iyong phone</string>
+  <string name="Invite__invite_to_signal">Imbitahan sa Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Lumipat tayo sa Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">I-lock ang Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Naka-unlock ang Backchannel</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Walang Backchannel sa ibang device?</string>

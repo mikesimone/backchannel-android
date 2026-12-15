@@ -102,6 +102,8 @@
   <string name="HelpFragment__signal_android_support_request">ការស្នើជំនួយ Backchannel Android</string>
   <string name="InactivePrimary__body">ដើម្បីរក្សាគណនីរបស់អ្នកឱ្យសកម្ម សូមបើក Backchannel នៅលើឧបករណ៍ចម្បងរបស់អ្នក។</string>
   <string name="InactivePrimary__title">បើក Backchannel នៅលើទូរសព្ទរបស់អ្នក</string>
+  <string name="Invite__invite_to_signal">អញ្ជើញឱ្យចូលរួមប្រើ Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">តស់ប្តូរទៅ Backchannel៖ %1$s</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel បានដោះសោ</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">មិនមាន Backchannel នៅលើឧបករណ៍ផ្សេងទៀតទេ?</string>
   <string name="LinkAccountScreen__open_signal_on_your_phone">បើក Backchannel នៅលើទូរសព្ទរបស់អ្នក</string>

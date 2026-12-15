@@ -109,6 +109,8 @@
   <string name="HelpSettingsFragment__molly_im_website">Ιστοσελίδα Backchannel.im</string>
   <string name="InactivePrimary__body">Για να διατηρήσεις ενεργό τον λογαριασμό σου, άνοιξε το Backchannel στην κύρια συσκευή σου.</string>
   <string name="InactivePrimary__title">Άνοιξε το Backchannel στο κινητό σου</string>
+  <string name="Invite__invite_to_signal">Πρόσκληση στο Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Έλα να χρησιμοποιήσουμε το Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Κλείδωμα του Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Το Backchannel ξεκλειδώθηκε</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Δεν έχεις το Backchannel σε άλλη συσκευή;</string>

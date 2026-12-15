@@ -107,6 +107,8 @@
   <string name="HelpFragment__signal_android_support_request">Звернення в службу підтримки щодо Backchannel для Android</string>
   <string name="InactivePrimary__body">Щоб зберегти акаунт, відкрийте Backchannel на своєму основному пристрої.</string>
   <string name="InactivePrimary__title">Відкрийте Backchannel на телефоні</string>
+  <string name="Invite__invite_to_signal">Запросити в Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Пора переходити в Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Заблокувати Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel розблоковано</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Не маєте Backchannel на іншому пристрої?</string>

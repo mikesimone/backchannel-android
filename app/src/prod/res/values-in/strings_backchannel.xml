@@ -110,6 +110,8 @@
   <string name="HelpSettingsFragment__molly_im_website">Situs web Backchannel.im</string>
   <string name="InactivePrimary__body">Agar akun tetap aktif, buka Backchannel di perangkat utama Anda.</string>
   <string name="InactivePrimary__title">Buka Backchannel di ponsel Anda</string>
+  <string name="Invite__invite_to_signal">Undang ke Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Ayo pindah ke Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Kunci Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel tidak terkunci</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Tidak punya Backchannel di perangkat lain?</string>

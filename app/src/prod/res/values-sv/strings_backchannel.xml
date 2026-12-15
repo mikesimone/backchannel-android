@@ -110,6 +110,8 @@
   <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Den här versionen av Backchannel stödjer inte automatiska uppdateringar, kolla efter uppdateringar pp din app-platform.</string>
   <string name="InactivePrimary__body">Öppna Backchannel på din primära enhet för att hålla ditt konto aktivt.</string>
   <string name="InactivePrimary__title">Öppna Backchannel på din telefon</string>
+  <string name="Invite__invite_to_signal">Bjud in till Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Låt oss använda Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Lås Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel är olåst</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Har du inte Backchannel på en annan enhet?</string>

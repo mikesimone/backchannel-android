@@ -111,6 +111,8 @@
   <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Bitte überprüfe deinen App-Store auf Backchannel-Updates. Diese Version enthält keine integrierte Aktualisierungsfunktion.</string>
   <string name="InactivePrimary__body">Öffne Backchannel auf deinem primären Gerät, um dein Konto aktiviert zu lassen.</string>
   <string name="InactivePrimary__title">Öffne Backchannel auf deinem Telefon</string>
+  <string name="Invite__invite_to_signal">Zu Backchannel einladen</string>
+  <string name="Invite__lets_switch_to_signal">Lass uns zu Backchannel wechseln: %1$s</string>
   <string name="KeyCachingService_lock">Backchannel sperren</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel ist entsperrt</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Du hast Backchannel noch nicht auf einem anderen Gerät installiert?</string>

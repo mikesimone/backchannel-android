@@ -104,6 +104,8 @@
   <string name="HelpFragment__signal_android_support_request">Backchannel Android-ის მხარდაჭერის მოთხოვნა</string>
   <string name="InactivePrimary__body">გახსენი Backchannel-ი შენს მთავარ მოწყობილობაზე შენი ანგარიშის აქტიურობის შესანარჩუნებლად.</string>
   <string name="InactivePrimary__title">გახსენი Backchannel-ი შენს ტელეფონში</string>
+  <string name="Invite__invite_to_signal">მოიწვიე Backchannel-ში</string>
+  <string name="Invite__lets_switch_to_signal">მოდი, Backchannel-ზე გადავიდეთ: %1$s</string>
   <string name="KeyCachingService_lock">Backchannel-ის დახურვა</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel-ი გახსნილია</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">არ გაქვს Backchannel სხვა მოწყობილობაზე?</string>

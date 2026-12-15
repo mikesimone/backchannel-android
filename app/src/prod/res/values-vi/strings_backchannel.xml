@@ -109,6 +109,8 @@
   <string name="HelpSettingsFragment__molly_im_website">Trang chủ Backchannel.im</string>
   <string name="InactivePrimary__body">Để giữ cho tài khoản hoạt động, mở Backchannel trên thiết bị chính của bạn.</string>
   <string name="InactivePrimary__title">Mở Backchannel trên điện thoại của bạn</string>
+  <string name="Invite__invite_to_signal">Mời dùng Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Hãy chuyển sang dùng Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Khoá Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Đã mở khóa Backchannel </string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Không có Backchannel trên thiết bị khác?</string>

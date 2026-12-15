@@ -110,6 +110,8 @@
   <string name="HelpSettingsFragment__molly_im_website">Backchannel.im tīmekļvietne</string>
   <string name="InactivePrimary__body">Lai konts paliktu aktīvs, atveriet Backchannel savā galvenajā ierīcē.</string>
   <string name="InactivePrimary__title">Atveriet Backchannel tālrunī</string>
+  <string name="Invite__invite_to_signal">Uzaicināt uz Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Pārejam uz Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Noslēgt Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel ir atslēgts</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Backchannel nav pieejams citā ierīcē?</string>

@@ -68,6 +68,8 @@
   <string name="HelpFragment__signal_android_support_request">Backchannel Android વિનંતી સપોર્ટ</string>
   <string name="InactivePrimary__body">તમારા એકાઉન્ટને સક્રિય રાખવા માટે, તમારા પ્રાથમિક ડિવાઇસ પર Backchannel ખોલો.</string>
   <string name="InactivePrimary__title">તમારા ફોન પર Backchannel ખોલો</string>
+  <string name="Invite__invite_to_signal">Backchannel માટે આમંત્રણ આપો</string>
+  <string name="Invite__lets_switch_to_signal">ચાલો Backchannel પર સ્વિચ કરીએ: %1$s</string>
   <string name="KeyCachingService_lock">Backchannel લૉક</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel અનલોક થયેલ છે</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">અન્ય ડિવાઇસ પર Backchannel નથી?</string>

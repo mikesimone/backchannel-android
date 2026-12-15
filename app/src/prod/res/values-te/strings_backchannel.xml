@@ -102,6 +102,8 @@
   <string name="HelpFragment__signal_android_support_request">Backchannel Android మద్దతు అభ్యర్థన</string>
   <string name="InactivePrimary__body">మీ ఖాతాను క్రియాశీలకంగా ఉంచడానికి, మీ ప్రాథమిక పరికరంలో Backchannel ను తెరవండి.</string>
   <string name="InactivePrimary__title">మీ ఫోన్‌పై Backchannel ని ఓపెన్ చేయండి</string>
+  <string name="Invite__invite_to_signal">Backchannel కు ఆహ్వానించండి</string>
+  <string name="Invite__lets_switch_to_signal">మనం Backchannel కు మారుదాం: %1$s</string>
   <string name="KeyCachingService_lock">లాక్ Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel తాళం తీయబడినది</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">మరొక పరికరంలో Backchannel లేదా?</string>

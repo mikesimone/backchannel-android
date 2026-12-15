@@ -104,6 +104,8 @@
   <string name="HelpFragment__signal_android_support_request">Барање за поддршка за Backchannel Android</string>
   <string name="InactivePrimary__body">За вашата корисничка сметка да остане активна, отворете Backchannel на вашиот примарен уред.</string>
   <string name="InactivePrimary__title">Отворете Backchannel на вашиот телефон</string>
+  <string name="Invite__invite_to_signal">Испрати покана за Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Ајде да се префрлиме на Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Заклучи го Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel е отклучен</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Немате Backchannel на друг уред?</string>

@@ -103,6 +103,8 @@
   <string name="HelpFragment__copyright_signal_messenger">کاپی رائٹ Backchannel میسنجر</string>
   <string name="InactivePrimary__body">اپنے اکاؤنٹ کو فعال رکھنے کے لیے، اپنی بنیادی ڈیوائس پر Backchannel کھولیں۔</string>
   <string name="InactivePrimary__title">اپنے فون پر Backchannel کھولیں</string>
+  <string name="Invite__invite_to_signal">Backchannel میں مدعو کریں</string>
+  <string name="Invite__lets_switch_to_signal">Backchannel میں سو ئچ کریں:%1$s</string>
   <string name="KeyCachingService_lock">Backchannel لاک کریں</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel کھلا ہے</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">دوسری ڈیوائس پر Backchannel موجود نہیں ہے؟</string>

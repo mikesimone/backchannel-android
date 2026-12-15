@@ -109,6 +109,8 @@
   <string name="HelpSettingsFragment__molly_im_website">Backchannel.im web sitesi</string>
   <string name="InactivePrimary__body">Hesabını aktif tutmak için, ana cihazında Backchannel\'ı aç.</string>
   <string name="InactivePrimary__title">Backchannel\'ı telefonunda aç</string>
+  <string name="Invite__invite_to_signal">Backchannel\'a davet et</string>
+  <string name="Invite__lets_switch_to_signal">Hadi Backchannel\'a geçelim: %1$s</string>
   <string name="KeyCachingService_lock">Backchannel\'i Kilitle</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel kilidi açık</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Başka bir cihazda Backchannel\'ın yok mu?</string>

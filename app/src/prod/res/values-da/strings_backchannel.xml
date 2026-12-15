@@ -102,6 +102,8 @@
   <string name="HelpFragment__signal_android_support_request">Backchannel Android support-anmodning</string>
   <string name="InactivePrimary__body">Åbn Backchannel på din primære enhed for at holde din konto aktiv.</string>
   <string name="InactivePrimary__title">Åbn Backchannel på din telefon</string>
+  <string name="Invite__invite_to_signal">Inviter til Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Lad os skifte til Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Lås Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel er låst op</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Har du ikke Backchannel på en anden enhed?</string>

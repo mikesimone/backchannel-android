@@ -109,6 +109,8 @@
   <string name="HelpSettingsFragment__molly_im_website">Backchannel.im ਵੈੱਬਸਾਈਟ</string>
   <string name="InactivePrimary__body">ਆਪਣੇ ਖਾਤੇ ਨੂੰ ਕਿਰਿਆਸ਼ੀਲ ਰੱਖਣ ਲਈ, ਆਪਣੇ ਮੁੱਖ ਡਿਵਾਈਸ \'ਤੇ Backchannel ਖੋਲ੍ਹੋ।</string>
   <string name="InactivePrimary__title">ਆਪਣੇ ਫ਼ੋਨ ਉੱਤੇ Backchannel ਖੋਲ੍ਹੋ</string>
+  <string name="Invite__invite_to_signal">Backchannel ਲਈ ਸੱਦਾ ਦਿਓ</string>
+  <string name="Invite__lets_switch_to_signal">ਆਓ Backchannel ਨੂੰ ਅਪਣਾਈਏ: %1$s</string>
   <string name="KeyCachingService_lock">Backchannel ਲਾਕ ਕਰੋ</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel ਅਣ-ਲਾਕ ਹੈ</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">ਕੀ ਤੁਹਾਡੇ ਕਿਸੇ ਹੋਰ ਡਿਵਾਈਸ \'ਤੇ Backchannel ਨਹੀਂ ਹੈ?</string>

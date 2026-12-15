@@ -104,6 +104,8 @@
   <string name="HelpFragment__signal_android_support_request">Ombi la Usaidizi wa Backchannel Android</string>
   <string name="InactivePrimary__body">Ili kuifanya akaunti yako iendelee kutumia, fungua Backchannel kwenye kifaa chako cha msingi.</string>
   <string name="InactivePrimary__title">Fungua Backchannel kwenye simu yako</string>
+  <string name="Invite__invite_to_signal">Mwalike kwenye Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Wacha tubadili kwa Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Funga Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel imefunguliwa</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Hauna Backchannel kwenye kifaa kingine?</string>

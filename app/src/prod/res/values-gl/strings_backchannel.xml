@@ -109,6 +109,8 @@
   <string name="HelpSettingsFragment__molly_im_website">Web Backchannel.im</string>
   <string name="InactivePrimary__body">Para manter a túa conta activa, abre Backchannel no teu dispositivo principal.</string>
   <string name="InactivePrimary__title">Abre Backchannel no teu móbil</string>
+  <string name="Invite__invite_to_signal">Convidar a Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Conversa comigo en Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Bloquear Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel está desbloqueado</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Non tes Backchannel noutro dispositivo?</string>

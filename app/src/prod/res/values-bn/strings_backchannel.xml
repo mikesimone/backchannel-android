@@ -99,6 +99,8 @@
   <string name="HelpFragment__copyright_signal_messenger">Backchannel Messenger এর কপিরাইট</string>
   <string name="HelpFragment__signal_android_support_request">Backchannel অ্যানড্রয়েড সহায়তা আবেদন</string>
   <string name="InactivePrimary__body">আপনার অ্যাকাউন্ট সক্রিয় রাখতে, আপনার মূল ডিভাইসে Backchannel খুলুন।</string>
+  <string name="Invite__invite_to_signal">Backchannel এ আমন্ত্রন জানান</string>
+  <string name="Invite__lets_switch_to_signal">চলুন Backchannel এ যোগ দেইঃ %1$s</string>
   <string name="KeyCachingService_lock">Backchannel লক্ করুন</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel আনলক করা আছে</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">অন্য কোনো ডিভাইসে Backchannel নেই?</string>

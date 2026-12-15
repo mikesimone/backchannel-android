@@ -104,6 +104,8 @@
   <string name="HelpFragment__signal_android_support_request">Backchannel Android қолдау көрсету өтініші</string>
   <string name="InactivePrimary__body">Аккаунт белсенді болып тұруы үшін негізгі құрылғыда Backchannel қолданбасын ашыңыз.</string>
   <string name="InactivePrimary__title">Телефоныңызда Backchannel қолданбасын ашыңыз</string>
+  <string name="Invite__invite_to_signal">Backchannel қолданбасына шақыру</string>
+  <string name="Invite__lets_switch_to_signal">Backchannel-ға ауысайық: %1$s</string>
   <string name="KeyCachingService_lock">Backchannel-ды құлыптау</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel-дың құлпы ашылды.</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Екінші құрылғыда Backchannel қолданбасы орнатылмаған ба?</string>

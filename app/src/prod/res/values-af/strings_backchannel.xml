@@ -104,6 +104,8 @@
   <string name="HelpFragment__signal_android_support_request">Backchannel Android ondersteuningsversoek</string>
   <string name="InactivePrimary__body">Om jou rekening aktief te hou, maak Backchannel op jou primêre toestel oop.</string>
   <string name="InactivePrimary__title">Maak Backchannel op jou foon oop</string>
+  <string name="Invite__invite_to_signal">Nooi na Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Kom ons skakel oor na Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Sluit Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel is ontsluit</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Jy het nie Backchannel op ’n ander toestel nie?</string>

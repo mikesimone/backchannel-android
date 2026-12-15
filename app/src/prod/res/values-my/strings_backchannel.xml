@@ -101,6 +101,8 @@
   <string name="HelpFragment__signal_android_support_request">Backchannel Android ပံ့ပိုးရန် တောင်းဆိုမှု</string>
   <string name="InactivePrimary__body">သင့်အကောင့်ကို အသက်ဝင်နေစေရန်အတွက် သင့်ပင်မစက်တွင် Backchannel ကိုဖွင့်ပါ။</string>
   <string name="InactivePrimary__title">သင့်ဖုန်းတွင် Backchannel ကို ဖွင့်ရန်</string>
+  <string name="Invite__invite_to_signal">Backchannel သို့ ဖိတ်ခေါ်မည်</string>
+  <string name="Invite__lets_switch_to_signal">Backchannel ကိုပြောင်းသုံးကြစို့- %1$s</string>
   <string name="KeyCachingService_lock">Lock Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel ကိုဖွင့်လိုက်ပါပြီ</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">အခြားစက်တွင် Backchannel မရှိဘူးလား။</string>

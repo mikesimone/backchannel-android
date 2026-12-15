@@ -110,6 +110,8 @@
   <string name="HelpSettingsFragment__molly_im_website">Situl web Backchannel.im</string>
   <string name="InactivePrimary__body">Ca să-ți menții contul activ, deschide Backchannel pe dispozitivul principal.</string>
   <string name="InactivePrimary__title">Deschide Backchannel pe telefonul tău</string>
+  <string name="Invite__invite_to_signal">Invită la Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Hai să folosim Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Blochează Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel este deblocat</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Nu ai Backchannel pe alt dispozitiv?</string>

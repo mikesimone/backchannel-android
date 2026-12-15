@@ -104,6 +104,8 @@
   <string name="HelpFragment__signal_android_support_request">Permintaan Sokongan Backchannel Android</string>
   <string name="InactivePrimary__body">Untuk memastikan akaun anda kekal aktif, buka Backchannel pada peranti utama anda.</string>
   <string name="InactivePrimary__title">Buka Backchannel di telefon anda</string>
+  <string name="Invite__invite_to_signal">Jemput ke Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Mari tukar ke Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Kunci Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel dibuka</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Tidak mempunyai Backchannel pada peranti lain?</string>

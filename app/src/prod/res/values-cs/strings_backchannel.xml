@@ -110,6 +110,8 @@
   <string name="HelpSettingsFragment__molly_im_website">Stránka Backchannel.im</string>
   <string name="InactivePrimary__body">Aby váš účet zůstal aktivní, otevřete aplikaci Backchannel ve svém primárním zařízení.</string>
   <string name="InactivePrimary__title">Otevřete Backchannel ve svém telefonu</string>
+  <string name="Invite__invite_to_signal">Pozvat do Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Pojďme přejít na Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Zamknout Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel je odemčen</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Nemáte Backchannel na jiném zařízení?</string>

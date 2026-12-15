@@ -104,6 +104,8 @@
   <string name="HelpFragment__signal_android_support_request">การขอความช่วยเหลือ Backchannel บนแอนดรอยด์</string>
   <string name="InactivePrimary__body">เปิด Backchannel บนอุปกรณ์หลักของคุณเพื่อรักษาสถานะการใช้งานบัญชี</string>
   <string name="InactivePrimary__title">เปิด Backchannel บนโทรศัพท์ของคุณ</string>
+  <string name="Invite__invite_to_signal">เชิญมาใช้ Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">เปลี่ยนมาใช้ Backchannel กัน: %1$s</string>
   <string name="KeyCachingService_lock">ล็อก Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel ถูกปลดล็อก</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">หากอุปกรณ์อีกเครื่องยังไม่มีแอป Backchannel</string>

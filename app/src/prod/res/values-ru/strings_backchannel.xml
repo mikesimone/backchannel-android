@@ -110,6 +110,8 @@
   <string name="HelpSettingsFragment__molly_im_website">Сайт Backchannel.im</string>
   <string name="InactivePrimary__body">Чтобы ваша учётная запись оставалась активной, откройте приложение Backchannel на основном устройстве.</string>
   <string name="InactivePrimary__title">Откройте Backchannel на своем телефоне</string>
+  <string name="Invite__invite_to_signal">Пригласить в Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Давайте перейдем на Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Блокировать Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel разблокирован</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Нет Backchannel на другом устройстве?</string>

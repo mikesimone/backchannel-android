@@ -110,6 +110,8 @@
   <string name="HelpSettingsFragment__molly_im_website">láithreán gréasáin Backchannel.im</string>
   <string name="InactivePrimary__body">Chun do chuntas a choinneáil gníomhach, oscail Backchannel ar do phríomhghléas.</string>
   <string name="InactivePrimary__title">Oscail Backchannel ar do ghuthán</string>
+  <string name="Invite__invite_to_signal">Tabhair cuireadh chuig Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Téimis i muinín Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Cuir Backchannel faoi ghlas</string>
   <string name="KeyCachingService_passphrase_cached">Tá an glas bainte de Backchannel</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Nach bhfuil Backchannel agat ar ghléas eile?</string>

@@ -78,6 +78,8 @@
   <string name="HelpFragment__signal_android_support_request">Zahteva za podporo Backchannel Android</string>
   <string name="InactivePrimary__body">Da bo vaš račun še naprej aktiven, odprite Backchannel v svoji primarni napravi.</string>
   <string name="InactivePrimary__title">Odprite Backchannel v svoji napravi</string>
+  <string name="Invite__invite_to_signal">Povabi v Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Preklopi na Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Zakleni Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel je odklenjen</string>
   <string name="LinkAccountScreen__open_signal_on_your_phone">Odprite Backchannel v svoji napravi</string>

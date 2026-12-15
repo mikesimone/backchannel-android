@@ -97,6 +97,8 @@
   <string name="HelpFragment__signal_android_support_request">Backchannel Android قوللاش ئىلتىماسى</string>
   <string name="HelpSettingsFragment__molly_im_website">Backchannel.im تور بېكىتى</string>
   <string name="InactivePrimary__title">تېلېفونىڭىزدا Backchannel نى ئېچىڭ</string>
+  <string name="Invite__invite_to_signal">Backchannel ئىشلىتىش تەكلىپى</string>
+  <string name="Invite__lets_switch_to_signal">Backchannel دا پاراڭلىشايلى:%1$s</string>
   <string name="KeyCachingService_lock">Backchannel نى قۇلۇپلاش</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel ئېچىلىپ كەتتى.</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">باشقا ئۈسكۈنىڭىزدە Backchannel يوقمۇ؟</string>

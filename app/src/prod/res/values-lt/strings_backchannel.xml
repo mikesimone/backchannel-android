@@ -108,6 +108,8 @@
   <string name="HelpSettingsFragment__molly_im_website">Backchannel.im svetainė</string>
   <string name="InactivePrimary__body">Kad paskyra išliktų aktyvi, atverkite „Backchannel“ pagrindiniame įrenginyje.</string>
   <string name="InactivePrimary__title">Atverkite savo telefone Backchannel programėlę</string>
+  <string name="Invite__invite_to_signal">Pakviesti į Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">Bendraukime per Backchannel: %1$s</string>
   <string name="KeyCachingService_lock">Užrakinti Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel yra atrakinta</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">Neturite „Backchannel“ kitame įrenginyje?</string>

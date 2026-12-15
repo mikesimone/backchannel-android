@@ -110,6 +110,8 @@
   <string name="HelpSettingsFragment__molly_im_website">Backchannel.im 网站</string>
   <string name="InactivePrimary__body">要使您的账户保持活跃状态，请在您的主设备上打开 Backchannel。</string>
   <string name="InactivePrimary__title">在您的手机上打开 Backchannel</string>
+  <string name="Invite__invite_to_signal">邀请使用 Backchannel</string>
+  <string name="Invite__lets_switch_to_signal">用 Backchannel 来聊天吧：%1$s</string>
   <string name="KeyCachingService_lock">锁定 Backchannel</string>
   <string name="KeyCachingService_passphrase_cached">Backchannel 已解锁</string>
   <string name="LinkAccountScreen__dont_have_signal_on_another_device">在其他设备上没有 Backchannel 账户？</string>
