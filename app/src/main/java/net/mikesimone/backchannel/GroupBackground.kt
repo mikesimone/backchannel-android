@@ -87,8 +87,9 @@ object GroupBackground {
         }
         val slide = SlideFactory.getSlide(app, type, blob, 0, 0, null) ?: throw IllegalStateException("Not a picture")
 
-        // Apply it here too (before sending, while we still have the picture).
-        app.contentResolver.openInputStream(imageUri)!!.use { apply(app, groupRecipient.id, it) }
+        // Apply it here too (before sending, while we still have the picture). The admin just chose it, so it
+        // replaces their own wallpaper for this group (Mike 2026-12-18: it silently kept the old one before).
+        app.contentResolver.openInputStream(imageUri)!!.use { apply(app, groupRecipient.id, it, replaceOwn = true) }
 
         sendMessage(app, groupRecipient, app.getString(R.string.GroupBackground__message_set) + MARKER, listOf(slide.asAttachment()))
         true
@@ -180,9 +181,9 @@ object GroupBackground {
   }
 
   /** Sets the picture as this group's wallpaper, unless the member chose their own. */
-  private fun apply(context: Context, groupRecipientId: RecipientId, input: java.io.InputStream) {
+  private fun apply(context: Context, groupRecipientId: RecipientId, input: java.io.InputStream, replaceOwn: Boolean = false) {
     val recipient = Recipient.resolved(groupRecipientId)
-    if (recipient.hasOwnWallpaper && !isAdminBackground(context, groupRecipientId)) {
+    if (!replaceOwn && recipient.hasOwnWallpaper && !isAdminBackground(context, groupRecipientId)) {
       Log.i(TAG, "Member has their own wallpaper for this group; keeping it")
       return
     }
