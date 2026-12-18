@@ -206,8 +206,11 @@ fun GroupSettingsScreen(
       onEvent = { onEvent(GroupSettingsEvent.MediaRailEvent(it)) }
     )
 
-    membershipSection(state, onEvent)
+    // BACKCHANNEL (Mike 2026-12-17): group link, labels, requests and permissions above the member list, so big
+    // groups don't need a long scroll to reach them; leaving, blocking and ending the group stay at the bottom.
     managementSection(state, onEvent)
+    membershipSection(state, onEvent)
+    leaveSection(state, onEvent)
     terminatedGroupSection(state, onEvent)
     blockAndSpamSection(state, onEvent)
     endGroupSection(state, onEvent)
@@ -276,7 +279,7 @@ private fun LazyListScope.membershipSection(
   }
 }
 
-/** The group link, member labels, invite requests, permissions, and the two ways out of a group. */
+/** The group link, member labels, invite requests and permissions. */
 private fun LazyListScope.managementSection(
   state: GroupSettingsState,
   onEvent: (GroupSettingsEvent) -> Unit
@@ -324,7 +327,13 @@ private fun LazyListScope.managementSection(
       }
     }
   }
+}
 
+/** Leaving the group, kept below the member list (Backchannel moved the rest of the management rows above it). */
+private fun LazyListScope.leaveSection(
+  state: GroupSettingsState,
+  onEvent: (GroupSettingsEvent) -> Unit
+) {
   if (state.canLeave) {
     item { Dividers.Default() }
 
