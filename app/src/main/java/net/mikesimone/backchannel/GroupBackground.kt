@@ -144,15 +144,20 @@ object GroupBackground {
   /** A text-only marker message: an admin removed the background. Called after the message is stored. */
   @JvmStatic
   fun onIncomingText(context: Context, sender: Recipient, groupId: GroupId?, body: String, messageId: Long, threadId: Long) {
-    if (!isMarked(body) || !isFromAdmin(sender.id, groupId)) return
-    val groupRecipientId = SignalDatabase.threads.getRecipientIdForThreadId(threadId) ?: return
-    SignalExecutors.BOUNDED.execute {
-      try {
-        clear(context, groupRecipientId)
-        SignalDatabase.messages.deleteMessage(messageId)
-      } catch (e: Exception) {
-        Log.w(TAG, "Couldn't remove the group background", e)
-      }
+    if (!isMarked(body)) return
+    SignalExecutors.BOUNDED.execute { applyRemoval(context, sender, groupId, body, messageId, threadId) }
+  }
+
+  /** The work of [onIncomingText], on the calling thread (BackgroundCatchUp keeps the order this way). */
+  @JvmStatic
+  fun applyRemoval(context: Context, sender: Recipient, groupId: GroupId?, body: String, messageId: Long, threadId: Long) {
+    try {
+      if (!isMarked(body) || !isFromAdmin(sender.id, groupId)) return
+      val groupRecipientId = SignalDatabase.threads.getRecipientIdForThreadId(threadId) ?: return
+      clear(context, groupRecipientId)
+      SignalDatabase.messages.deleteMessage(messageId)
+    } catch (e: Exception) {
+      Log.w(TAG, "Couldn't remove the group background", e)
     }
   }
 

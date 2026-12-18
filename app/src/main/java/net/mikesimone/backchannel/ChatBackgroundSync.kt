@@ -149,14 +149,18 @@ object ChatBackgroundSync {
   @JvmStatic
   fun onSyncText(context: Context, body: String, messageId: Long, threadId: Long) {
     if (!isMarked(body)) return
-    SignalExecutors.BOUNDED.execute {
-      try {
-        if (!isOwnSync(threadId)) return@execute
-        recipientFor(body)?.let { clear(context, it) }
-        SignalDatabase.messages.deleteMessage(messageId)
-      } catch (e: Exception) {
-        Log.w(TAG, "Couldn't remove the synced chat background", e)
-      }
+    SignalExecutors.BOUNDED.execute { applySyncText(context, body, messageId, threadId) }
+  }
+
+  /** The work of [onSyncText], on the calling thread (BackgroundCatchUp keeps the order this way). */
+  @JvmStatic
+  fun applySyncText(context: Context, body: String, messageId: Long, threadId: Long) {
+    try {
+      if (!isMarked(body) || !isOwnSync(threadId)) return
+      recipientFor(body)?.let { clear(context, it) }
+      SignalDatabase.messages.deleteMessage(messageId)
+    } catch (e: Exception) {
+      Log.w(TAG, "Couldn't remove the synced chat background", e)
     }
   }
 

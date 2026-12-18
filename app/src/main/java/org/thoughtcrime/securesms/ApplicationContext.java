@@ -259,6 +259,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
               .addNonBlocking(this::initializeScheduledMessageManager)
               .addNonBlocking(this::recordProcessExits)
               .addNonBlocking(() -> net.mikesimone.backchannel.MessageReminders.schedule(this)) // BACKCHANNEL: message reminders
+              .addNonBlocking(() -> net.mikesimone.backchannel.BackgroundCatchUp.run(this)) // BACKCHANNEL: backgrounds that arrived before this version understood them
               .addNonBlocking(PreKeysSyncJob::enqueueIfNeeded)
               .addNonBlocking(this::initializePeriodicTasks)
               .addNonBlocking(this::initializeCleanup)
