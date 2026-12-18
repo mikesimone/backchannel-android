@@ -69,10 +69,12 @@ object ChatBackgroundSync {
         val self = Recipient.self()
         val uri = (wallpaper as? UriChatWallpaper)?.uri
         val attachments = if (uri != null) {
-          val size = PartAuthority.getAttachmentSize(app, uri) ?: 0L
-          val blob = PartAuthority.getAttachmentStream(app, uri).use { input ->
-            AppDependencies.blobs.forData(input, size).withMimeType(MediaUtil.IMAGE_JPEG).createForSingleSessionOnDisk(app)
-          }
+          // Wallpapers are stored as WebP; send a real JPEG so Signal Desktop (Backchannel Web) takes it as a photo.
+          val bitmap = PartAuthority.getAttachmentStream(app, uri).use { android.graphics.BitmapFactory.decodeStream(it) }
+            ?: throw java.io.IOException("Couldn't read the wallpaper")
+          val jpeg = java.io.ByteArrayOutputStream().also { bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, it) }.toByteArray()
+          bitmap.recycle()
+          val blob = AppDependencies.blobs.forData(jpeg).withMimeType(MediaUtil.IMAGE_JPEG).createForSingleSessionOnDisk(app)
           val slide = SlideFactory.getSlide(app, MediaUtil.IMAGE_JPEG, blob, 0, 0, null) ?: return@execute
           listOf(slide.asAttachment())
         } else {
