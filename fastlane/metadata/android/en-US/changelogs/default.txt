@@ -1,1 +1,1 @@
-Invite to Backchannel now sends the Google Play link. Fixed: a group background you pick as admin now shows on your own phone, and backgrounds set on Web or a tablet before you updated are applied.
+New: group settings show the group link, labels, requests and permissions above the member list. Invite to Backchannel now sends the Google Play link. Fixed: a group background you pick as admin now shows on your own phone, and backgrounds set on Web or a tablet before you updated are applied.
