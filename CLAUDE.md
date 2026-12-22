@@ -29,13 +29,16 @@ with it. `backchannel/play-live-watch.sh` deletes the variable once the app is l
 
 ## Which Play track(s) a release goes to (Mike, 2026-12-08)
 
-- **Major releases go to closed testing AND production together, at the same version:** Molly
-  merges, Signal-compatibility or security fixes, anything that would break or block users if
-  production lagged. The tag build uploads to `alpha` as a draft (`PLAY_RELEASE_STATUS=draft`), then
-  run `Play submit` with `track=alpha` and `also_track=production` (one submission, same build).
-- **Feature releases that don't break functionality go to closed testing first:** `Play submit` with
+- **Bugfix and major releases go to closed testing AND production together, at the same version**
+  (Mike, 2026-12-22: "Bugfixes should go to both at once; FR's go to closed first"): bug fixes, Molly
+  merges, Signal-compatibility or security fixes. The tag build uploads to `alpha` as a draft
+  (`PLAY_RELEASE_STATUS=draft`), then run `Play submit` with `track=alpha` and `also_track=production`
+  (one submission, same build).
+- **Feature releases (feature requests) go to closed testing first:** `Play submit` with
   `track=alpha` only. Mike tries them, and if he likes them, promote that build to production with
   `Play promote` (which also uploads the store listing, per the rule above).
+- A release with both new features and fixes counts as a feature release (closed first), unless the
+  fixes can't wait.
 - Ask Mike when it's unclear which kind a release is.
 
 Other standing rules (author identity, no AI attribution, commit and push) come from
