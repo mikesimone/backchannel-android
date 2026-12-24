@@ -112,6 +112,14 @@
   <string name="Immich__google_needs_browser">Google doesn\'t allow signing in inside apps, so this sign-in continues in your browser.</string>
   <string name="Immich__sso_not_enabled">This server doesn\'t have single sign-on turned on</string>
   <string name="Immich__no_browser">No browser to sign in with</string>
+  <string name="Immich__hidden_albums">Leave albums out of search</string>
+  <string name="Immich__hidden_albums_help">Unchecked albums stay out of the main search. They\'re still under Albums, and searching inside an opened album finds their photos.</string>
+  <string name="Immich__hidden_prefixes">Also leave out albums starting with (comma separated)</string>
+  <string name="Immich__mode_context">Context</string>
+  <string name="Immich__mode_description">Description</string>
+  <string name="Immich__mode_ocr">Text in picture</string>
+  <string name="Immich__mode_file_name">File name</string>
+  <string name="Immich__search_hint">Plain words work, no + or - needed. Photos matching every word come first.</string>
   <string name="Backchannel__welcome_move_over">Moving over from Signal? In Signal, make an on-device backup (Settings &gt; Backups) and write down its 30-digit code. Here, tap Restore or transfer and pick that backup. Then disable or uninstall Signal on this phone.</string>
   <string name="Reminders__menu">Remind me</string>
   <string name="Reminders__title">Remind me about this</string>

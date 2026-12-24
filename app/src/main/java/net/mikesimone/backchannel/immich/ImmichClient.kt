@@ -59,7 +59,11 @@ object ImmichClient {
   /** [lastAdded] is when a photo was last added (or the album last changed); [newestPhoto] is the date of its newest photo. ISO 8601 UTC, or "". */
   data class Album(val id: String, val name: String, val count: Int, val thumbnailId: String?, val lastAdded: String = "", val newestPhoto: String = "")
 
-  data class Page(val assets: List<Asset>, val nextPage: Int?)
+  /** [nextPage] for page-numbered searches; [nextCursor] for Immich 3.2+ filter searches. */
+  data class Page(val assets: List<Asset>, val nextPage: Int?, val nextCursor: String? = null)
+
+  /** What the search box searches (Backchannel Web F80): what the picture shows, its caption, text in it, or its file name. */
+  enum class SearchMode { CONTEXT, DESCRIPTION, OCR, FILE_NAME }
 
   class ImmichException(message: String, val code: Int = 0) : IOException(message) {
     val unauthorized: Boolean get() = code == 401
@@ -413,11 +417,180 @@ object ImmichClient {
     val assets = JSONObject(response).getJSONObject("assets")
     val items = assets.getJSONArray("items")
     val list = (0 until items.length()).mapNotNull { i -> toAsset(items.getJSONObject(i)) }
+    val cursor = if (assets.isNull("nextCursor")) null else assets.optString("nextCursor").takeIf { it.isNotBlank() }
     val next = if (assets.isNull("nextPage")) null else assets.optString("nextPage").toIntOrNull()
-    return Page(list, next)
+    return Page(list, if (cursor != null) null else next, cursor)
   }
 
   private fun iso(o: JSONObject, key: String): String = if (o.isNull(key)) "" else o.optString(key)
+
+  // ---- Search (Backchannel Web F78-F80, Mike 2026-12-23) ----
+
+  private const val KEY_HIDDEN_ALBUMS = "hidden_album_ids"
+  private const val KEY_HIDDEN_PREFIXES = "hidden_album_prefixes"
+  private const val KEY_SEARCH_MODE = "search_mode"
+  private const val EXCLUDED_MAX_AGE_MS = 5 * 60_000L
+  private const val TEXT_MATCH_SIZE = 1000
+  private const val TEXT_MATCH_MAX = 5000
+  private const val TEXT_CHECK_MAX = 150
+
+  @Volatile private var excludedCache: Pair<Long, List<String>>? = null
+
+  /** Albums left out of the main search, picked one by one. Still listed under Albums and searchable once opened. */
+  fun hiddenAlbumIds(context: Context): Set<String> = prefs(context).getStringSet(KEY_HIDDEN_ALBUMS, emptySet())!!.toSet()
+
+  /** Albums whose names start with one of these are left out of the main search too (a user setting; nothing hardcoded). */
+  fun hiddenPrefixes(context: Context): List<String> =
+    prefs(context).getString(KEY_HIDDEN_PREFIXES, "")!!.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+
+  fun setHiddenAlbums(context: Context, ids: Set<String>, prefixes: List<String>) {
+    prefs(context).edit()
+      .putStringSet(KEY_HIDDEN_ALBUMS, ids)
+      .putString(KEY_HIDDEN_PREFIXES, prefixes.map { it.trim().take(100) }.filter { it.isNotEmpty() }.take(50).joinToString(","))
+      .apply()
+    excludedCache = null
+  }
+
+  fun searchMode(context: Context): SearchMode =
+    runCatching { SearchMode.valueOf(prefs(context).getString(KEY_SEARCH_MODE, null) ?: "") }.getOrDefault(SearchMode.CONTEXT)
+
+  fun setSearchMode(context: Context, mode: SearchMode) {
+    prefs(context).edit().putString(KEY_SEARCH_MODE, mode.name).apply()
+  }
+
+  /** The picked albums plus every album named with a hidden prefix (album list re-read every few minutes). */
+  @WorkerThread
+  private fun excludedIds(context: Context): List<String> {
+    val picked = hiddenAlbumIds(context)
+    val prefixes = hiddenPrefixes(context)
+    if (prefixes.isEmpty()) return picked.toList()
+    excludedCache?.let { (at, ids) -> if (System.currentTimeMillis() - at < EXCLUDED_MAX_AGE_MS) return ids }
+    val ids = (picked + albums(context).filter { a -> prefixes.any { a.name.startsWith(it) } }.map { it.id }).toList()
+    excludedCache = System.currentTimeMillis() to ids
+    return ids
+  }
+
+  /**
+   * Searches in [albumId] if given, else everywhere but the albums left out of search. [cursor] continues a
+   * filter search (Immich 3.2+); [page] continues an older server's numbered search.
+   */
+  @WorkerThread
+  fun search(context: Context, query: String, page: Int, cursor: String?, albumId: String?, mode: SearchMode): Page {
+    val excluded = if (albumId != null) emptyList() else excludedIds(context)
+    if (mode != SearchMode.CONTEXT) return textSearch(context, query, albumId, excluded, mode)
+
+    val scope = JSONObject()
+    if (albumId != null) {
+      scope.put("albumIds", JSONObject().put("any", JSONArray().put(albumId)))
+    } else if (excluded.isNotEmpty()) {
+      scope.put("albumIds", JSONObject().put("none", JSONArray(excluded)))
+    }
+    val filtered = try {
+      val body = JSONObject().put("query", query).put("size", PAGE_SIZE).put("filter", JSONObject(scope.toString()).put("trashedAt", JSONObject().put("eq", JSONObject.NULL)))
+      if (cursor != null) body.put("cursor", cursor)
+      parsePage(post(context, "search/smart", body))
+    } catch (e: ImmichException) {
+      if (e.code != 400) throw e
+      null // Immich before 3.2: no filter search
+    }
+    if (filtered != null) return if (cursor != null) filtered else ranked(context, query, albumId, excluded, filtered)
+
+    val body = JSONObject().put("query", query).put("page", page).put("size", PAGE_SIZE)
+    if (albumId != null) body.put("albumIds", JSONArray().put(albumId))
+    val legacy = parsePage(post(context, "search/smart", body))
+    return if (excluded.isEmpty()) legacy else legacy.copy(assets = notHidden(context, legacy.assets, excluded))
+  }
+
+  /** Smart search scores the whole phrase; put first the photos whose caption or file name has every word, then two or more. */
+  private fun ranked(context: Context, query: String, albumId: String?, excluded: List<String>, smart: Page): Page {
+    val words = searchWords(query)
+    if (words.isEmpty()) return smart
+    val hits = try {
+      wordHits(context, words, albumId, excluded, listOf("description", "originalFileName"))
+    } catch (e: IOException) {
+      Log.w(TAG, "Caption ranking failed; keeping smart search's order", e)
+      return smart
+    }
+    val rank = smart.assets.withIndex().associate { it.value.id to it.index }
+    val need = minOf(2, words.size)
+    val top = hits.filter { it.second >= need }
+      .sortedWith(compareByDescending<Pair<Asset, Int>> { it.second }.thenBy { rank[it.first.id] ?: Int.MAX_VALUE })
+      .map { it.first }
+    val shown = top.map { it.id }.toSet()
+    return smart.copy(assets = top + smart.assets.filter { it.id !in shown })
+  }
+
+  /** Caption, text in the picture or file name: every word counts, photos with all of them first. One page. */
+  private fun textSearch(context: Context, query: String, albumId: String?, excluded: List<String>, mode: SearchMode): Page {
+    val words = if (mode == SearchMode.FILE_NAME) query.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.take(6) else searchWords(query)
+    if (words.isEmpty()) return Page(emptyList(), null)
+    val field = when (mode) {
+      SearchMode.FILE_NAME -> "originalFileName"
+      SearchMode.OCR -> "ocr"
+      else -> "description"
+    }
+    return Page(wordHits(context, words, albumId, excluded, listOf(field)).map { it.first }, null)
+  }
+
+  /** Per word, the photos whose fields contain it (plain-string metadata search), most words first, minus hidden albums. */
+  private fun wordHits(context: Context, words: List<String>, albumId: String?, excluded: List<String>, fields: List<String>): List<Pair<Asset, Int>> {
+    val counts = LinkedHashMap<String, Pair<Asset, Int>>()
+    for (word in words) {
+      val found = LinkedHashMap<String, Asset>()
+      for (field in fields) {
+        val body = JSONObject().put(field, word)
+        if (albumId != null) body.put("albumIds", JSONArray().put(albumId))
+        allPages(context, body).forEach { found[it.id] = it }
+      }
+      for (asset in found.values) {
+        val prev = counts[asset.id]
+        counts[asset.id] = asset to ((prev?.second ?: 0) + 1)
+      }
+    }
+    val sorted = counts.values.sortedByDescending { it.second }.take(TEXT_CHECK_MAX)
+    val kept = notHidden(context, sorted.map { it.first }, excluded).map { it.id }.toSet()
+    return sorted.filter { it.first.id in kept }
+  }
+
+  /** Every page of a plain metadata search, up to TEXT_MATCH_MAX photos, so a common word doesn't cut off rarer ones. */
+  private fun allPages(context: Context, body: JSONObject): List<Asset> {
+    val items = ArrayList<Asset>()
+    var page = 1
+    while (items.size < TEXT_MATCH_MAX) {
+      val result = parsePage(post(context, "search/metadata", JSONObject(body.toString()).put("size", TEXT_MATCH_SIZE).put("page", page)))
+      items.addAll(result.assets)
+      if (result.nextPage == null || result.assets.isEmpty()) break
+      page++
+    }
+    return items
+  }
+
+  /** The photos in none of the hidden albums, by asking each one's albums. */
+  private fun notHidden(context: Context, items: List<Asset>, excluded: List<String>): List<Asset> {
+    if (excluded.isEmpty() || items.isEmpty()) return items
+    val hidden = excluded.toSet()
+    val keep = items.map { asset ->
+      recentChecks.submit<Boolean> {
+        val albums = try { JSONArray(get(context, "albums?assetId=${asset.id}")) } catch (e: IOException) { JSONArray() }
+        (0 until albums.length()).none { albums.getJSONObject(it).optString("id") in hidden }
+      }
+    }.map {
+      try {
+        it.get()
+      } catch (e: java.util.concurrent.ExecutionException) {
+        true
+      }
+    }
+    return items.filterIndexed { i, _ -> keep[i] }
+  }
+
+  /** Words worth matching in captions: lowercase, three letters or more, a plural's "s" dropped, at most six. Same as Web. */
+  fun searchWords(query: String): List<String> =
+    query.lowercase().split(Regex("[^\\p{L}\\p{N}]+"))
+      .filter { it.length >= 3 }
+      .map { if (it.length > 3 && it.endsWith("s") && !it.endsWith("ss")) it.dropLast(1) else it }
+      .distinct()
+      .take(6)
 
   @WorkerThread
   fun albums(context: Context): List<Album> {

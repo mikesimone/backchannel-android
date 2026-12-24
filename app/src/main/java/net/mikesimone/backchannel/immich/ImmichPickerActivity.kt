@@ -17,6 +17,13 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilterChip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -174,9 +181,12 @@ class ImmichPickerViewModel : ViewModel() {
 
   val assets = mutableStateListOf<ImmichClient.Asset>()
   private var nextPage: Int? = 1
+  private var nextCursor: String? = null
   private var loadJob: Job? = null
   var query by mutableStateOf("")
   private var activeQuery: String? = null
+  var searchMode by mutableStateOf(ImmichClient.SearchMode.CONTEXT)
+  var hiddenDialog by mutableStateOf(false)
 
   val albums = mutableStateListOf<ImmichClient.Album>()
   var albumQuery by mutableStateOf("")
@@ -192,6 +202,7 @@ class ImmichPickerViewModel : ViewModel() {
     if (::appContext.isInitialized) return
     appContext = context.applicationContext
     albumSort = AlbumSort.load(appContext)
+    searchMode = ImmichClient.searchMode(appContext)
     connected = ImmichClient.isConnected(appContext)
     auth = ImmichClient.auth(appContext)
     savedServer = ImmichClient.server(appContext).orEmpty()
@@ -369,6 +380,26 @@ class ImmichPickerViewModel : ViewModel() {
     reloadAssets()
   }
 
+  fun chooseSearchMode(mode: ImmichClient.SearchMode) {
+    searchMode = mode
+    ImmichClient.setSearchMode(appContext, mode)
+    if (activeQuery != null) reloadAssets()
+  }
+
+  /** Opens the "leave albums out of search" list (needs the album list). */
+  fun showHiddenAlbums() {
+    if (albums.isEmpty()) loadAlbums()
+    hiddenDialog = true
+  }
+
+  fun saveHiddenAlbums(ids: Set<String>, prefixes: String) {
+    hiddenDialog = false
+    viewModelScope.launch {
+      withContext(Dispatchers.IO) { ImmichClient.setHiddenAlbums(appContext, ids, prefixes.split(',')) }
+      if (activeQuery != null && openAlbum == null) reloadAssets()
+    }
+  }
+
   fun selectTab(index: Int) {
     tab = index
     if (index == 1 && albums.isEmpty()) loadAlbums()
@@ -387,21 +418,29 @@ class ImmichPickerViewModel : ViewModel() {
     loadJob?.cancel()
     assets.clear()
     nextPage = 1
+    nextCursor = null
     loadJob = null
     loadMore()
   }
 
   fun loadMore() {
-    val page = nextPage ?: return
+    val cursor = nextCursor
+    val page = nextPage ?: if (cursor != null) 1 else return
     if (loadJob?.isActive == true) return
     val albumId = if (tab == 1) openAlbum?.id else null
-    val q = if (albumId == null) activeQuery else null
+    // BACKCHANNEL (Web F78): the search box also searches inside an opened album
+    val q = activeQuery
+    val mode = searchMode
     loadJob = viewModelScope.launch {
       busy = true
       try {
-        val result = withContext(Dispatchers.IO) { ImmichClient.assets(appContext, page, albumId, q) }
-        assets.addAll(result.assets)
+        val result = withContext(Dispatchers.IO) {
+          if (q != null) ImmichClient.search(appContext, q, page, cursor, albumId, mode) else ImmichClient.assets(appContext, page, albumId, null)
+        }
+        val shown = assets.map { it.id }.toSet()
+        assets.addAll(result.assets.filter { it.id !in shown })
         nextPage = result.nextPage
+        nextCursor = result.nextCursor
         error = null
       } catch (e: Exception) {
         Log.w(TAG, "Couldn't load Immich assets", e)
@@ -503,6 +542,7 @@ private fun ImmichScreen(viewModel: ImmichPickerViewModel, onClose: () -> Unit, 
   val startSignIn: (String?) -> Unit = { server -> if (server != null) signIn.launch(server) }
 
   BackHandler(enabled = viewModel.openAlbum != null) { viewModel.open(null) }
+  if (viewModel.hiddenDialog) HiddenAlbumsDialog(viewModel)
 
   Scaffold(
     topBar = {
@@ -519,6 +559,13 @@ private fun ImmichScreen(viewModel: ImmichPickerViewModel, onClose: () -> Unit, 
               Icon(painter = SignalIcons.MoreVertical.painter, contentDescription = null)
             }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+              DropdownMenuItem(
+                text = { Text(stringResource(R.string.Immich__hidden_albums)) },
+                onClick = {
+                  menu = false
+                  viewModel.showHiddenAlbums()
+                }
+              )
               DropdownMenuItem(
                 text = { Text(stringResource(R.string.Immich__sign_out)) },
                 onClick = {
@@ -569,7 +616,7 @@ private fun ImmichScreen(viewModel: ImmichPickerViewModel, onClose: () -> Unit, 
         when {
           viewModel.tab == 1 && viewModel.openAlbum == null -> AlbumGrid(viewModel)
           else -> {
-            if (viewModel.tab == 0) SearchBox(viewModel)
+            SearchBox(viewModel)
             AssetGrid(viewModel)
           }
         }
@@ -672,8 +719,10 @@ private fun openInBrowser(context: Context, url: String) {
   }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SearchBox(viewModel: ImmichPickerViewModel) {
+  Column {
   OutlinedTextField(
     value = viewModel.query,
     onValueChange = {
@@ -696,6 +745,71 @@ private fun SearchBox(viewModel: ImmichPickerViewModel) {
     modifier = Modifier
       .fillMaxWidth()
       .padding(horizontal = 12.dp, vertical = 8.dp)
+  )
+  // BACKCHANNEL (Web F80): what to search, remembered; plain words, photos matching every word first
+  Row(
+    modifier = Modifier
+      .fillMaxWidth()
+      .horizontalScroll(rememberScrollState())
+      .padding(horizontal = 12.dp),
+    horizontalArrangement = Arrangement.spacedBy(8.dp)
+  ) {
+    listOf(
+      ImmichClient.SearchMode.CONTEXT to R.string.Immich__mode_context,
+      ImmichClient.SearchMode.DESCRIPTION to R.string.Immich__mode_description,
+      ImmichClient.SearchMode.OCR to R.string.Immich__mode_ocr,
+      ImmichClient.SearchMode.FILE_NAME to R.string.Immich__mode_file_name
+    ).forEach { (mode, label) ->
+      FilterChip(selected = viewModel.searchMode == mode, onClick = { viewModel.chooseSearchMode(mode) }, label = { Text(stringResource(label)) })
+    }
+  }
+  Text(
+    stringResource(R.string.Immich__search_hint),
+    style = MaterialTheme.typography.bodySmall,
+    color = MaterialTheme.colorScheme.onSurfaceVariant,
+    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+  )
+  }
+}
+
+/** BACKCHANNEL (Web F78): albums left out of the main search, picked one by one or by name prefix. */
+@Composable
+private fun HiddenAlbumsDialog(viewModel: ImmichPickerViewModel) {
+  val context = LocalContext.current
+  var picked by remember { mutableStateOf(ImmichClient.hiddenAlbumIds(context)) }
+  var prefixes by remember { mutableStateOf(ImmichClient.hiddenPrefixes(context).joinToString(", ")) }
+  AlertDialog(
+    onDismissRequest = { viewModel.hiddenDialog = false },
+    title = { Text(stringResource(R.string.Immich__hidden_albums)) },
+    text = {
+      Column {
+        Text(stringResource(R.string.Immich__hidden_albums_help), style = MaterialTheme.typography.bodySmall)
+        OutlinedTextField(
+          value = prefixes,
+          onValueChange = { prefixes = it },
+          label = { Text(stringResource(R.string.Immich__hidden_prefixes)) },
+          singleLine = true,
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp)
+        )
+        LazyColumn(modifier = Modifier.heightIn(max = 360.dp)) {
+          items(viewModel.albums.sortedBy { it.name.lowercase() }, key = { it.id }) { album ->
+            Row(
+              verticalAlignment = Alignment.CenterVertically,
+              modifier = Modifier
+                .fillMaxWidth()
+                .clickable { picked = if (album.id in picked) picked - album.id else picked + album.id }
+            ) {
+              Checkbox(checked = album.id !in picked, onCheckedChange = { on -> picked = if (on) picked - album.id else picked + album.id })
+              Text(album.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+          }
+        }
+      }
+    },
+    confirmButton = { TextButton(onClick = { viewModel.saveHiddenAlbums(picked, prefixes) }) { Text(stringResource(android.R.string.ok)) } },
+    dismissButton = { TextButton(onClick = { viewModel.hiddenDialog = false }) { Text(stringResource(android.R.string.cancel)) } }
   )
 }
 
