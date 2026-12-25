@@ -82,12 +82,16 @@ guessed app-content URLs redirect elsewhere.
   Name `Reviewer account`; Username = the reviewer number (+1...); Password =
   its Signal PIN; Other info = how to read the SMS code from the code page
   (URL + password). Box "sign in details give full access": checked (no paid
-  content). Reviewer number, code page and demo chats: to set up (needs a
-  Twilio or other spare SMS number from Mike).
-  **Never a number Signal already uses anywhere** (not Ops Bot's
-  +1 440-252-2983, not the forwarder's, not Mike's): each review registers
-  the number on the reviewer's phone, which de-registers it everywhere
-  else, so Ops Bot would go dead on Signal across the fleet.
+  content). **Two accounts** since 2026-12-25: Google rejected v28 because the
+  Android Auto (car notification) review needs 2 logins that can message each
+  other. Add both as separate credentials (`Reviewer account 1` / `2`), with
+  instructions to message one from the other. Reviewer 2 = +1 440-252-2983
+  (Google Voice on mike@mikesimone.net, formerly Ops Bot's Signal number; Mike
+  freed it 2026-12-25, Ops Bot is Slack-only now). The code page shows both
+  numbers (REVIEW_NUMBER and REVIEW_SIGNAL_PIN are comma-separated lists).
+  **Never a number Signal already uses anywhere** (not the forwarder's, not
+  Mike's): each review registers the number on the reviewer's phone, which
+  de-registers it everywhere else.
 - **Target audience**: 18 and over (Signal's own terms require 13+, but an
   adult-only target avoids the Families policy).
 - **News app**: No. **Government app**: No. **Financial features**: None.

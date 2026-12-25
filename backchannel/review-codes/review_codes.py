@@ -2,8 +2,9 @@
 """Play reviewer code page.
 
 Google Play's reviewers can't create accounts or contact us, so they get a
-dedicated phone number and this page, which shows the newest Signal
-verification code texted to that number. The number is a Google Voice line
+dedicated phone number (two since 2026-12-25: Android Auto review needs two
+accounts that message each other) and this page, which shows the newest Signal
+verification code texted to each number. Each number is a Google Voice line
 whose texts are forwarded by email into a Workspace mailbox; this reads that
 mailbox through a service account with domain-wide delegation.
 
@@ -14,11 +15,11 @@ moved to Trash (needs the gmail.modify scope; skipped with gmail.readonly).
 Environment:
   GOOGLE_SA_JSON     service account key file (domain-wide delegation)
   MAILBOX            mailbox to read, e.g. mike@mikesimone.net
-  REVIEW_NUMBER      the reviewer number, digits only with country code
+  REVIEW_NUMBER      the reviewer number(s), comma-separated, with country code
   REVIEW_PASSWORD    password for HTTP basic auth (user "reviewer")
-  REVIEW_SIGNAL_PIN  optional: the number's Signal PIN, shown on the page (behind the
-                     same password) for the step after the code
-  REVIEW_SIGNAL_PIN  the reviewer account's Signal PIN, shown on the page (optional).
+  REVIEW_SIGNAL_PIN  the reviewer accounts' Signal PINs, comma-separated in the same
+                     order as REVIEW_NUMBER (one PIN = same for all), shown on the
+                     page behind the same password (optional).
                      Registration lock is on, so "Skip" doesn't work and the
                      reviewer needs the real PIN after the code (Mike 2026-11-09).
   LISTEN             host:port, default 127.0.0.1:8096
@@ -28,8 +29,8 @@ Environment:
   ALERT_URL          page URL quoted in the alert, default https://review.mikesimone.net
 
 The watcher DMs Mike on Slack (Six's Ops Bot, noc-in-a-box slack-notify.sh)
-the moment a new code reaches the number, falling back to the Ops Bot's
-Signal account if Slack fails. Texts are searched in:anywhere: something in
+the moment a new code reaches a number. (No Signal fallback: the Ops Bot's
+old Signal number is reviewer 2 since 2026-12-25.) Texts are searched in:anywhere: something in
 the mailbox moves them to Trash within minutes, and Gmail search skips Trash
 by default, so on 2026-11-06 the page never saw the reviewer's codes.
 """
@@ -56,19 +57,16 @@ READONLY = "https://www.googleapis.com/auth/gmail.readonly"
 
 SA_FILE = os.path.expanduser(os.environ["GOOGLE_SA_JSON"])
 MAILBOX = os.environ["MAILBOX"]
-NUMBER = re.sub(r"\D", "", os.environ["REVIEW_NUMBER"])
+NUMBERS = [re.sub(r"\D", "", n) for n in os.environ["REVIEW_NUMBER"].split(",") if n.strip()]
 PASSWORD = os.environ["REVIEW_PASSWORD"]
-SIGNAL_PIN = os.environ.get("REVIEW_SIGNAL_PIN", "").strip()
 HOST, PORT = os.environ.get("LISTEN", "127.0.0.1:8096").rsplit(":", 1)
 CODE_MAX_AGE = int(os.environ.get("CODE_MAX_AGE_MIN", "15")) * 60
 CLEANUP_HOURS = int(os.environ.get("CLEANUP_HOURS", "24"))
 ALERT_POLL = int(os.environ.get("ALERT_POLL_SEC", "15"))
 ALERT_URL = os.environ.get("ALERT_URL", "https://review.mikesimone.net")
-SIGNAL_PIN = os.environ.get("REVIEW_SIGNAL_PIN", "").strip()
+_PINS = [p.strip() for p in os.environ.get("REVIEW_SIGNAL_PIN", "").split(",")]
+PINS = {n: (_PINS[i] if i < len(_PINS) else _PINS[0]) for i, n in enumerate(NUMBERS)}
 SLACK_NOTIFY = "/home/msimone/noc-in-a-box/slack-notify.sh"
-SIGNAL_API = "http://127.0.0.1:8080/v2/send"
-OPS_BOT_NUMBER = "+14402522983"
-MIKE_NUMBER = "+17028798487"
 
 # Voice forwards texts to NUMBER from "<NUMBER>.<sender>.<id>@txt.voice.google.com".
 # Gmail search can't match the number inside that address, so search all Voice
@@ -131,19 +129,25 @@ def body_text(payload):
 
 
 def to_number(msg):
-    """True if a Voice text was sent to the reviewer number."""
+    """The reviewer number a Voice text was sent to, or None."""
     sender = next((h["value"] for h in msg["payload"].get("headers", [])
                    if h["name"].lower() == "from"), "")
-    return re.search(rf"(?<!\d){NUMBER}\.\d+\.[^@]+@txt\.voice\.google\.com", sender) is not None
+    m = re.search(r"(?<!\d)(\d+)\.\d+\.[^@]+@txt\.voice\.google\.com", sender)
+    return m.group(1) if m and m.group(1) in NUMBERS else None
+
+
+def pretty(number):
+    return f"+1 {number[1:4]}-{number[4:7]}-{number[7:]}" if len(number) == 11 else f"+{number}"
 
 
 def recent_codes():
-    """[(msg_id, code, age_seconds)] of Signal codes newer than CODE_MAX_AGE, newest first."""
+    """[(msg_id, number, code, age_seconds)] of Signal codes newer than CODE_MAX_AGE, newest first."""
     out = []
     listing = gmail.get("messages", q=f"{QUERY} newer_than:1d", maxResults=20)
     for ref in listing.get("messages", []):
         msg = gmail.get(f"messages/{ref['id']}", format="full")
-        if not to_number(msg):
+        number = to_number(msg)
+        if not number:
             continue
         age = time.time() - int(msg["internalDate"]) / 1000
         if age > CODE_MAX_AGE:
@@ -153,29 +157,25 @@ def recent_codes():
             continue
         m = CODE_RE.search(text)
         if m:
-            out.append((ref["id"], m.group(1) + m.group(2), age))
+            out.append((ref["id"], number, m.group(1) + m.group(2), age))
     return out
 
 
-def latest_code():
-    """(code, age_seconds) of the newest Signal code, or None."""
-    codes = recent_codes()
-    return (codes[0][1], codes[0][2]) if codes else None
+def latest_codes():
+    """{number: (code, age_seconds)} of the newest Signal code per reviewer number."""
+    found = {}
+    for _, number, code, age in recent_codes():
+        found.setdefault(number, (code, age))
+    return found
 
 
 def notify(text):
-    """DM Mike on Slack as Six's Ops Bot; Signal only if Slack fails."""
+    """DM Mike on Slack as Six's Ops Bot."""
     try:
-        if subprocess.run([SLACK_NOTIFY, "six", text], timeout=60).returncode == 0:
-            return
+        if subprocess.run([SLACK_NOTIFY, "six", text], timeout=60).returncode != 0:
+            print("slack notify failed", flush=True)
     except Exception as e:
         print(f"slack notify failed: {e}", flush=True)
-    try:
-        requests.post(SIGNAL_API, timeout=20, json={
-            "message": text, "account": OPS_BOT_NUMBER, "number": OPS_BOT_NUMBER,
-            "recipients": [MIKE_NUMBER]}).raise_for_status()
-    except Exception as e:
-        print(f"signal notify failed: {e}", flush=True)
 
 
 def watch_loop():
@@ -184,16 +184,15 @@ def watch_loop():
     first = True
     while True:
         try:
-            for msg_id, code, age in reversed(recent_codes()):
+            for msg_id, number, code, age in reversed(recent_codes()):
                 if msg_id in seen:
                     continue
                 seen.add(msg_id)
                 # After a restart, don't re-announce codes we probably already sent.
                 if first and age > 120:
                     continue
-                pretty = f"+1 {NUMBER[1:4]}-{NUMBER[4:7]}-{NUMBER[7:]}" if len(NUMBER) == 11 else f"+{NUMBER}"
                 notify(f"📲 Play reviewer is registering Backchannel: Signal code "
-                       f"{code[:3]}-{code[3:]} just reached {pretty} "
+                       f"{code[:3]}-{code[3:]} just reached {pretty(number)} "
                        f"({int(age // 60)} min {int(age % 60)} s ago). "
                        f"It's on the review page: {ALERT_URL}")
                 print(f"alerted for message {msg_id}", flush=True)
@@ -226,7 +225,7 @@ PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="10">
-<title>Backchannel review code</title>
+<title>Backchannel review codes</title>
 <style>
 :root {{ --bg: #faf7fc; --fg: #2a2230; --muted: #6f6478; --accent: #8a5cb8; --card: #fff; }}
 @media (prefers-color-scheme: dark) {{
@@ -239,22 +238,34 @@ main {{ background: var(--card); padding: 32px 24px; border-radius: 16px; max-wi
 h1 {{ font-size: 18px; margin: 0 0 16px; }}
 .code {{ font: 600 44px/1.2 ui-monospace, monospace; letter-spacing: 4px; color: var(--accent); }}
 p {{ color: var(--muted); margin: 12px 0 0; }}
+section + section {{ border-top: 1px solid var(--muted); margin-top: 24px; padding-top: 24px; }}
 </style></head>
 <body><main>
-<h1>Backchannel: Signal code for +{number}</h1>
 {content}
-{pin}
 <p>This page refreshes itself every 10 seconds.</p>
 </main></body></html>
 """
 
 
-def pin_html():
-    """The Signal PIN for the step after the code, if one is configured."""
-    if not SIGNAL_PIN:
-        return ""
-    return ('<p>After the code, if Backchannel asks for a PIN, enter:</p>'
-            f'<div class="code">{html.escape(SIGNAL_PIN)}</div>')
+def section_html(index, number, found, failed):
+    """One reviewer account: its number, newest code and PIN."""
+    label = f"Account {index}: " if len(NUMBERS) > 1 else ""
+    out = f"<section><h1>Backchannel: Signal code for {label}{html.escape(pretty(number))}</h1>"
+    if failed:
+        out += "<p>Couldn't check for a code just now. It will retry.</p>"
+    elif number in found:
+        code, age = found[number]
+        out += (f'<div class="code">{html.escape(code[:3])}-{html.escape(code[3:])}</div>'
+                f"<p>Received {int(age // 60)} min {int(age % 60)} s ago.</p>")
+    else:
+        out += ("<p>No code in the last 15 minutes.</p>"
+                "<p>In Backchannel, enter the number above and choose to get the code "
+                "by SMS. It shows up here within about a minute.</p>")
+    if PINS.get(number):
+        out += ('<p>After the code, Signal asks for a PIN. Enter this one '
+                '(don\'t skip or create a new one):</p>'
+                f'<div class="code">{html.escape(PINS[number])}</div>')
+    return out + "</section>"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -291,29 +302,17 @@ class Handler(BaseHTTPRequestHandler):
         if not self.authorized():
             return self.send(401, "Login required\n", "text/plain",
                              [("WWW-Authenticate", 'Basic realm="Backchannel review"')])
+        failed = False
         try:
-            found = latest_code()
+            found = latest_codes()
         except Exception as e:
             print(f"lookup failed: {e}", flush=True)
-            content = "<p>Couldn't check for a code just now. It will retry.</p>"
-        else:
-            if found:
-                code, age = found
-                content = (f'<div class="code">{html.escape(code[:3])}-{html.escape(code[3:])}</div>'
-                           f"<p>Received {int(age // 60)} min {int(age % 60)} s ago.</p>")
-            else:
-                content = ("<p>No code in the last 15 minutes.</p>"
-                           "<p>In Backchannel, enter the number above and choose to get the code "
-                           "by SMS. It shows up here within about a minute.</p>")
-        if SIGNAL_PIN:
-            content += ('<p>After the code, Signal asks for a PIN. Enter this one '
-                        '(don\'t skip or create a new one):</p>'
-                        f'<div class="code">{html.escape(SIGNAL_PIN)}</div>')
-        self.send(200, PAGE.format(number=NUMBER, content=content, pin=pin_html()))
-
+            found, failed = {}, True
+        content = "".join(section_html(i + 1, n, found, failed) for i, n in enumerate(NUMBERS))
+        self.send(200, PAGE.format(content=content))
 
 if __name__ == "__main__":
     threading.Thread(target=cleanup_loop, daemon=True).start()
     threading.Thread(target=watch_loop, daemon=True).start()
-    print(f"listening on {HOST}:{PORT}, mailbox {MAILBOX}, number +{NUMBER}", flush=True)
+    print(f"listening on {HOST}:{PORT}, mailbox {MAILBOX}, numbers {', '.join('+' + n for n in NUMBERS)}", flush=True)
     ThreadingHTTPServer((HOST, int(PORT)), Handler).serve_forever()
