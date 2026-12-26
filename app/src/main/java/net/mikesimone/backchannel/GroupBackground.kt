@@ -89,7 +89,11 @@ object GroupBackground {
 
         // Apply it here too (before sending, while we still have the picture). The admin just chose it, so it
         // replaces their own wallpaper for this group (Mike 2026-12-18: it silently kept the old one before).
+        val ownBefore = ChatBackgroundSync.ownPhoto(groupRecipient.id).takeIf { !isAdminBackground(app, groupRecipient.id) }
         app.contentResolver.openInputStream(imageUri)!!.use { apply(app, groupRecipient.id, it, replaceOwn = true) }
+        // Your own background for this group (synced to Backchannel Web) would hide the group background there,
+        // so remove it on your other devices too (Mike 2026-12-26).
+        if (ownBefore != null) ChatBackgroundSync.onLocalChange(app, groupRecipient.id, null, ownBefore)
 
         sendMessage(app, groupRecipient, app.getString(R.string.GroupBackground__message_set) + MARKER, listOf(slide.asAttachment()))
         true

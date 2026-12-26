@@ -169,11 +169,11 @@ class ConversationSettingsFragment : ComposeFragment() {
     pickContactLauncher = registerForActivityResult(ActivityResultContracts.PickContact()) { uri -> if (uri != null) onContactPicked(uri) } // BACKCHANNEL
     pickPhotoLauncher = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) onContactPhotoPicked(uri) } // BACKCHANNEL
     pickBackgroundLauncher = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> // BACKCHANNEL
-      val recipient = args.recipientId?.let { Recipient.resolved(it) }
+      val recipient = backgroundRecipient()
       if (uri != null && recipient != null) net.mikesimone.backchannel.GroupBackground.send(requireContext(), recipient, uri)
     }
     pickBackgroundImmichLauncher = registerForActivityResult(net.mikesimone.backchannel.immich.ImmichPickerActivity.Contract) { uris -> // BACKCHANNEL
-      val recipient = args.recipientId?.let { Recipient.resolved(it) }
+      val recipient = backgroundRecipient()
       val uri = uris.firstOrNull()
       if (uri != null && recipient != null) net.mikesimone.backchannel.GroupBackground.send(requireContext(), recipient, uri)
     }
@@ -512,6 +512,11 @@ class ConversationSettingsFragment : ComposeFragment() {
     val id = args.recipientId ?: return
     runContactOverride(R.string.ContactOverrides__couldnt_link) { ContactOverrides.link(it, id, contactUri) }
   }
+
+  // BACKCHANNEL: group settings open with a groupId, not a recipientId (Mike 2026-12-26: the picked
+  // background was never sent because this was null for every group).
+  private fun backgroundRecipient(): Recipient? =
+    args.recipientId?.let { Recipient.resolved(it) } ?: args.groupId?.let { Recipient.externalGroupExact(it) }
 
   // BACKCHANNEL: pick a group background, or remove the one an admin set
   private fun onGroupBackgroundClicked(recipient: Recipient) {
