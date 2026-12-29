@@ -3307,6 +3307,24 @@ class ConversationFragment :
       )
     }
 
+    // BACKCHANNEL: side chats (a new group with some members, quoting this message), and back to the original
+    if (singleSelection && net.mikesimone.backchannel.SideChat.canStart(recipient, getSelectedConversationMessage().messageRecord)) {
+      items.add(
+        ActionItem(R.drawable.symbol_group_24, resources.getString(R.string.SideChat__menu)) {
+          net.mikesimone.backchannel.SideChat.start(requireActivity(), getSelectedConversationMessage())
+          finishActionMode()
+        }
+      )
+    }
+    if (singleSelection && net.mikesimone.backchannel.SideChat.canGoToOriginal(getSelectedConversationMessage().messageRecord)) {
+      items.add(
+        ActionItem(R.drawable.symbol_arrow_upright_24, resources.getString(R.string.SideChat__go_to_original)) {
+          net.mikesimone.backchannel.SideChat.goToOriginal(requireActivity(), getSelectedConversationMessage().messageRecord)
+          finishActionMode()
+        }
+      )
+    }
+
     // BACKCHANNEL: reply privately to someone's group message
     if (menuState.shouldShowReplyAction() && net.mikesimone.backchannel.PrivateReply.canReplyPrivately(recipient, getSelectedConversationMessage())) {
       items.add(
@@ -5242,6 +5260,8 @@ class ConversationFragment :
         ReactionAction.TRANSCRIBE -> net.mikesimone.backchannel.VoiceTranscriber.show(requireContext(), conversationMessage.messageRecord) // BACKCHANNEL
         ReactionAction.TRANSLATE -> net.mikesimone.backchannel.MessageTranslator.show(requireContext(), conversationMessage.messageRecord) // BACKCHANNEL
         ReactionAction.READ_ALOUD -> net.mikesimone.backchannel.ReadAloud.speak(requireContext(), conversationMessage) // BACKCHANNEL
+        ReactionAction.START_SIDE_CHAT -> net.mikesimone.backchannel.SideChat.start(requireActivity(), conversationMessage) // BACKCHANNEL
+        ReactionAction.GO_TO_ORIGINAL -> net.mikesimone.backchannel.SideChat.goToOriginal(requireActivity(), conversationMessage.messageRecord) // BACKCHANNEL
         ReactionAction.REMIND_ME -> net.mikesimone.backchannel.MessageReminders.pick(requireContext(), conversationMessage.messageRecord.id, conversationMessage.messageRecord.threadId) // BACKCHANNEL
       }
     }

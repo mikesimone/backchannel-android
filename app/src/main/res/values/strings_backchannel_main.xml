@@ -292,4 +292,18 @@
   <string name="GroupBackground__failed">Couldn\'t change the group background</string>
   <string name="GroupBackground__message_set">New group background (Backchannel)</string>
   <string name="GroupBackground__message_removed">Group background removed (Backchannel)</string>
+  <!-- Side chats: a new group with some of a group's members, starting from one message -->
+  <string name="SideChat__menu">Start side chat</string>
+  <string name="SideChat__go_to_original">Go to original message</string>
+  <string name="SideChat__pick_title">Start a side chat with</string>
+  <string name="SideChat__create">Create</string>
+  <string name="SideChat__pick_at_least_one">Pick at least one person</string>
+  <string name="SideChat__no_members">Nobody else in this group can join a side chat</string>
+  <string name="SideChat__creating">Creating the side chat…</string>
+  <string name="SideChat__failed">Couldn\'t create the side chat</string>
+  <string name="SideChat__name_fallback">%1$s: side chat</string>
+  <string name="SideChat__message_header">Side chat from %1$s</string>
+  <string name="SideChat__attachment">(attachment)</string>
+  <string name="SideChat__not_in_group">You\'re not in the original group</string>
+  <string name="SideChat__original_not_found">Couldn\'t find the original message</string>
 </resources>

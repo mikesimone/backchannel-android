@@ -715,7 +715,7 @@ public final class ConversationListItem extends ConstraintLayout implements Bind
       } else if (extra != null && extra.isPoll()) {
         return emphasisAdded(context, thread.getBody(), Glyph.POLL, defaultTint);
       } else {
-        SpannableStringBuilder sourceBody = new SpannableStringBuilder(thread.getBody());
+        SpannableStringBuilder sourceBody = new SpannableStringBuilder(net.mikesimone.backchannel.SendSilently.stripMarkers(thread.getBody())); // BACKCHANNEL: hide a side chat's origin line
         MessageStyler.style(thread.getDate(), thread.getBodyRanges(), sourceBody);
 
         CharSequence              body      = StringUtil.replace(sourceBody, '\n', " ");

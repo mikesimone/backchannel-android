@@ -59,6 +59,14 @@ object ReactionMenu {
       add(CoreUiR.drawable.symbol_speaker_24, R.string.ReadAloud__menu, ReactionAction.READ_ALOUD)
     }
 
+    // BACKCHANNEL: side chats (a new group with some members, quoting this message), and back to the original
+    if (menuState.shouldShowDetailsAction() && net.mikesimone.backchannel.SideChat.canStart(conversationRecipient, conversationMessage.messageRecord)) {
+      add(R.drawable.symbol_group_24, R.string.SideChat__menu, ReactionAction.START_SIDE_CHAT)
+    }
+    if (net.mikesimone.backchannel.SideChat.canGoToOriginal(conversationMessage.messageRecord)) {
+      add(R.drawable.symbol_arrow_upright_24, R.string.SideChat__go_to_original, ReactionAction.GO_TO_ORIGINAL)
+    }
+
     // BACKCHANNEL: reply privately to someone's group message
     if (menuState.shouldShowReplyAction() && net.mikesimone.backchannel.PrivateReply.canReplyPrivately(conversationRecipient, conversationMessage)) {
       add(CoreUiR.drawable.symbol_person_24, R.string.conversation_selection__menu_reply_privately, ReactionAction.REPLY_PRIVATELY)

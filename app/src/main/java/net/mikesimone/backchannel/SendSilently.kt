@@ -36,7 +36,7 @@ object SendSilently {
   @JvmStatic
   fun isMarked(body: CharSequence?): Boolean = body != null && body.endsWith(MARKER)
 
-  /** The body as shown in the chat: without a trailing send-silently or auto-reply marker. */
+  /** The body as shown in the chat: without a trailing Backchannel marker (and a side chat's origin line). */
   @JvmStatic
   fun stripMarkers(body: String): String {
     return when {
@@ -44,6 +44,7 @@ object SendSilently {
       body.endsWith(AutoReply.MARKER) -> body.dropLast(AutoReply.MARKER.length)
       body.endsWith(GroupBackground.MARKER) -> body.dropLast(GroupBackground.MARKER.length)
       body.endsWith(ChatBackgroundSync.MARKER) -> body.dropLast(ChatBackgroundSync.MARKER.length)
+      body.endsWith(SideChat.MARKER) -> SideChat.strip(body)
       else -> body
     }
   }
