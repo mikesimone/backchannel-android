@@ -11,11 +11,9 @@ Here’s what you get:
 💬 𝗠𝗼𝗿𝗲 𝘄𝗮𝘆𝘀 𝘁𝗼 𝗰𝗵𝗮𝘁
 • Reply privately to a group message and quote the original
 • Forward to as many chats as you want, with your own note and @mentions
-• Forward several messages as one, photos and all
-• Forward several messages as one message, in the order they were sent
+• Forward several messages as one message, photos and all, in the order they were sent
 • Use bold, italics, lists, quotes, and code with a formatting bar. Everyone can see the formatting.
 • Translate messages offline, right on your phone
-• Have any message read aloud in your phone's own voice, handy while driving
 • Send one poll to several chats
 • Double-tap a message to react, reply with stickers, favorite the good ones, and hide whole sticker packs
 • Type :) and get 😃. Pick one default skin tone for your emoji, too.
@@ -27,12 +25,10 @@ Here’s what you get:
 • Set an auto-reply when you’re away
 • Set a “remind me” on any message
 • Have any message read aloud to you, even straight from its notification
+• Voice messages transcribed automatically, right on your phone (the audio never leaves it)
 • Give a group its own chat background (admins), seen by everyone on Backchannel
 • Use it on a tablet as a linked device of your phone, same account on both
 • Chat backgrounds from your Immich server, synced across your Backchannel devices
-• Side chats: spin a new group off any group message
-• Export a chat on your phone, as a web page with photos or as text
-• Jump to a date in a chat, and see one person's messages in a group
 • Star messages to keep them from auto-deleting
 • Keep Note to Self unread until you open it again
 
@@ -40,7 +36,7 @@ Here’s what you get:
 • Auto-save photos and videos to your gallery in the chats you choose
 • Blur photos until you tap them
 • Reply to one specific photo out of a bunch
-• Attach photos straight from your Immich server, and search inside albums or leave albums you pick out of search
+• Attach photos straight from your Immich server
 
 📲 𝗧𝘄𝗼 𝗽𝗵𝗼𝗻𝗲 𝗻𝘂𝗺𝗯𝗲𝗿𝘀, 𝗼𝗻𝗲 𝗽𝗵𝗼𝗻𝗲
 • Run two Signal numbers on the same Android phone with Backchannel 2 (a separate download from GitHub).
