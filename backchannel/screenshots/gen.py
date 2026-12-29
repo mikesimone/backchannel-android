@@ -53,7 +53,7 @@ mono{font-family:'DejaVu Sans Mono',monospace;font-size:28px;background:rgba(0,0
 C = {"D":"#D9534F","M":"#7B5BD6","P":"#E08A1E","J":"#2E9E6A","R":"#3B7DD8","S":"#C2477A","H":"#5A6B7B","K":"#16857A","B":"#8C6D3F"}
 def av(i, cls="av", c=None): return f'<div class="{cls}" style="background:{c or C.get(i[0],"#777")}">{i}</div>'
 def status(): return '<div class="status"><span>9:41</span><span>▂▄▆ 100%</span></div>'
-def chatbar(name, sub, ini, c=None): return f'<div class="bar"><span class="back">←</span>{av(ini,c=c)}<div><div class="t">{name}</div><div class="s">{sub}</div></div></div>'
+def chatbar(name, sub, ini, c=None): return f'<div class="bar"><span class="back">←</span>{av(ini,c=c)}<div><div class="t">{name}</div>{f'<div class="s">{sub}</div>' if sub else ''}</div></div>'
 def inb(who, ini, body, meta="10:02"): return f'<div class="row">{av(ini,"av sav")}<div class="b"><div class="who" style="color:{C.get(ini[0])}">{who}</div>{body}<div class="meta">{meta}</div></div></div>'
 def out(body, meta="10:04 ✓✓"): return f'<div class="row out"><div class="b">{body}<div class="meta">{meta}</div></div></div>'
 def compose(t="Message"): return f'<div class="compose"><span style="font-size:44px;color:#666">＋</span><div class="field" style="color:{"#888" if t=="Message" else "#111"}">{t}</div><div class="send">➤</div></div>'
@@ -76,14 +76,14 @@ body = (status()+chatbar("Saturday Hike crew","14 members","SH","#C2477A")+'<div
   + '<div class="menu" style="left:120px;top:800px"><div>↩ Reply</div><div class="hi">👤 Reply privately</div><div>➦ Forward</div><div>⧉ Copy</div><div>ⓘ Info</div></div>')
 pages["2-reply-privately"] = ("Reply privately","Answer one person from a group, with their message quoted.", body)
 # 3 sticker replies
-body = (status()+chatbar("Mom","Online","M")+'<div class="msgs">'
+body = (status()+chatbar("Mom","","M")+'<div class="msgs">'
   + '<div class="row">'+'<div class="b">Your dad finally fixed the garage door!! Only took him 3 years<div class="meta">9:28</div></div></div>'
   + '<div class="row out"><div style="text-align:right"><div class="b" style="display:inline-block;padding:14px 20px;margin-bottom:6px"><div class="q" style="margin:0"><b>Mom</b>Your dad finally fixed the garage door!!</div></div><br>'+STICKER+'<div style="font-size:21px;color:#888">9:30 ✓✓</div></div></div>'
   + '<div class="row"><div class="b">Ha! That is exactly his face right now<div class="meta">9:31</div></div></div>'
   + '</div>'+compose())
 pages["3-sticker-replies"] = ("Sticker replies","Answer a message with a sticker, quote and all.", body)
 # 4 markdown
-body = (status()+chatbar("Dana Whitfield","Online","D")+'<div class="msgs">'
+body = (status()+chatbar("Dana Whitfield","","D")+'<div class="msgs">'
   + '<div class="row"><div class="b">Did you see the trail is closed past the ridge?<div class="meta">10:01</div></div></div>'
   + out('<b>Yes!</b> We take the <i>lower loop</i> instead. <s>Bring the map</s> Map is in the car.<br><mono>Trailhead lot B</mono>')
   + out('<b><i>Perfect.</i></b> See you at 8','10:05 ✓✓')
@@ -94,7 +94,7 @@ pages["4-markdown"] = ("Type it, it formats","Markdown shortcuts turn into Signa
 # 5 forward to many
 chats = [("Saturday Hike crew","S",1),("Book Club (Nov)","B",1),("Roommates","R",1),("Jordan Lee","J",1),("Kai Nakamura","K",1),("Hannah Ortiz","H",1),("Mom","M",0)]
 picks = "".join(f'<div class="pick">{av(i,"av sav")}<span>{n}</span><div class="chk {"on" if on else ""}">{"✓" if on else ""}</div></div>' for n,i,on in chats)
-body = (status()+chatbar("Kai Nakamura","Online","K")+'<div class="msgs">'+inb("Kai","K","Free concert in the park Saturday, 7pm. Tell everyone!","9:44")+'</div><div class="dim"></div>'
+body = (status()+chatbar("Kai Nakamura","","K")+'<div class="msgs">'+inb("Kai","K","Free concert in the park Saturday, 7pm. Tell everyone!","9:44")+'</div><div class="dim"></div>'
   + '<div class="sheet" style="top:520px"><h2>Forward to 6 chats</h2>'+picks
   + '<div class="field" style="margin-top:22px">Who\'s in? <span class="mention">@Priya</span> <span class="mention">@Marcus</span></div>'
   + '<div style="display:flex;justify-content:flex-end;margin-top:24px"><div class="send">➤</div></div></div>')
