@@ -19,7 +19,7 @@ def status():
 
 
 def chatbar(name, sub, ini, c=None):
-    return f'<div class="bar"><span class="back">←</span>{av(ini, c=c)}<div><div class="t">{name}</div><div class="s">{sub}</div></div></div>'
+    return f'<div class="bar"><span class="back">←</span>{av(ini, c=c)}<div><div class="t">{name}</div>{f'<div class="s">{sub}</div>' if sub else ''}</div></div>'
 
 
 def a(inner, t, fx="up", out=None, style="", cls=""):
@@ -109,7 +109,7 @@ TRANSCRIPT = ("Hey, so about Saturday. The trailhead lot fills up by eight, so l
 scene("Transcripts", "Read that 4-minute voice note",
       "Voice messages are transcribed automatically, on your own phone. Nothing goes to anyone's cloud.",
       "Just open the chat",
-      status() + chatbar("Jordan Lee", "Online", "J") + '<div class="msgs">'
+      status() + chatbar("Jordan Lee", "", "J") + '<div class="msgs">'
       + inb("Jordan", "J", '<div class="vn"><span class="play">▶</span><div class="wave">' + WAVE + '</div><span class="dur">4:12</span></div>'
             + a('<div class="tr"><div class="trl">Transcript · made on this phone</div><span class="typ" data-t0="1.6" data-t1="7.4" data-text="' + html.escape(TRANSCRIPT) + '"></span></div>', 1.2, "fade"), "8:47", t=0.3)
       + a(out("Perfect, see you at 7:15", "8:49 ✓✓"), 9.0)
@@ -149,7 +149,7 @@ scene("Reply privately", "Reply privately, and see the group",
       + press(420, 470, 0.8) + dim(1.4, 4.2)
       + menu(["↩ Reply", "👤 Reply privately", "★ Star", "➦ Forward", "⧉ Copy"], 1, 120, 620, 1.5, 4.2)
       + tap(330, 760, 3.4)
-      + a('<div style="position:absolute;inset:0;background:#fff">' + status() + chatbar("Dana Whitfield", "Online", "D")
+      + a('<div style="position:absolute;inset:0;background:#fff">' + status() + chatbar("Dana Whitfield", "", "D")
           + '<div class="msgs">'
           + a(out('<div class="q"><b>Dana · Saturday Hike crew</b>Is it okay if I bring my cousin?</div>Of course, the more the merrier', "10:07 ✓✓"), 6.8)
           + '</div>' + compose(typ=(4.8, 6.4, "Of course, the more the merrier"), clear=6.8) + '</div>', 4.2, "slide"),
@@ -159,7 +159,7 @@ scene("Reply privately", "Reply privately, and see the group",
 scene("Remind me", "Remind me about this",
       "Long-press any message and pick when. Backchannel nudges you with the message itself.",
       "Long-press &gt; Remind me",
-      status() + chatbar("Hannah Ortiz", "Online", "H") + '<div class="msgs">' + inb("Hannah", "H", "Can you send me the photos from Saturday when you get a chance?", "Sun") + '</div>' + compose()
+      status() + chatbar("Hannah Ortiz", "", "H") + '<div class="msgs">' + inb("Hannah", "H", "Can you send me the photos from Saturday when you get a chance?", "Sun") + '</div>' + compose()
       + press(420, 300, 0.6) + dim(1.2, 4.6) + menu(["↩ Reply", "★ Star", "⏰ Remind me", "➦ Forward"], 2, 140, 430, 1.3, 2.6) + tap(330, 650, 2.3)
       + a('<div class="sheet" style="position:static"><h2>Remind me</h2>' + "".join(f'<div class="pick" style="{"color:#1F7A6D;font-weight:600" if k == 1 else ""}">{s}</div>' for k, s in enumerate(["In 1 hour", "This evening (6:00 PM)", "Tomorrow morning (9:00 AM)", "Pick a date and time"])) + '</div>', 2.6, "slide", out=4.6, style="position:absolute;left:0;right:0;bottom:0")
       + tap(330, 1250, 4.0)
@@ -186,7 +186,7 @@ scene("Starred", "Star what matters. It stays.",
 scene("Markdown", "Type it, it formats",
       "Bold, italic, lists, headings, quotes and code. Everyone sees the formatting, Signal users too.",
       "Type * item, # Title, &gt; quote or ```",
-      status() + chatbar("Dana Whitfield", "Online", "D") + '<div class="msgs">'
+      status() + chatbar("Dana Whitfield", "", "D") + '<div class="msgs">'
       + inb("Dana", "D", "What do we still need for Saturday?", "10:01", t=0.3)
       + out('<div style="font-size:36px;font-weight:700">Packing list</div>• Water<br>• Headlamps<br>• <b>The good snacks</b><div class="q" style="margin-top:10px">Trail closes at 6, so <i>no dawdling</i></div>', "10:03 ✓✓", t=5.6)
       + '</div>' + compose(typ=(1.2, 5.0, "# Packing list\n* Water\n* Headlamps\n* **The good snacks**\n> Trail closes at 6, so _no dawdling_"), clear=5.5)
@@ -198,7 +198,7 @@ picks = "".join(f'<div class="pick">{av(i, "av sav")}<span>{n}</span><div class=
 scene("Forward", "Forward to every chat at once",
       "No limit on how many chats. Add a note and @mention people in it.",
       "Long-press &gt; Forward &gt; pick chats",
-      status() + chatbar("Kai Nakamura", "Online", "K") + '<div class="msgs">' + inb("Kai", "K", "Free concert in the park Saturday, 7pm. Tell everyone!", "9:44") + '</div>'
+      status() + chatbar("Kai Nakamura", "", "K") + '<div class="msgs">' + inb("Kai", "K", "Free concert in the park Saturday, 7pm. Tell everyone!", "9:44") + '</div>'
       + compose() + dim(0.8)
       + a('<div class="sheet" style="position:static"><h2>Forward to <span class="cnt" data-c0="1.6" data-step="0.45" data-max="6">0</span> chats</h2>' + picks
           + '<div class="field" style="margin-top:22px"><span class="typ" data-t0="4.6" data-t1="6.2" data-text="Who\'s in? "></span><span class="a mention" data-in="6.2" data-fx="pop">@Priya</span> <span class="a mention" data-in="6.6" data-fx="pop">@Marcus</span></div>'
@@ -245,7 +245,7 @@ scene("Auto reply", "Auto reply while you're away",
 scene("Send silently", "Send silently",
       "Long-press Send. People on Backchannel get no sound or buzz. Other Signal apps notify as usual.",
       "Long-press Send &gt; Send silently",
-      status() + chatbar("Jordan Lee", "Online", "J") + '<div class="msgs">' + inb("Jordan", "J", "Night shift this week, sleeping days 😴", "Mon")
+      status() + chatbar("Jordan Lee", "", "J") + '<div class="msgs">' + inb("Jordan", "J", "Night shift this week, sleeping days 😴", "Mon")
       + out("Call me when you're up, no rush", "11:40 🔕 ✓✓", t=4.4) + '</div>'
       + compose(typ=(0.4, 1.8, "Call me when you're up, no rush"), clear=4.3) + press(870, 1440, 2.2)
       + a('<div class="menu" style="position:static;width:420px"><div class="hi">🔕 Send silently</div><div>🕘 Schedule message</div></div>', 2.7, "pop", out=4.2, style="position:absolute;right:30px;top:1220px")
@@ -255,7 +255,7 @@ scene("Send silently", "Send silently",
 scene("Stickers & reactions", "Reply with a sticker. Double-tap to react.",
       "Answer a message with a sticker, quote and all. Double-tap any message to react with your favorite emoji.",
       "Swipe to reply &gt; sticker · Double-tap a message",
-      status() + chatbar("Jordan Lee", "Online", "J") + '<div class="msgs">'
+      status() + chatbar("Jordan Lee", "", "J") + '<div class="msgs">'
       + inb("Jordan", "J", "Got the tickets!! Front row", "9:12", t=0.3)
       + a('<div class="row"><div style="width:56px"></div><div class="react" style="margin-left:20px;font-size:34px">❤️ 1</div></div>', 1.6, "pop", style="margin-top:-30px")
       + a('<div class="row out"><div class="b"><div class="q"><b>Jordan</b>Got the tickets!! Front row</div>' + stk(STICKER, 200) + '<div class="meta">9:13 ✓✓</div></div></div>', 6.6, "pop")
@@ -271,7 +271,7 @@ scene("Stickers & reactions", "Reply with a sticker. Double-tap to react.",
 scene("Translate", "Translate, offline",
       "Long-press a message and tap Translate. It uses your phone's own offline translator; nothing leaves the phone.",
       "Long-press &gt; Translate",
-      status() + chatbar("Lucía", "Online", "L", "#B5532E") + '<div class="msgs">' + inb("Lucía", "L", "¿Quedamos el sábado para cenar? Conozco un sitio genial cerca del puerto.", "8:20")
+      status() + chatbar("Lucía", "", "L", "#B5532E") + '<div class="msgs">' + inb("Lucía", "L", "¿Quedamos el sábado para cenar? Conozco un sitio genial cerca del puerto.", "8:20")
       + a('<div class="row"><div style="width:56px"></div><div class="b" style="background:#E3F2EF;margin-left:14px"><div class="who" style="color:#1F7A6D">Translated from Spanish · on this phone</div>Shall we meet on Saturday for dinner? I know a great place near the harbor.</div></div>', 3.8, "up")
       + '</div>' + compose() + press(420, 330, 0.6) + dim(1.2, 3.2) + menu(["↩ Reply", "🌐 Translate", "★ Star", "⧉ Copy"], 1, 140, 480, 1.3, 3.2) + tap(330, 600, 2.8))
 
@@ -324,7 +324,7 @@ scene("Chat lock", "Lock any chat",
       settings("Dana Whitfield", [srow("Contact photo"), srow("Link to phone contact"), srow("Blur photos and videos", "", "Default"), srow("Save photos and videos to gallery", "", "Default"), srow("Lock this chat", "Ask for your fingerprint to open it", on=2.0)])
       + tap(830, 870, 1.6)
       + a('<div style="position:absolute;inset:0;background:#10302B;color:#fff;text-align:center;padding-top:520px"><div style="font-size:120px">🔒</div><div style="font-size:40px;margin-top:20px">Dana Whitfield is locked</div><div style="font-size:120px;margin-top:120px" class="fp">☝</div><div style="font-size:30px;opacity:.8">Touch the sensor</div></div>', 3.6, "fade", out=6.2)
-      + a('<div style="position:absolute;inset:0;background:#fff">' + status() + chatbar("Dana Whitfield", "Online", "D") + '<div class="msgs">' + inb("Dana", "D", "Gate code is 4471#", "Oct 12") + '</div>' + compose() + '</div>', 6.2, "fade"))
+      + a('<div style="position:absolute;inset:0;background:#fff">' + status() + chatbar("Dana Whitfield", "", "D") + '<div class="msgs">' + inb("Dana", "D", "Gate code is 4471#", "Oct 12") + '</div>' + compose() + '</div>', 6.2, "fade"))
 
 # 18 Hide group join/leave noise
 gnoise = [("Taylor joined the group", True), ("Marcus", "Trailhead at 8? Parking fills up fast"), ("Sam left the group", True),
