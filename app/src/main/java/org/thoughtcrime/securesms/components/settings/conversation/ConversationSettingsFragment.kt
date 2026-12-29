@@ -148,6 +148,9 @@ class ConversationSettingsFragment : ComposeFragment() {
   private lateinit var pickPhotoLauncher: ActivityResultLauncher<PickVisualMediaRequest> // BACKCHANNEL: custom contact photo
   private lateinit var pickBackgroundLauncher: ActivityResultLauncher<PickVisualMediaRequest> // BACKCHANNEL: group background
   private lateinit var pickBackgroundImmichLauncher: ActivityResultLauncher<Unit> // BACKCHANNEL: group background from Immich
+  private lateinit var exportZipLauncher: ActivityResultLauncher<String> // BACKCHANNEL: export chat as HTML (zip)
+  private lateinit var exportTextLauncher: ActivityResultLauncher<String> // BACKCHANNEL: export chat as plain text
+  private var exportRecipientId: RecipientId? = null // BACKCHANNEL: the chat being exported while the save picker is open
 
   /** BACKCHANNEL: Backchannel's rows read their values from its own stores, so bump this to redraw them after a change. */
   private val backchannelRefresh = mutableIntStateOf(0)
@@ -176,6 +179,12 @@ class ConversationSettingsFragment : ComposeFragment() {
       val recipient = backgroundRecipient()
       val uri = uris.firstOrNull()
       if (uri != null && recipient != null) net.mikesimone.backchannel.GroupBackground.send(requireContext(), recipient, uri)
+    }
+    exportZipLauncher = registerForActivityResult(ActivityResultContracts.CreateDocument(net.mikesimone.backchannel.ChatExport.Format.HTML_ZIP.mimeType)) { uri -> // BACKCHANNEL
+      onExportTargetPicked(net.mikesimone.backchannel.ChatExport.Format.HTML_ZIP, uri)
+    }
+    exportTextLauncher = registerForActivityResult(ActivityResultContracts.CreateDocument(net.mikesimone.backchannel.ChatExport.Format.TEXT.mimeType)) { uri -> // BACKCHANNEL
+      onExportTargetPicked(net.mikesimone.backchannel.ChatExport.Format.TEXT, uri)
     }
   }
 
@@ -327,7 +336,21 @@ class ConversationSettingsFragment : ComposeFragment() {
 
   // BACKCHANNEL: per-chat Backchannel settings. Goes after sounds & notifications.
   private fun LazyListScope.backchannelChatItems(recipient: Recipient) {
-    if (recipient == Recipient.UNKNOWN || recipient.isReleaseNotes || recipient.isSelf) {
+    if (recipient == Recipient.UNKNOWN || recipient.isReleaseNotes) {
+      return
+    }
+
+    // BACKCHANNEL: save this chat as a readable file (HTML with photos, or plain text), on the phone only
+    item {
+      Rows.TextRow(
+        text = stringResource(R.string.ChatExport__title),
+        label = stringResource(R.string.ChatExport__summary),
+        icon = painterResource(CoreUiR.drawable.symbol_share_android_24),
+        onClick = { onExportChatClicked(recipient.id) }
+      )
+    }
+
+    if (recipient.isSelf) {
       return
     }
 
@@ -517,6 +540,32 @@ class ConversationSettingsFragment : ComposeFragment() {
   // background was never sent because this was null for every group).
   private fun backgroundRecipient(): Recipient? =
     args.recipientId?.let { Recipient.resolved(it) } ?: args.groupId?.let { Recipient.externalGroupExact(it) }
+
+  // BACKCHANNEL: export chat - pick HTML or text, then where to save it
+  private fun onExportChatClicked(recipientId: RecipientId) {
+    net.mikesimone.backchannel.ChatExport.chooseFormat(requireContext()) { format ->
+      val context = requireContext().applicationContext
+      SignalExecutors.BOUNDED.execute {
+        val name = net.mikesimone.backchannel.ChatExport.defaultFileName(context, Recipient.resolved(recipientId), format)
+        ThreadUtil.runOnMain {
+          if (!isAdded) return@runOnMain
+          exportRecipientId = recipientId
+          val launcher = if (format == net.mikesimone.backchannel.ChatExport.Format.HTML_ZIP) exportZipLauncher else exportTextLauncher
+          try {
+            launcher.launch(name)
+          } catch (e: android.content.ActivityNotFoundException) {
+            Toast.makeText(context, R.string.ChatExport__failed, Toast.LENGTH_LONG).show()
+          }
+        }
+      }
+    }
+  }
+
+  private fun onExportTargetPicked(format: net.mikesimone.backchannel.ChatExport.Format, uri: Uri?) {
+    val recipientId = exportRecipientId ?: args.recipientId ?: return
+    exportRecipientId = null
+    if (uri != null) net.mikesimone.backchannel.ChatExport.export(requireContext(), recipientId, format, uri)
+  }
 
   // BACKCHANNEL: pick a group background, or remove the one an admin set
   private fun onGroupBackgroundClicked(recipient: Recipient) {

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BACKCHANNEL: Export chat. English only. -->
+<resources>
+  <string name="ChatExport__title">Export chat</string>
+  <string name="ChatExport__summary">Save this chat as a file on your phone. Nothing is sent anywhere.</string>
+  <string name="ChatExport__html">HTML with photos (zip)</string>
+  <string name="ChatExport__text">Plain text</string>
+  <string name="ChatExport__exporting">Exporting chat…</string>
+  <string name="ChatExport__done">Chat exported</string>
+  <string name="ChatExport__failed">Couldn\'t export the chat</string>
+  <string name="ChatExport__you">You</string>
+  <string name="ChatExport__exported_on">Exported %1$s</string>
+  <string name="ChatExport__deleted">(deleted)</string>
+  <string name="ChatExport__view_once">(view-once media)</string>
+  <string name="ChatExport__attachment">(attachment)</string>
+  <string name="ChatExport__attached">[Attachment: %1$s]</string>
+  <string name="ChatExport__not_on_phone">%1$s (not downloaded)</string>
+  <string name="ChatExport__reactions">Reactions: %1$s</string>
+</resources>
