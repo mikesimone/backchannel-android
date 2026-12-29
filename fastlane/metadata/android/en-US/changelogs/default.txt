@@ -1,1 +1,1 @@
-New: group settings show the group link, labels, requests and permissions above the member list. Invite to Backchannel now sends the Google Play link. Fixed: a group background you pick as admin now shows on your own phone, and backgrounds set on Web or a tablet before you updated are applied.
+New: Immich search can look inside an album, leave albums you pick out of search, put photos matching every word first, and search by context, description, text in the picture or file name. Fixed: a group background you set from your phone is sent to the group and shows on Web too.

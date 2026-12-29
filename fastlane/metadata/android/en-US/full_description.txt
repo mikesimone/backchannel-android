@@ -37,7 +37,7 @@ Here’s what you get:
 • Auto-save photos and videos to your gallery in the chats you choose
 • Blur photos until you tap them
 • Reply to one specific photo out of a bunch
-• Attach photos straight from your Immich server
+• Attach photos straight from your Immich server, and search inside albums or leave albums you pick out of search
 
 📲 𝗧𝘄𝗼 𝗽𝗵𝗼𝗻𝗲 𝗻𝘂𝗺𝗯𝗲𝗿𝘀, 𝗼𝗻𝗲 𝗽𝗵𝗼𝗻𝗲
 • Run two Signal numbers on the same Android phone with Backchannel 2 (a separate download from GitHub).
