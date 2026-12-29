@@ -17,12 +17,21 @@ data class MultiselectForwardBottomBarState @RememberInComposition constructor(
   val isSendButtonEnabled: Boolean = true,
   val isSendButtonVisible: Boolean = false,
   val isAddMessageVisible: Boolean = false,
-  // BACKCHANNEL: photos and videos being forwarded, when there are two or more, so some can be left out
+  // BACKCHANNEL: photos, videos and files being forwarded, so some can be left out
   val forwardMedia: List<Media> = emptyList(),
   // BACKCHANNEL: "Send as one message" is offered when two or more forwarded messages can be joined
   val combineAvailable: Boolean = false,
-  val combine: Boolean = false
+  val combine: Boolean = false,
+  // BACKCHANNEL: forwarding works like sharing: the forwarded text is in the box to edit, and "@" offers group members
+  val messageVersion: Int = 0,
+  val messageMentions: List<IntRange> = emptyList(),
+  val mentionCandidates: List<MentionCandidate> = emptyList(),
+  val canRemoveMedia: Boolean = false,
+  val hasContent: Boolean = true
 ) {
+  // BACKCHANNEL: someone in one of the chosen groups, by the name a mention of them shows
+  data class MentionCandidate(val recipient: Recipient, val name: String)
+
   sealed interface SelectedContact {
 
     val key: String

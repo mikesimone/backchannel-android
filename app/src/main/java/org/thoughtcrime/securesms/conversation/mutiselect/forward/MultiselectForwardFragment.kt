@@ -205,6 +205,9 @@ class MultiselectForwardFragment :
             }
           )
 
+          // BACKCHANNEL: "@" in the message box offers the members of every chosen group
+          viewModel.setMentionDestinations(contactSelection.map { it.requireRecipientSearchKey() }.filterNot { it.isStory }.map { it.recipientId })
+
           viewModel.setAddMessageVisible(!args.forceDisableAddMessage && contactSelection.any { key -> !key.requireRecipientSearchKey().isStory } && args.multiShareArgs.isNotEmpty())
 
           val showBottomBar = contactSelection.isNotEmpty()
@@ -342,6 +345,7 @@ class MultiselectForwardFragment :
       is MultiselectForwardBottomBarEvent.AddMessageUpdate -> viewModel.setMessage(event.message)
       is MultiselectForwardBottomBarEvent.RemoveMedia -> viewModel.removeMedia(event.media) // BACKCHANNEL: drop an item from what's forwarded
       is MultiselectForwardBottomBarEvent.SetCombine -> viewModel.setCombine(event.combine) // BACKCHANNEL: send as one message
+      is MultiselectForwardBottomBarEvent.InsertMention -> viewModel.insertMention(event.recipientId, event.name, event.start, event.end) // BACKCHANNEL: "@" picker
       MultiselectForwardBottomBarEvent.SendClick -> onSend()
     }
   }
@@ -401,10 +405,8 @@ class MultiselectForwardFragment :
   }
 
   private fun getMessageCount(): Int {
-    // BACKCHANNEL: typed words ride on a forwarded photo as its caption, so they're no extra message then
-    val sending = viewModel.argsToSend()
-    val separate = viewModel.bottomBarState.value.message.isNotEmpty() && net.mikesimone.backchannel.ForwardCaption.target(sending) < 0
-    return sending.size + if (separate) 1 else 0
+    // BACKCHANNEL: edited text, files left out and words riding on a photo as its caption change the count
+    return viewModel.messageCount()
   }
 
   private fun handleMessageExpired() {

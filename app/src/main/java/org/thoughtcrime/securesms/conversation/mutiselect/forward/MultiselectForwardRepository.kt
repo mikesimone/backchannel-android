@@ -1,12 +1,18 @@
 package org.thoughtcrime.securesms.conversation.mutiselect.forward
 
+import androidx.annotation.WorkerThread
 import io.reactivex.rxjava3.core.Single
+import net.mikesimone.backchannel.ForwardCaption
+import net.mikesimone.backchannel.ForwardEdit
+import net.mikesimone.backchannel.ForwardMentions
 import io.reactivex.rxjava3.schedulers.Schedulers
 import org.signal.core.models.recipients.RecipientId
 import org.signal.core.util.concurrent.SignalExecutors
 import org.signal.network.util.Preconditions
 import org.thoughtcrime.securesms.contacts.paged.ContactSearchKey
+import org.thoughtcrime.securesms.database.GroupTable
 import org.thoughtcrime.securesms.database.SignalDatabase
+import org.thoughtcrime.securesms.database.model.Mention
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.sharing.MultiShareArgs
@@ -54,9 +60,26 @@ object MultiselectForwardRepository {
     }
   }
 
+  // BACKCHANNEL: everyone in the chosen groups (not you), for the "@" list in the forward sheet
+  @WorkerThread
+  fun mentionCandidates(recipientIds: List<RecipientId>): List<MultiselectForwardBottomBarState.MentionCandidate> {
+    val context = AppDependencies.application
+    return recipientIds
+      .map { Recipient.resolved(it) }
+      .filter { it.isPushV2Group && it.isActiveGroup }
+      .flatMap { SignalDatabase.groups.getGroupMemberIds(it.requireGroupId(), GroupTable.MemberSet.FULL_MEMBERS_EXCLUDING_SELF) }
+      .distinct()
+      .map { Recipient.resolved(it) }
+      .filterNot { it.isSelf || it.isBlocked }
+      .map { MultiselectForwardBottomBarState.MentionCandidate(it, it.getMentionDisplayName(context)) }
+      .filter { it.name.isNotBlank() }
+      .sortedBy { it.name.lowercase() }
+  }
+
   fun send(
     additionalMessage: String,
-    multiShareArgs: List<MultiShareArgs>,
+    additionalMentions: List<Mention>,
+    items: List<ForwardEdit.Item>,
     shareContacts: Set<ContactSearchKey>,
     resultHandlers: MultiselectForwardResultHandlers
   ) {
@@ -66,43 +89,68 @@ object MultiselectForwardRepository {
         .filter { it is ContactSearchKey.RecipientSearchKey }
         .toSet()
 
-      val mappedArgs: MutableList<MultiShareArgs> = multiShareArgs.map { it.buildUpon(filteredContacts).build() }.sortedBy { it.timestamp }.toMutableList()
+      // BACKCHANNEL: "@Name" typed (not picked) in the box becomes a mention of a member of a chosen group
+      val chatIds = filteredContacts
+        .map { it as ContactSearchKey.RecipientSearchKey }
+        .filterNot { it.isStory }
+        .map { it.recipientId }
+
+      val mappedItems: MutableList<ForwardEdit.Item> = items
+        .map { it.copy(args = it.args.buildUpon(filteredContacts).build()) }
+        .sortedBy { it.args.timestamp }
+        .map { item ->
+          val text = item.args.draftText
+          if (!item.editable || text.isNullOrEmpty()) {
+            item
+          } else {
+            val extra = ForwardMentions.extraTyped(item.args.mentions, ForwardMentions.find(AppDependencies.application, text, chatIds))
+            if (extra.isEmpty()) {
+              item
+            } else {
+              item.copy(
+                args = item.args.buildUpon().withMentions((item.args.mentions + extra).sortedBy { it.start }).build(),
+                added = item.added + extra
+              )
+            }
+          }
+        }
+        .toMutableList()
 
       // BACKCHANNEL: typed words go on the forwarded photo or video as its caption, not as a separate message
       var separateMessage = additionalMessage
+      val wordMentions: List<Mention> = if (additionalMessage.isNotEmpty()) {
+        ForwardMentions.mergeTyped(additionalMentions, ForwardMentions.find(AppDependencies.application, additionalMessage, chatIds))
+      } else {
+        emptyList()
+      }
       if (additionalMessage.isNotEmpty()) {
-        val captionIndex = net.mikesimone.backchannel.ForwardCaption.target(mappedArgs)
+        val captionIndex = ForwardCaption.target(mappedItems.map { it.args })
         if (captionIndex >= 0) {
-          val wordMentions = net.mikesimone.backchannel.ForwardMentions.find(
-            AppDependencies.application,
-            additionalMessage,
-            filteredContacts.map { (it as ContactSearchKey.RecipientSearchKey).recipientId }
+          val item = mappedItems[captionIndex]
+          mappedItems[captionIndex] = item.copy(
+            args = ForwardCaption.withWords(item.args, additionalMessage, wordMentions),
+            added = item.added + wordMentions
           )
-          mappedArgs[captionIndex] = net.mikesimone.backchannel.ForwardCaption.withWords(mappedArgs[captionIndex], additionalMessage, wordMentions)
           separateMessage = ""
         }
       }
 
-      val results = mappedArgs.map { MultiShareSender.sendSync(it) }
+      // BACKCHANNEL: each chat gets the mentions of its own members; their names are left out elsewhere
+      val results = mappedItems
+        .flatMap { ForwardEdit.forDestinations(it.args, it.added) }
+        .map { MultiShareSender.sendSync(it) }
 
       if (separateMessage.isNotEmpty()) {
         val additionalContacts = filteredContacts.filterNot { it is ContactSearchKey.RecipientSearchKey && it.isStory }.toSet()
         val additional = MultiShareArgs.Builder(additionalContacts)
           .withDraftText(additionalMessage)
-          // BACKCHANNEL: "@Name" becomes a mention in groups that person is in
-          .withMentions(
-            net.mikesimone.backchannel.ForwardMentions.find(
-              AppDependencies.application,
-              additionalMessage,
-              additionalContacts.map { (it as ContactSearchKey.RecipientSearchKey).recipientId }
-            )
-          )
+          .withMentions(wordMentions)
           .build()
 
         if (additional.contactSearchKeys.isNotEmpty()) {
-          val additionalResult: MultiShareSender.MultiShareSendResultCollection = MultiShareSender.sendSync(additional)
+          val additionalResults = ForwardEdit.forDestinations(additional, wordMentions).map { MultiShareSender.sendSync(it) }
 
-          handleResults(results + additionalResult, resultHandlers)
+          handleResults(results + additionalResults, resultHandlers)
         } else {
           handleResults(results, resultHandlers)
         }

@@ -29,16 +29,13 @@ object ForwardCombine {
   @JvmStatic
   fun isAvailable(args: List<MultiShareArgs>): Boolean = args.count { canJoin(it) } >= 2
 
-  /** [args] (already in sent order) with every joinable message folded into one, placed where the first one was. */
+  /** The text of every joinable message in [args] (already in sent order), joined as "Send as one message" joins it. */
   @JvmStatic
-  fun combine(args: List<MultiShareArgs>): List<MultiShareArgs> {
-    val joinable = args.filter { canJoin(it) }
-    if (joinable.size < 2) return args
-
+  fun joinedText(args: List<MultiShareArgs>): ForwardEdit.Text {
     val text = StringBuilder()
     val mentions = mutableListOf<Mention>()
     val ranges = mutableListOf<BodyRangeList.BodyRange>()
-    for (arg in joinable) {
+    for (arg in args.filter { canJoin(it) }) {
       val body = arg.draftText
       if (body.isNullOrEmpty()) continue
       if (text.isNotEmpty()) text.append(SEPARATOR)
@@ -47,6 +44,23 @@ object ForwardCombine {
       arg.mentions.mapTo(mentions) { Mention(it.recipientId, it.start + shift, it.length) }
       arg.bodyRanges?.ranges?.mapTo(ranges) { it.copy(start = it.start + shift) }
     }
+    return ForwardEdit.Text(text = text.toString(), original = mentions, ranges = ranges)
+  }
+
+  /** [args] (already in sent order) with every joinable message folded into one, placed where the first one was. */
+  @JvmStatic
+  fun combine(args: List<MultiShareArgs>): List<MultiShareArgs> = combineIndexed(args, null).first
+
+  /**
+   * Like [combine], with [text] (edited in the forward sheet) as the joined message's text when given.
+   * Also returns the index of the message that carries the text, or -1 when nothing was joined.
+   */
+  @JvmStatic
+  fun combineIndexed(args: List<MultiShareArgs>, text: ForwardEdit.Text?): Pair<List<MultiShareArgs>, Int> {
+    val joinable = args.filter { canJoin(it) }
+    if (joinable.size < 2) return args to -1
+
+    val joined = text ?: joinedText(joinable)
 
     val media = joinable.flatMap { it.media }
     val chunks = if (media.isEmpty()) listOf(emptyList()) else media.chunked(MAX_ATTACHMENTS)
@@ -56,9 +70,9 @@ object ForwardCombine {
         .asBorderless(part.size == 1 && joinable.first().isBorderless)
         .withLinkPreview(null)
       if (i == 0) {
-        builder.withDraftText(text.toString().ifEmpty { null })
-          .withMentions(mentions)
-          .withBodyRanges(if (ranges.isEmpty()) null else BodyRangeList(ranges = ranges))
+        builder.withDraftText(joined.text.ifEmpty { null })
+          .withMentions(if (joined.text.isEmpty()) emptyList() else joined.mentions)
+          .withBodyRanges(if (joined.text.isEmpty()) null else joined.bodyRanges)
       } else {
         builder.withDraftText(null).withMentions(emptyList()).withBodyRanges(null)
       }
@@ -67,10 +81,14 @@ object ForwardCombine {
 
     val firstIndex = args.indexOf(joinable.first())
     val result = mutableListOf<MultiShareArgs>()
+    var textIndex = -1
     args.forEachIndexed { index, arg ->
-      if (index == firstIndex) result += combined
+      if (index == firstIndex) {
+        textIndex = result.size
+        result += combined
+      }
       if (!canJoin(arg)) result += arg
     }
-    return result
+    return result to textIndex
   }
 }

@@ -14,6 +14,9 @@ sealed interface MultiselectForwardBottomBarEvent {
   // BACKCHANNEL: leave one photo or video out of the forward
   data class RemoveMedia(val media: Media) : MultiselectForwardBottomBarEvent
 
+  // BACKCHANNEL: "@" in the message box: [start, end) becomes a mention of [recipientId]
+  data class InsertMention(val recipientId: org.signal.core.models.recipients.RecipientId, val name: String, val start: Int, val end: Int) : MultiselectForwardBottomBarEvent
+
   // BACKCHANNEL: send the forwarded messages as one message
   data class SetCombine(val combine: Boolean) : MultiselectForwardBottomBarEvent
 }

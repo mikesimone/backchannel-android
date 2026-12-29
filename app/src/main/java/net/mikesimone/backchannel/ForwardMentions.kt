@@ -10,8 +10,9 @@ import org.signal.core.models.recipients.RecipientId
  * @mentions in a forward's message (Backchannel P8). Type "@Name" in the
  * forward sheet's message; each "@Name" that matches a member of one of
  * the chosen groups becomes a mention. Mentions are only kept for groups
- * the person is in, so every other chat gets plain "@Name" text, the same
- * rule as Backchannel's web page.
+ * the person is in. Share sends every other chat plain "@Name" text, the
+ * same rule as Backchannel's web page; Forward leaves the name out there
+ * (see [ForwardEdit]).
  */
 object ForwardMentions {
 
@@ -68,10 +69,15 @@ object ForwardMentions {
   @JvmStatic
   fun mergeTyped(existing: List<Mention>, found: List<Mention>): List<Mention> {
     if (found.isEmpty()) return existing
-    val extra = found.filter { f ->
+    return (existing + extraTyped(existing, found)).sortedBy { it.start }
+  }
+
+  /** The [found] mentions that don't overlap one already in [existing]. */
+  @JvmStatic
+  fun extraTyped(existing: List<Mention>, found: List<Mention>): List<Mention> {
+    return found.filter { f ->
       existing.none { e -> f.start < e.start + e.length && e.start < f.start + f.length }
     }
-    return (existing + extra).sortedBy { it.start }
   }
 
   /**
