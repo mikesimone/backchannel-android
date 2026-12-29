@@ -138,7 +138,7 @@ after that version is live. Its push trigger stays off.
 ## Still to do
 
 - **After production is live (not before; Mike 2026-11-23):** the store listing gets the feature video
-  https://youtu.be/3hVrkXUxZZU (already in `fastlane/metadata/android/en-US/video.txt`). Run the
+  https://youtu.be/TB6P0Z26lT4 (2026-12-29 tour; was https://youtu.be/3hVrkXUxZZU) (in `fastlane/metadata/android/en-US/video.txt`). Run the
   `Play listing` workflow by hand once, then restore its push trigger (paused 2026-11-23 so listing
   edits stop joining the production review).
 - Phone screenshots: real captures only (Mike 2026-10-15 16:29 PT, no drawn mockups). Add group-feature shots (reply privately, forward, sticker replies) from a tester group; files in
