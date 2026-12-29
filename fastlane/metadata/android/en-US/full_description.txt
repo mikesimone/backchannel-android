@@ -30,6 +30,9 @@ Here’s what you get:
 • Give a group its own chat background (admins), seen by everyone on Backchannel
 • Use it on a tablet as a linked device of your phone, same account on both
 • Chat backgrounds from your Immich server, synced across your Backchannel devices
+• Side chats: spin a new group off any group message
+• Export a chat on your phone, as a web page with photos or as text
+• Jump to a date in a chat, and see one person's messages in a group
 • Star messages to keep them from auto-deleting
 • Keep Note to Self unread until you open it again
 

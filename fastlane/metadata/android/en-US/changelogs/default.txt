@@ -1,1 +1,1 @@
-New: Immich search can look inside an album, leave albums you pick out of search, put photos matching every word first, and search by context, description, text in the picture or file name. Fixed: a group background you set from your phone is sent to the group and shows on Web too.
+New: side chats from a group message, export a chat (web page with photos, or text), jump to date, and see one person's messages in a group. Immich search inside albums and leaving albums out. Fixed: a group background set from your phone now reaches the group and Web.
