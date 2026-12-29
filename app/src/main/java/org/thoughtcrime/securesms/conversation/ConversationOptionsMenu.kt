@@ -131,6 +131,7 @@ internal object ConversationOptionsMenu {
       }
 
       menuInflater.inflate(R.menu.conversation, menu)
+      net.mikesimone.backchannel.ChatFilter.addMenuItems(menu, recipient) // BACKCHANNEL: jump to date, messages from…
 
       if (!recipient.isGroup && !isPushAvailable && !recipient.isReleaseNotes) {
         menuInflater.inflate(R.menu.conversation_insecure, menu)
@@ -230,6 +231,7 @@ internal object ConversationOptionsMenu {
         R.id.menu_conversation_settings -> callback.handleConversationSettings()
         R.id.menu_expiring_messages_off, R.id.menu_expiring_messages -> callback.handleSelectMessageExpiration()
         R.id.menu_export -> callback.handleExportChat()
+        R.id.backchannel_menu_jump_to_date, R.id.backchannel_menu_messages_from -> callback.handleBackchannelChatFilter(menuItem.itemId) // BACKCHANNEL
         R.id.menu_create_bubble -> callback.handleCreateBubble()
         androidx.appcompat.R.id.home -> callback.handleGoHome()
         R.id.menu_block -> callback.handleBlock()
@@ -292,6 +294,7 @@ internal object ConversationOptionsMenu {
     fun handleViewMedia()
     fun handleAddShortcut()
     fun handleSearch()
+    fun handleBackchannelChatFilter(itemId: Int) // BACKCHANNEL: in-chat filter (net.mikesimone.backchannel.ChatFilter)
     fun handleAddToContacts()
     fun handleManageGroup()
     fun handleLeavePushGroup()

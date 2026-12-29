@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Backchannel: in-chat filter (jump to date, messages from one person). Mike 2026-12-29. -->
+<resources>
+  <item name="backchannel_menu_jump_to_date" type="id" />
+  <item name="backchannel_menu_messages_from" type="id" />
+
+  <string name="ChatFilter__jump_to_date">Jump to date</string>
+  <string name="ChatFilter__messages_from">Messages from…</string>
+  <string name="ChatFilter__pick_person">Messages from</string>
+  <string name="ChatFilter__you">You</string>
+  <string name="ChatFilter__messages_by">Messages from %1$s</string>
+  <string name="ChatFilter__filter_hint">Only messages containing…</string>
+  <string name="ChatFilter__nobody">Nobody has sent a message in this chat yet</string>
+  <string name="ChatFilter__none">No messages</string>
+  <string name="ChatFilter__none_matching">No messages match</string>
+  <string name="ChatFilter__close">Close</string>
+  <string name="ChatFilter__not_found">That message isn\'t in the chat any more</string>
+  <string name="ChatFilter__photo">Photo</string>
+  <string name="ChatFilter__video">Video</string>
+  <string name="ChatFilter__gif">GIF</string>
+  <string name="ChatFilter__voice">Voice message</string>
+  <string name="ChatFilter__audio">Audio</string>
+  <string name="ChatFilter__file">File</string>
+  <string name="ChatFilter__sticker">Sticker</string>
+  <string name="ChatFilter__view_once">View-once media</string>
+  <string name="ChatFilter__poll">Poll</string>
+  <string name="ChatFilter__attachments">%1$d attachments</string>
+  <string name="ChatFilter__showing_newest">Showing the newest %1$d</string>
+</resources>

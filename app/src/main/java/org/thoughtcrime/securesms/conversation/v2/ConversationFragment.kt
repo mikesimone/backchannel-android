@@ -5094,6 +5094,23 @@ class ConversationFragment :
       searchViewModel.onSearchOpened()
     }
 
+    // BACKCHANNEL: in-chat filter. Jump to date reuses the search bar's calendar; "Messages from…" jumps in place.
+    override fun handleBackchannelChatFilter(itemId: Int) {
+      if (itemId == R.id.backchannel_menu_jump_to_date) {
+        SearchEventListener().onDatePickerSelected()
+      } else if (itemId == R.id.backchannel_menu_messages_from) {
+        net.mikesimone.backchannel.ChatFilter.showMessagesFrom(requireActivity(), args.threadId) { messageId ->
+          disposables += viewModel.moveToMessage(messageId).subscribeBy { position ->
+            if (position >= 0) {
+              moveToPosition(position)
+            } else {
+              Toast.makeText(requireContext(), R.string.ChatFilter__not_found, Toast.LENGTH_SHORT).show()
+            }
+          }
+        }
+      }
+    }
+
     override fun handleAddToContacts() {
       val recipient = viewModel.recipientSnapshot?.takeIf { it.isIndividual } ?: return
 
@@ -6031,7 +6048,7 @@ class ConversationFragment :
               .observeOn(AndroidSchedulers.mainThread())
               .subscribeBy { position ->
                 moveToPosition(position - 1)
-                closeChatSearch()
+                if (isSearchRequested) closeChatSearch() // BACKCHANNEL: also opened from the menu, without search
               }
           }
         }
