@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 (async () => {
   const fps = 30, out = process.argv[2], limit = parseFloat(process.argv[3] || '0');
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+  const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {}); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
   await p.goto('file://' + process.cwd() + '/video.html'); await p.waitForTimeout(800);
   const total = limit || await p.evaluate(() => TOTAL);
   const n = Math.round(total * fps);

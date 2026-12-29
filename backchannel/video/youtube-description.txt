@@ -1,0 +1,25 @@
+Backchannel is a friendlier Signal app: same Signal network, same end-to-end encryption, plus the features people keep asking Signal for. Free on Google Play, no ads, no tracking. On Android phones and tablets, and on the web (self-hosted: github.com/mikesimone/backchannel).
+
+Chapters
+0:00 Intro
+0:06 Read that 4-minute voice note
+0:17 Backchannel on your tablet too
+0:27 Reply privately, and see the group
+0:37 Remind me about this
+0:46 Star what matters. It stays.
+0:56 Type it, it formats
+1:05 Forward to every chat at once
+1:14 One poll, many chats
+1:23 Muted, but not deaf
+1:30 Auto reply while you're away
+1:38 Send silently
+1:47 Reply with a sticker. Double-tap to react.
+1:56 Translate, offline
+2:05 Blur photos until you tap, or save them
+2:14 Your own photo server, built in
+2:24 Your own photo for anyone
+2:32 Lock any chat
+2:41 Hide the joined/left noise
+2:49 Get Backchannel
+
+Screens shown are illustrations of the app. Names and conversations are made up.
