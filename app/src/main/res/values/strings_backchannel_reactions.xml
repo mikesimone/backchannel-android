@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Reaction notifications per chat (Backchannel) -->
+  <string name="ReactionNotifications__title">Reaction notifications</string>
+  <string name="ReactionNotifications__default_on">Default (on)</string>
+  <string name="ReactionNotifications__default_off">Default (off)</string>
+  <string name="ReactionNotifications__on">On</string>
+  <string name="ReactionNotifications__off">Off: no sound or notification for reactions, messages still notify</string>
+</resources>

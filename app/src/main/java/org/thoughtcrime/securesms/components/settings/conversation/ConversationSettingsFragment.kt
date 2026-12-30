@@ -409,6 +409,17 @@ class ConversationSettingsFragment : ComposeFragment() {
       )
     }
 
+    // BACKCHANNEL: reaction notifications for this chat (messages still notify)
+    item {
+      backchannelRefresh.intValue
+      Rows.TextRow(
+        text = stringResource(R.string.ReactionNotifications__title),
+        label = reactionNotificationsLabel(recipient.id),
+        icon = painterResource(CoreUiR.drawable.symbol_heart_24),
+        onClick = { onReactionNotificationsClicked(recipient.id) }
+      )
+    }
+
     // BACKCHANNEL: group background, set by an admin for every Backchannel member
     if (recipient.isPushV2Group && net.mikesimone.backchannel.GroupBackground.canSet(recipient)) {
       item {
@@ -483,6 +494,33 @@ class ConversationSettingsFragment : ComposeFragment() {
       },
       onCancel = {}
     )
+  }
+
+  // BACKCHANNEL: reaction notifications - Default / On / Off for this chat
+  private fun reactionDefaultLabel(): String =
+    getString(if (org.thoughtcrime.securesms.keyvalue.SignalStore.settings.reactionNotifications) R.string.ReactionNotifications__default_on else R.string.ReactionNotifications__default_off)
+
+  private fun reactionNotificationsLabel(recipientId: RecipientId): String =
+    when (net.mikesimone.backchannel.ReactionNotifications.getChatSetting(requireContext(), recipientId)) {
+      net.mikesimone.backchannel.ReactionNotifications.ChatSetting.ON -> getString(R.string.ReactionNotifications__on)
+      net.mikesimone.backchannel.ReactionNotifications.ChatSetting.OFF -> getString(R.string.ReactionNotifications__off)
+      net.mikesimone.backchannel.ReactionNotifications.ChatSetting.DEFAULT -> reactionDefaultLabel()
+    }
+
+  private fun onReactionNotificationsClicked(recipientId: RecipientId) {
+    val context = requireContext()
+    val settings = net.mikesimone.backchannel.ReactionNotifications.ChatSetting.entries.toTypedArray()
+    val options = arrayOf(reactionDefaultLabel(), getString(R.string.ReactionNotifications__on), getString(R.string.ReactionNotifications__off))
+    val current = settings.indexOf(net.mikesimone.backchannel.ReactionNotifications.getChatSetting(context, recipientId))
+    MaterialAlertDialogBuilder(context)
+      .setTitle(R.string.ReactionNotifications__title)
+      .setSingleChoiceItems(options, current) { dialog, which ->
+        net.mikesimone.backchannel.ReactionNotifications.setChatSetting(context, recipientId, settings[which])
+        dialog.dismiss()
+        refreshBackchannelRows()
+      }
+      .setNegativeButton(android.R.string.cancel, null)
+      .show()
   }
 
   // BACKCHANNEL: save received photos and videos to the gallery - Default / Always / Never for this chat

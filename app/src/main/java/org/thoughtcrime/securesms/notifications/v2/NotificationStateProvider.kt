@@ -204,7 +204,7 @@ object NotificationStateProvider {
     }
 
     fun includeReaction(reaction: ReactionRecord, notificationProfile: NotificationProfile?): MessageInclusion {
-      return if (!SignalStore.settings.reactionNotifications) {
+      return if (!net.mikesimone.backchannel.ReactionNotifications.enabled(org.thoughtcrime.securesms.dependencies.AppDependencies.application, threadRecipient.id)) { // BACKCHANNEL: per-chat reaction notifications
         MessageInclusion.REACTIONS_DISABLED_FILTERED
       } else if (threadRecipient.isMuted) {
         MessageInclusion.MUTE_FILTERED
