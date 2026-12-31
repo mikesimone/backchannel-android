@@ -53,7 +53,9 @@ class ScheduledMessageManager(
   @WorkerThread
   override fun executeEvent(event: Event) {
     val scheduledMessagesToSend = messagesTable.getScheduledMessagesBefore(System.currentTimeMillis())
-    for (record in scheduledMessagesToSend) {
+    for ((index, record) in scheduledMessagesToSend.withIndex()) {
+      // BACKCHANNEL: messages scheduled for the same time (a scheduled forward) get different sent times, or the receiver drops one as a duplicate
+      if (index > 0) org.signal.core.util.ThreadUtil.sleep(5)
       val expiresIn = SignalDatabase.recipients.getExpiresInSeconds(record.toRecipient.id)
       val isNoteToSelf = record.toRecipient.isSelf
       if (messagesTable.clearScheduledStatus(record.threadId, record.id, expiresIn.seconds.inWholeMilliseconds, markUnread = isNoteToSelf)) {

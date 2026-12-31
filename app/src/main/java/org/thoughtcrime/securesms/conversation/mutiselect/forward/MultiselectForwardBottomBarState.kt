@@ -27,7 +27,9 @@ data class MultiselectForwardBottomBarState @RememberInComposition constructor(
   val messageMentions: List<IntRange> = emptyList(),
   val mentionCandidates: List<MentionCandidate> = emptyList(),
   val canRemoveMedia: Boolean = false,
-  val hasContent: Boolean = true
+  val hasContent: Boolean = true,
+  // BACKCHANNEL: the schedule menu over a long-pressed Send button
+  val isScheduleMenuVisible: Boolean = false
 ) {
   // BACKCHANNEL: someone in one of the chosen groups, by the name a mention of them shows
   data class MentionCandidate(val recipient: Recipient, val name: String)

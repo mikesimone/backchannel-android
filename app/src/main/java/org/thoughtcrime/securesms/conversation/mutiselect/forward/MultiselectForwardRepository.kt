@@ -25,7 +25,9 @@ object MultiselectForwardRepository {
   class MultiselectForwardResultHandlers(
     val onAllMessageSentSuccessfully: () -> Unit,
     val onSomeMessagesFailed: () -> Unit,
-    val onAllMessagesFailed: () -> Unit
+    val onAllMessagesFailed: () -> Unit,
+    // BACKCHANNEL: scheduled forward: chats that can't take a scheduled message, by name
+    val onSkippedForSchedule: (List<String>) -> Unit = {}
   )
 
   fun checkAllSelectedMediaCanBeSentToStories(records: List<MultiShareArgs>): Single<Stories.MediaTransform.SendRequirements> {
@@ -91,10 +93,27 @@ object MultiselectForwardRepository {
     }
 
     SignalExecutors.BOUNDED.execute {
-      val filteredContacts: Set<ContactSearchKey> = shareContacts
+      val recipientContacts: Set<ContactSearchKey> = shareContacts
         .asSequence()
         .filter { it is ContactSearchKey.RecipientSearchKey }
         .toSet()
+
+      // BACKCHANNEL: a scheduled forward leaves out stories and chats that can't take a scheduled message
+      val filteredContacts: Set<ContactSearchKey> = if (scheduledDate == -1L) {
+        recipientContacts
+      } else {
+        val (schedulable, skipped) = recipientContacts
+          .map { it as ContactSearchKey.RecipientSearchKey }
+          .partition { !it.isStory && net.mikesimone.backchannel.ForwardSchedule.canSchedule(Recipient.resolved(it.recipientId)) }
+        if (skipped.isNotEmpty()) {
+          resultHandlers.onSkippedForSchedule(skipped.map { Recipient.resolved(it.recipientId).getShortDisplayName(AppDependencies.application) })
+        }
+        if (schedulable.isEmpty()) {
+          resultHandlers.onAllMessagesFailed()
+          return@execute
+        }
+        schedulable.toSet()
+      }
 
       // BACKCHANNEL: "@Name" typed (not picked) in the box becomes a mention of a member of a chosen group
       val chatIds = filteredContacts

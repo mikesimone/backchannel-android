@@ -245,6 +245,16 @@ class MultiselectForwardViewModel(
   var scheduledDate: Long = -1L
     private set
 
+  /** BACKCHANNEL: chats left out of a scheduled forward because they can't take scheduled messages, by name. */
+  @Volatile
+  var skippedForSchedule: List<String> = emptyList()
+    private set
+
+  /** BACKCHANNEL: the schedule menu over a long-pressed Send. */
+  fun setScheduleMenuVisible(visible: Boolean) {
+    internalBottomBarState.update { it.copy(isScheduleMenuVisible = visible) }
+  }
+
   /** BACKCHANNEL: scheduling needs every message to be one a chat can hold as scheduled (no polls) and no story among the chats. */
   fun canSchedule(selectedContacts: Set<ContactSearchKey>): Boolean {
     val toStory = selectedContacts.any { it is ContactSearchKey.RecipientSearchKey && it.isStory }
@@ -305,7 +315,8 @@ class MultiselectForwardViewModel(
         MultiselectForwardRepository.MultiselectForwardResultHandlers(
           onAllMessageSentSuccessfully = { store.update { it.copy(stage = MultiselectForwardState.Stage.Success) } },
           onAllMessagesFailed = { store.update { it.copy(stage = MultiselectForwardState.Stage.AllFailed) } },
-          onSomeMessagesFailed = { store.update { it.copy(stage = MultiselectForwardState.Stage.SomeFailed) } }
+          onSomeMessagesFailed = { store.update { it.copy(stage = MultiselectForwardState.Stage.SomeFailed) } },
+          onSkippedForSchedule = { skippedForSchedule = it }
         ),
         scheduledDate = scheduledDate
       )

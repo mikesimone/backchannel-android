@@ -44,7 +44,7 @@ class ScheduleMessageContextMenu {
     }
 
     @DrawableRes
-    private fun getIconForTime(timeMs: Long): Int {
+    fun getIconForTime(timeMs: Long): Int { // BACKCHANNEL: public, for the forward sheet's schedule menu
       val dateTime = timeMs.toLocalDateTime()
       return if (dateTime.hour >= 18) {
         R.drawable.ic_nighttime_26
@@ -53,7 +53,7 @@ class ScheduleMessageContextMenu {
       }
     }
 
-    private fun getNextScheduleTimes(currentTimeMs: Long): List<Long> {
+    fun getNextScheduleTimes(currentTimeMs: Long): List<Long> { // BACKCHANNEL: public, for the forward sheet's schedule menu
       var currentDateTime = currentTimeMs.toLocalDateTime()
 
       val timestampList = ArrayList<Long>(5)

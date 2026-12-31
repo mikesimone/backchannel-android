@@ -14,6 +14,10 @@ sealed interface MultiselectForwardBottomBarEvent {
   // BACKCHANNEL: long-press send to schedule the forward
   data object ScheduleClick : MultiselectForwardBottomBarEvent
 
+  // BACKCHANNEL: a time from the schedule menu, or ForwardSchedule.PICK_TIME for the date and time picker
+  data class ScheduleAt(val time: Long) : MultiselectForwardBottomBarEvent
+  data object DismissScheduleMenu : MultiselectForwardBottomBarEvent
+
   // BACKCHANNEL: leave one photo or video out of the forward
   data class RemoveMedia(val media: Media) : MultiselectForwardBottomBarEvent
 

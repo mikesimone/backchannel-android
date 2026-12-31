@@ -454,21 +454,53 @@ private fun Send(
   val background = remember(context) { state.sendButtonColors.background.resolve(context) }
   val foreground = remember(context) { state.sendButtonColors.foreground.resolve(context) }
 
-  IconButtons.IconButton(
-    enabled = state.isSendButtonEnabled && state.hasContent, // BACKCHANNEL: nothing left to send
-    onClick = { events(MultiselectForwardBottomBarEvent.SendClick) },
-    onLongClick = { events(MultiselectForwardBottomBarEvent.ScheduleClick) }, // BACKCHANNEL: schedule the forward
-    onLongClickLabel = stringResource(R.string.BackchannelForward__schedule),
-    modifier = modifier,
-    colors = IconButtons.iconButtonColors(
-      contentColor = Color(foreground),
-      containerColor = Color(background)
-    )
+  // BACKCHANNEL: the schedule menu opens over a long-pressed Send, like Send in a chat
+  Box(modifier = modifier) {
+    IconButtons.IconButton(
+      enabled = state.isSendButtonEnabled && state.hasContent, // BACKCHANNEL: nothing left to send
+      onClick = { events(MultiselectForwardBottomBarEvent.SendClick) },
+      onLongClick = { events(MultiselectForwardBottomBarEvent.ScheduleClick) }, // BACKCHANNEL: schedule the forward
+      onLongClickLabel = stringResource(R.string.BackchannelForward__schedule),
+      colors = IconButtons.iconButtonColors(
+        contentColor = Color(foreground),
+        containerColor = Color(background)
+      )
+    ) {
+      Icon(
+        imageVector = ImageVector.vectorResource(R.drawable.symbol_send_fill_24),
+        contentDescription = stringResource(R.string.ShareActivity__send)
+      )
+    }
+
+    ScheduleMenu(state = state, events = events)
+  }
+}
+
+// BACKCHANNEL: the same times a chat's Send button offers, soonest first, then "Pick Date & Time"
+@Composable
+private fun ScheduleMenu(
+  state: MultiselectForwardBottomBarState,
+  events: (MultiselectForwardBottomBarEvent) -> Unit
+) {
+  val context = LocalContext.current
+  val times = remember(state.isScheduleMenuVisible) { net.mikesimone.backchannel.ForwardSchedule.menuTimes() }
+
+  org.signal.core.ui.compose.DropdownMenus.Menu(
+    expanded = state.isScheduleMenuVisible,
+    onDismissRequest = { events(MultiselectForwardBottomBarEvent.DismissScheduleMenu) },
+    offsetX = 0.dp
   ) {
-    Icon(
-      imageVector = ImageVector.vectorResource(R.drawable.symbol_send_fill_24),
-      contentDescription = stringResource(R.string.ShareActivity__send)
-    )
+    times.forEach { time ->
+      val isPick = time == net.mikesimone.backchannel.ForwardSchedule.PICK_TIME
+      org.signal.core.ui.compose.DropdownMenus.Item(
+        leadingIconResId = if (isPick) R.drawable.symbol_calendar_24 else org.thoughtcrime.securesms.conversation.ScheduleMessageContextMenu.getIconForTime(time),
+        leadingIconSpacing = 4.dp,
+        text = {
+          Text(text = if (isPick) stringResource(R.string.ScheduledMessages_pick_time) else org.thoughtcrime.securesms.util.DateUtils.getScheduledMessageDateString(context, time))
+        },
+        onClick = { events(MultiselectForwardBottomBarEvent.ScheduleAt(time)) }
+      )
+    }
   }
 }
 
