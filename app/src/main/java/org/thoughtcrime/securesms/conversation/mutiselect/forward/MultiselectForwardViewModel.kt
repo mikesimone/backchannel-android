@@ -241,6 +241,21 @@ class MultiselectForwardViewModel(
     }
   }
 
+  /** BACKCHANNEL: when the forward is scheduled, the time it goes out; -1 sends now. */
+  var scheduledDate: Long = -1L
+    private set
+
+  /** BACKCHANNEL: scheduling needs every message to be one a chat can hold as scheduled (no polls) and no story among the chats. */
+  fun canSchedule(selectedContacts: Set<ContactSearchKey>): Boolean {
+    val toStory = selectedContacts.any { it is ContactSearchKey.RecipientSearchKey && it.isStory }
+    return !toStory && args.multiShareArgs.isNotEmpty() && !args.forceSelectionOnly && args.multiShareArgs.none { it.poll != null }
+  }
+
+  fun send(selectedContacts: Set<ContactSearchKey>, scheduledDate: Long) {
+    this.scheduledDate = scheduledDate
+    send(selectedContacts)
+  }
+
   fun send(selectedContacts: Set<ContactSearchKey>) {
     if (SignalStore.tooltips.showMultiForwardDialog()) {
       SignalStore.tooltips.markMultiForwardDialogSeen()
@@ -273,6 +288,7 @@ class MultiselectForwardViewModel(
   }
 
   fun cancelSend() {
+    scheduledDate = -1L
     store.update { it.copy(stage = MultiselectForwardState.Stage.Selection) }
   }
 
@@ -290,7 +306,8 @@ class MultiselectForwardViewModel(
           onAllMessageSentSuccessfully = { store.update { it.copy(stage = MultiselectForwardState.Stage.Success) } },
           onAllMessagesFailed = { store.update { it.copy(stage = MultiselectForwardState.Stage.AllFailed) } },
           onSomeMessagesFailed = { store.update { it.copy(stage = MultiselectForwardState.Stage.SomeFailed) } }
-        )
+        ),
+        scheduledDate = scheduledDate
       )
     }
   }

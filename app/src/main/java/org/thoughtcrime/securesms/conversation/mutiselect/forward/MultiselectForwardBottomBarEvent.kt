@@ -11,6 +11,9 @@ sealed interface MultiselectForwardBottomBarEvent {
   data class AddMessageUpdate(val message: String) : MultiselectForwardBottomBarEvent
   data object SendClick : MultiselectForwardBottomBarEvent
 
+  // BACKCHANNEL: long-press send to schedule the forward
+  data object ScheduleClick : MultiselectForwardBottomBarEvent
+
   // BACKCHANNEL: leave one photo or video out of the forward
   data class RemoveMedia(val media: Media) : MultiselectForwardBottomBarEvent
 

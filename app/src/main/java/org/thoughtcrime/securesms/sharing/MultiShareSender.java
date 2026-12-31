@@ -82,6 +82,12 @@ public final class MultiShareSender {
 
   @WorkerThread
   public static MultiShareSendResultCollection sendSync(@NonNull MultiShareArgs multiShareArgs) {
+    return sendSync(multiShareArgs, -1);
+  }
+
+  /** BACKCHANNEL: [scheduledDate] other than -1 stores each chat's message as a scheduled message for that time. */
+  @WorkerThread
+  public static MultiShareSendResultCollection sendSync(@NonNull MultiShareArgs multiShareArgs, long scheduledDate) {
     List<MultiShareSendResult> results                           = new ArrayList<>(multiShareArgs.getContactSearchKeys().size());
     Context                    context                           = AppDependencies.getApplication();
     String                     message                           = multiShareArgs.getDraftText();
@@ -162,12 +168,13 @@ public final class MultiShareSender {
                                               canSendAsTextStory,
                                               storiesBatch,
                                               generatedTextStoryBackgroundColor,
-                                              contacts);
+                                              contacts,
+                                              scheduledDate);
         results.add(new MultiShareSendResult(recipientSearchKey, MultiShareSendResult.Type.SUCCESS));
       } else if (recipientSearchKey.isStory()) {
         results.add(new MultiShareSendResult(recipientSearchKey, MultiShareSendResult.Type.INVALID_SHARE_TO_STORY));
       } else {
-        sendTextMessage(context, multiShareArgs, recipient, threadId, expiresIn);
+        sendTextMessage(context, multiShareArgs, recipient, threadId, expiresIn, scheduledDate);
         results.add(new MultiShareSendResult(recipientSearchKey, MultiShareSendResult.Type.SUCCESS));
       }
 
@@ -207,7 +214,8 @@ public final class MultiShareSender {
                                                             boolean canSendAsTextStory,
                                                             @NonNull List<OutgoingMessage> storiesToBatchSend,
                                                             @NonNull ChatColors generatedTextStoryBackgroundColor,
-                                                            @NonNull List<Contact> contacts)
+                                                            @NonNull List<Contact> contacts,
+                                                            long scheduledDate)
   {
     String body = multiShareArgs.getDraftText();
     if (sendType.usesSignalTransport() && body != null) {
@@ -307,6 +315,12 @@ public final class MultiShareSender {
       outgoingMessages.add(outgoingMessage);
     }
 
+    if (scheduledDate != -1 && !isStory) { // BACKCHANNEL: scheduled forward
+      for (int i = 0; i < outgoingMessages.size(); i++) {
+        outgoingMessages.set(i, outgoingMessages.get(i).sendAt(scheduledDate));
+      }
+    }
+
     if (isStory) {
       storiesToBatchSend.addAll(outgoingMessages);
     } else if (shouldSendAsPush(recipient)) {
@@ -366,7 +380,8 @@ public final class MultiShareSender {
                                       @NonNull MultiShareArgs multiShareArgs,
                                       @NonNull Recipient recipient,
                                       long threadId,
-                                      long expiresIn)
+                                      long expiresIn,
+                                      long scheduledDate)
   {
     String body = multiShareArgs.getDraftText() == null ? "" : multiShareArgs.getDraftText();
 
@@ -376,6 +391,7 @@ public final class MultiShareSender {
     } else {
       outgoingMessage = OutgoingMessage.sms(recipient, body);
     }
+    if (scheduledDate != -1) outgoingMessage = outgoingMessage.sendAt(scheduledDate); // BACKCHANNEL: scheduled forward
 
     MessageSender.send(context, outgoingMessage, threadId, SendType.SIGNAL, null, null);
   }

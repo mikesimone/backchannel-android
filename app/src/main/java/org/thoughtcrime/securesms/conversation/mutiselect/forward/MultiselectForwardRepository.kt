@@ -81,8 +81,15 @@ object MultiselectForwardRepository {
     additionalMentions: List<Mention>,
     items: List<ForwardEdit.Item>,
     shareContacts: Set<ContactSearchKey>,
-    resultHandlers: MultiselectForwardResultHandlers
+    resultHandlers: MultiselectForwardResultHandlers,
+    scheduledDate: Long = -1
   ) {
+    // BACKCHANNEL: a scheduled forward keeps its order: each message is due a millisecond after the one before
+    var nextScheduled = scheduledDate
+    fun sendOne(args: MultiShareArgs): MultiShareSender.MultiShareSendResultCollection {
+      return if (scheduledDate == -1L) MultiShareSender.sendSync(args) else MultiShareSender.sendSync(args, nextScheduled++)
+    }
+
     SignalExecutors.BOUNDED.execute {
       val filteredContacts: Set<ContactSearchKey> = shareContacts
         .asSequence()
@@ -138,7 +145,7 @@ object MultiselectForwardRepository {
       // BACKCHANNEL: each chat gets the mentions of its own members; their names are left out elsewhere
       val results = mappedItems
         .flatMap { ForwardEdit.forDestinations(it.args, it.added) }
-        .map { MultiShareSender.sendSync(it) }
+        .map { sendOne(it) }
 
       if (separateMessage.isNotEmpty()) {
         val additionalContacts = filteredContacts.filterNot { it is ContactSearchKey.RecipientSearchKey && it.isStory }.toSet()
@@ -148,7 +155,7 @@ object MultiselectForwardRepository {
           .build()
 
         if (additional.contactSearchKeys.isNotEmpty()) {
-          val additionalResults = ForwardEdit.forDestinations(additional, wordMentions).map { MultiShareSender.sendSync(it) }
+          val additionalResults = ForwardEdit.forDestinations(additional, wordMentions).map { sendOne(it) }
 
           handleResults(results + additionalResults, resultHandlers)
         } else {

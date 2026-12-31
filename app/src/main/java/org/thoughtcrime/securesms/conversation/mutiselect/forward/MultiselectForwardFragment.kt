@@ -104,7 +104,9 @@ class MultiselectForwardFragment :
   ChooseStoryTypeBottomSheet.Callback,
   GroupStoryEducationSheet.Callback,
   WrapperDialogFragment.WrapperDialogFragmentCallback,
-  ChooseInitialMyStoryMembershipBottomSheetDialogFragment.Callback {
+  ChooseInitialMyStoryMembershipBottomSheetDialogFragment.Callback,
+  org.thoughtcrime.securesms.conversation.ScheduleMessageTimePickerBottomSheet.ScheduleCallback, // BACKCHANNEL: scheduled forward
+  org.thoughtcrime.securesms.conversation.ScheduleMessageDialogCallback {
 
   private val viewModel: MultiselectForwardViewModel by viewModel {
     MultiselectForwardViewModel(args)
@@ -347,7 +349,35 @@ class MultiselectForwardFragment :
       is MultiselectForwardBottomBarEvent.SetCombine -> viewModel.setCombine(event.combine) // BACKCHANNEL: send as one message
       is MultiselectForwardBottomBarEvent.InsertMention -> viewModel.insertMention(event.recipientId, event.name, event.start, event.end) // BACKCHANNEL: "@" picker
       MultiselectForwardBottomBarEvent.SendClick -> onSend()
+      MultiselectForwardBottomBarEvent.ScheduleClick -> onScheduleClick() // BACKCHANNEL: long-press send
     }
+  }
+
+  // BACKCHANNEL: long-press send picks a time; every chosen chat gets the forward as a scheduled message
+  private fun onScheduleClick() {
+    if (!viewModel.canSchedule(contactSearchViewModel.getSelectedContacts())) {
+      Toast.makeText(requireContext(), R.string.BackchannelForward__cant_schedule, Toast.LENGTH_LONG).show()
+      return
+    }
+    ViewUtil.hideKeyboard(requireContext(), requireView())
+    org.thoughtcrime.securesms.conversation.ScheduleMessageTimePickerBottomSheet.showSchedule(childFragmentManager)
+  }
+
+  override fun onScheduleSend(scheduledTime: Long) {
+    if (!org.thoughtcrime.securesms.conversation.ReenableScheduledMessagesDialogFragment.showIfNeeded(requireContext(), childFragmentManager, null, scheduledTime)) {
+      sendScheduled(scheduledTime)
+    }
+  }
+
+  override fun onSchedulePermissionsGranted(metricId: String?, scheduledDate: Long) {
+    sendScheduled(scheduledDate)
+  }
+
+  private fun sendScheduled(scheduledTime: Long) {
+    val selected = contactSearchViewModel.getSelectedContacts()
+    if (selected.isEmpty() || !viewModel.canSchedule(selected)) return
+    viewModel.setSendEnabled(false)
+    viewModel.send(selected, scheduledTime)
   }
 
   private fun displayFirstSendConfirmation() {
@@ -381,7 +411,9 @@ class MultiselectForwardFragment :
       .show(childFragmentManager)
   }
 
-  private fun dismissWithSuccess(@PluralsRes toastTextResId: Int) {
+  private fun dismissWithSuccess(@PluralsRes sentTextResId: Int) {
+    // BACKCHANNEL: a scheduled forward says so
+    val toastTextResId = if (viewModel.scheduledDate != -1L) R.plurals.BackchannelForward__messages_scheduled else sentTextResId
     Log.d(TAG, "dismissWithSuccess() Selected: ${contactSearchViewModel.getSelectedContacts().map { it.toString() }}")
 
     requireListener<Callback>().setResult(

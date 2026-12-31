@@ -457,6 +457,8 @@ private fun Send(
   IconButtons.IconButton(
     enabled = state.isSendButtonEnabled && state.hasContent, // BACKCHANNEL: nothing left to send
     onClick = { events(MultiselectForwardBottomBarEvent.SendClick) },
+    onLongClick = { events(MultiselectForwardBottomBarEvent.ScheduleClick) }, // BACKCHANNEL: schedule the forward
+    onLongClickLabel = stringResource(R.string.BackchannelForward__schedule),
     modifier = modifier,
     colors = IconButtons.iconButtonColors(
       contentColor = Color(foreground),

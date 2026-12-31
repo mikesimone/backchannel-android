@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BACKCHANNEL: long-press send in the forward sheet to schedule the forward -->
+    <string name="BackchannelForward__schedule">Schedule</string>
+    <string name="BackchannelForward__cant_schedule">Forwards can\'t be scheduled to a story or when they include a poll</string>
+    <plurals name="BackchannelForward__messages_scheduled">
+        <item quantity="one">Message scheduled</item>
+        <item quantity="other">Messages scheduled</item>
+    </plurals>
+</resources>
