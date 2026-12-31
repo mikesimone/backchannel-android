@@ -1,1 +1,1 @@
-New: side chats, export a chat, jump to date, one person's messages in a group, and Forward now works like Share (edit text, @ picker, leave out any attachment). Immich search in albums. Fixed: a group background set from your phone now reaches the group and Web.
+New: side chats, export a chat, jump to date, one person's messages in a group, Forward works like Share (edit, @ picker, leave out attachments) and can be scheduled, reaction notifications per chat, Immich search in albums. Fixed: group background set from your phone.
