@@ -10,7 +10,7 @@ Here’s what you get:
 
 💬 𝗠𝗼𝗿𝗲 𝘄𝗮𝘆𝘀 𝘁𝗼 𝗰𝗵𝗮𝘁
 • Reply privately to a group message and quote the original
-• Forward to as many chats as you want, with your own note and @mentions
+• Forward to as many chats as you want: edit the text, add @mentions, leave out attachments, or schedule it for later
 • Forward several messages as one message, photos and all, in the order they were sent
 • Use bold, italics, lists, quotes, and code with a formatting bar. Everyone can see the formatting.
 • Translate messages offline, right on your phone
@@ -20,6 +20,7 @@ Here’s what you get:
 
 🔔 𝗟𝗲𝘀𝘀 𝗻𝗼𝗶𝘀𝗲, 𝗳𝗲𝘄𝗲𝗿 𝗳𝗼𝗿𝗴𝗼𝘁𝘁𝗲𝗻 𝗺𝗲𝘀𝘀𝗮𝗴𝗲𝘀
 • Get pinged for words you pick, even in muted groups
+• Turn off reaction notifications for any chat, and still get its messages
 • Hide the “joined / left / changed the group name” chatter
 • Send silently to other Backchannel users (no buzz)
 • Set an auto-reply when you’re away
