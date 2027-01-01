@@ -52,6 +52,12 @@ class LocalArchiveJob internal constructor(parameters: Parameters) : Job(paramet
   override fun run(): Result {
     Log.i(TAG, "Executing backup job...")
 
+    if (!SignalStore.backup.newLocalBackupsEnabled) {
+      // Backchannel: a single-file backup replaced the folder format after this job was queued.
+      Log.i(TAG, "Folder-format backups are off, skipping")
+      return Result.success()
+    }
+
     BackupFileIOError.clearNotification(context)
 
     var notification: NotificationController? = null

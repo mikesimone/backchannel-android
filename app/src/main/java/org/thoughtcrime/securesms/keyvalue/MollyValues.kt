@@ -49,7 +49,7 @@ class MollyValues internal constructor(store: KeyValueStore, private val context
   var updateApkIncludeBetaEnabled: Boolean by booleanValue(UPDATE_APK_INCLUDE_BETA, false)
   var blockUnknownEnabled: Boolean by booleanValue(BLOCK_UNKNOWN, false)
   var backupInterval: Long by longValue(BACKUP_INTERVAL, TimeUnit.DAYS.toMillis(1))
-  var backupMaxFiles: Int by integerValue(BACKUP_MAX_FILES, 2)
+  var backupMaxFiles: Int by integerValue(BACKUP_MAX_FILES, 1) // Backchannel: each backup replaces the last
   var hasSeenNetworkConfig: Boolean by booleanValue(NETWORK_CONFIG_SEEN, true)
   var passphraseLockTimeout: Long by longValue(PASSPHRASE_LOCK_TIMEOUT, 0)
 

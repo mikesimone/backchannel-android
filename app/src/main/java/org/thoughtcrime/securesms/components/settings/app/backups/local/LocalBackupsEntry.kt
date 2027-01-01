@@ -51,9 +51,10 @@ import kotlin.time.Duration.Companion.milliseconds
  * users still on the old local backup format.
  */
 fun AppSettingsRoute.BackupsRoute.Local.usesOnDeviceBackupsScreen(): Boolean {
+  // Backchannel: installs still on the folder format open the single-file backup screen, so turning that on
+  // replaces the folder (SingleFileBackups).
   return SignalStore.account.isLinkedDevice ||
-    SignalStore.backup.newLocalBackupsEnabled ||
-    (Environment.Backups.isNewFormatSupportedForLocalBackup() && (!SignalStore.settings.isBackupEnabled || triggerUpdateFlow))
+    (Environment.Backups.isNewFormatSupportedForLocalBackup() && (SignalStore.backup.newLocalBackupsEnabled || !SignalStore.settings.isBackupEnabled || triggerUpdateFlow))
 }
 
 /**

@@ -161,6 +161,8 @@ public final class LocalBackupJob extends BaseJob {
             Log.w(TAG, "Failed to rename temp file");
             throw new IOException("Renaming temporary backup file failed!");
           }
+          BackupUtil.deleteOldBackups();
+          net.mikesimone.backchannel.SingleFileBackups.onSingleFileBackupVerified(context);
         } else {
           BackupFileIOError.VERIFICATION_FAILED.postNotification(context);
         }
