@@ -290,7 +290,7 @@ public class BackupsPreferenceFragment extends Fragment {
       upgradeCard.setVisibility(View.GONE);
     }
 
-    if (SignalStore.backup().getNewLocalBackupsEnabled() && Environment.Backups.isNewFormatSupportedForLocalBackup()) {
+    if (SignalStore.backup().getNewLocalBackupsEnabled()) {
       navigateBack();
     }
   }

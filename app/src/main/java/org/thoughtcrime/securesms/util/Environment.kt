@@ -35,9 +35,7 @@ object Environment {
     }
 
     @JvmStatic
-    // Backchannel: on-device backups are one file that replaces the last one, not the folder format
-    // (one file per attachment). See net.mikesimone.backchannel.SingleFileBackups.
-    fun isNewFormatSupportedForLocalBackup(): Boolean = false
+    fun isNewFormatSupportedForLocalBackup(): Boolean = true
   }
 
   object Donations {

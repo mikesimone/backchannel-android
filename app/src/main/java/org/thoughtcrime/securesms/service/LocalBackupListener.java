@@ -38,7 +38,6 @@ public class LocalBackupListener extends PersistentAlarmManagerListener {
 
     if (SignalStore.backup().getNewLocalBackupsEnabled()) {
       LocalBackupJob.enqueueArchive(SignalStore.settings().isBackupEnabled());
-      net.mikesimone.backchannel.SingleFileBackups.nudgeIfStillOnFolderFormat(context);
     }
 
     return setNextBackupTimeToIntervalFromNow(context);

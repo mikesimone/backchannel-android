@@ -143,8 +143,6 @@ public final class LocalBackupJobApi29 extends BaseJob {
 
         if (valid) {
           renameBackup(fileName, temporaryFile);
-          BackupUtil.deleteOldBackups();
-          net.mikesimone.backchannel.SingleFileBackups.onSingleFileBackupVerified(context);
         } else {
           BackupFileIOError.VERIFICATION_FAILED.postNotification(context);
         }

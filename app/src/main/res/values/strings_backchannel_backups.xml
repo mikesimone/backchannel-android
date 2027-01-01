@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <string name="SingleFileBackups__notification_title">Backups now save as one file</string>
-  <string name="SingleFileBackups__notification_text">Your backup folder gets a new file for every photo and video. Tap to turn on the single-file backup. After its first good backup, the old folder is deleted to free the space.</string>
-</resources>
