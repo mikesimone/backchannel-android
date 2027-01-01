@@ -189,6 +189,10 @@ public class BackupsPreferenceFragment extends Fragment {
         data != null                                        &&
         data.getData() != null)
     {
+      if (net.mikesimone.backchannel.BackupFolderGuard.isTooBroad(data.getData())) { // BACKCHANNEL: a folder of its own
+        android.widget.Toast.makeText(requireContext(), R.string.BackchannelBackups__pick_subfolder, android.widget.Toast.LENGTH_LONG).show();
+        return;
+      }
       BackupDialog.showEnableBackupDialog(requireContext(),
                                           data,
                                           StorageUtil.getDisplayPath(requireContext(), data.getData()),

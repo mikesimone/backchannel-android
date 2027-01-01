@@ -193,6 +193,11 @@ fun LocalBackupsEntry(
 private fun rememberChooseBackupLocationLauncher(backStack: NavBackStack<NavKey>, viewModel: LocalBackupsViewModel): ActivityResultLauncher<Uri?> {
   val context = LocalContext.current
   return Launchers.rememberOpenDocumentTreeLauncher { uri ->
+    // BACKCHANNEL: a folder of its own, never the top of Downloads or storage
+    if (net.mikesimone.backchannel.BackupFolderGuard.isTooBroad(uri)) {
+      Toast.makeText(context, R.string.BackchannelBackups__pick_subfolder, Toast.LENGTH_LONG).show()
+      return@rememberOpenDocumentTreeLauncher
+    }
     viewModel.onBackupDirectorySelected(context, uri)
     if (uri != null) {
       backStack.add(LocalBackupsNavKey.YOUR_RECOVERY_KEY)

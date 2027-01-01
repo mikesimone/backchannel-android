@@ -467,7 +467,7 @@ class AppRegistrationStorageController(private val context: Context) : StorageCo
             // Re-enable new-style local backups pointing at the restored location, so the user keeps getting backups.
             // Skip it if the folder is the SignalBackups directory itself, since it can't be reused as a destination.
             val archiveFileSystem = ArchiveFileSystem.openForRestore(context, rootUri)
-            if (archiveFileSystem != null && !archiveFileSystem.isRootedAtSignalBackups) {
+            if (archiveFileSystem != null && !archiveFileSystem.isRootedAtSignalBackups && !net.mikesimone.backchannel.BackupFolderGuard.isTooBroad(rootUri)) { // BACKCHANNEL: not the top of Downloads
               SignalStore.backup.newLocalBackupsDirectory = rootUri.toString()
               SignalStore.backup.newLocalBackupsEnabled = true
               LocalBackupListener.setNextBackupTimeToIntervalFromNow(context)

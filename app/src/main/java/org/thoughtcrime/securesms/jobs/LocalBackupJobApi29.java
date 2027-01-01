@@ -79,6 +79,10 @@ public final class LocalBackupJobApi29 extends BaseJob {
     if (backupDirectoryUri == null || backupDirectoryUri.getPath() == null) {
       throw new IOException("Backup Directory has not been selected!");
     }
+    if (net.mikesimone.backchannel.BackupFolderGuard.isTooBroad(backupDirectoryUri)) { // BACKCHANNEL: never the top of Downloads or storage
+      BackupFileIOError.ACCESS_ERROR.postNotification(context);
+      throw new IOException("Backup folder is the top of a shared folder; a folder of its own is needed.");
+    }
 
     ProgressUpdater updater = new ProgressUpdater(context.getString(R.string.LocalBackupJob_verifying_signal_backup));
 

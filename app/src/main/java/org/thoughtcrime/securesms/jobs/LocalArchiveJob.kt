@@ -76,6 +76,11 @@ class LocalArchiveJob internal constructor(parameters: Parameters) : Job(paramet
       if (backupDirectoryUri == null || backupDirectoryUri.path == null) {
         throw IOException("Backup Directory has not been selected!")
       }
+      if (net.mikesimone.backchannel.BackupFolderGuard.isTooBroad(backupDirectoryUri)) { // BACKCHANNEL: never the top of Downloads or storage
+        BackupFileIOError.ACCESS_ERROR.postNotification(context)
+        Log.w(TAG, "Backup folder is the top of a shared folder; a folder of its own is needed.")
+        return Result.failure()
+      }
       val archiveFileSystem = ArchiveFileSystem.fromUri(context, backupDirectoryUri)
 
       if (archiveFileSystem == null) {

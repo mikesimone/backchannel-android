@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BACKCHANNEL: backups need a folder of their own -->
+    <string name="BackchannelBackups__pick_subfolder">Pick or create a folder just for backups, like Download/Backchannel. The top of Downloads or of your storage can\'t be used.</string>
+</resources>
